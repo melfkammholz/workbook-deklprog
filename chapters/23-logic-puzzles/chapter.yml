@@ -1,10 +1,9 @@
 title: Logik-Puzzles
 summary: Rätsel zur Belustigung.
 intro: intro.typ
-defaults:
-  scratch: prolog
+scratch: prolog
 items:
-  - id: zebra
+  - exercise: zebra
     title: Das Zebra-Rätsel
     kind: challenge
     level: 3
@@ -13,7 +12,7 @@ items:
       language: prolog
       file: code/Zebra.pl
       check: code/ZebraCheck.pl
-  - id: cheryl
+  - exercise: cheryl
     title: Cheryls Geburtstag
     kind: challenge
     level: 3

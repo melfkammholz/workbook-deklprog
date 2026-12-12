@@ -1,70 +1,69 @@
 title: Polymorphismus
 summary: Datentypen und Funktionen, die für viele Typen funktionieren.
 intro: intro.typ
-defaults:
-  scratch: haskell
+scratch: haskell
 items:
   - section: Typen und Typkonstruktoren
 
-  - id: data-definition-general
+  - exercise: data-definition-general
     title: Datentypdefinitionen im Allgemeinen
-  - id: constructor-types
+  - exercise: constructor-types
     title: Typen von Datenkonstruktoren
     start-here: true
-  - id: parametric-polymorphism
+  - exercise: parametric-polymorphism
     title: Parametrischer Polymorphismus
-  - id: type-constructor-kinds
+  - exercise: type-constructor-kinds
     title: Typkonstruktoren und ihre Kinds
-  - id: either-kinds
+  - exercise: either-kinds
     title: "Die Kinds von `Either`"
-  - id: type-from-constructor
+  - exercise: type-from-constructor
     title: Vom Typkonstruktor zum Typ
-  - id: type-vs-constructors
+  - exercise: type-vs-constructors
     title: Typ, Datenkonstruktor und Typkonstruktor
-  - id: pair-types
+  - exercise: pair-types
     title: Zwei Definitionen von Pair
-  - id: application-syntax
+  - exercise: application-syntax
     title: "`f 1 2` oder `f(1, 2)`?"
 
   - section: Polymorphe Listen
 
-  - id: list-functions-concept
+  - exercise: list-functions-concept
     title: Funktionen auf Listen für alle Typen
-  - id: list-term-tree
+  - exercise: list-term-tree
     title: Listen als Termbaum
-  - id: heterogeneous-list
+  - exercise: heterogeneous-list
     title: Eine Liste mit verschiedenen Typen?
-  - id: heterogeneous-list-fix
+  - exercise: heterogeneous-list-fix
     title: Eine Liste mit verschiedenen Typen!
     level: 2
     after: [heterogeneous-list]
-  - id: show-type
+  - exercise: show-type
     title: "Der Typ von `show`"
     level: 2
 
   - section: Arbeiten mit Listen
 
-  - page: base-library
+  - lesson: base-library
     title: Die base-Bibliothek
-  - id: programming-patterns
+  - exercise: programming-patterns
     title: Programmierschablonen
     start-here: true
-  - id: idiomatic-iteration
+  - exercise: idiomatic-iteration
     title: Über Listen iterieren
     code:
       language: haskell
-  - id: idiomatic-cons
+  - exercise: idiomatic-cons
     title: Idiomatisch quadrieren
-  - id: binary-search
+  - exercise: binary-search
     title: Binäre Suche auf Listen
-  - id: safe-index
+  - exercise: safe-index
     title: Sicherer Listenzugriff
     start-here: true
     code:
       language: haskell
-  - id: partial-functions-spotting
+  - exercise: partial-functions-spotting
     title: Partielle Funktionen erkennen
-  - id: partial-functions
+  - exercise: partial-functions
     title: Partielle Funktionen implementieren
     after: [partial-functions-spotting]
     code:
@@ -72,9 +71,9 @@ items:
 
   - section: Bäume
 
-  - id: tree-type-bug
+  - exercise: tree-type-bug
     title: Ein fehlerhafter Baumtyp
-  - id: tree-path
+  - exercise: tree-path
     title: Pfade in Bäumen
     level: 2
     similar: [safe-index]
@@ -83,7 +82,7 @@ items:
 
   - section: Größere Aufgaben
 
-  - id: gcd-pf
+  - exercise: gcd-pf
     kind: challenge
     title: Größter gemeinsamer Teiler & Primfaktorzerlegung
     tags: [rekursion]
@@ -91,7 +90,7 @@ items:
     code:
       file: code/Gcd.hs
       check: code/GcdCheck.hs
-  - id: mergesort
+  - exercise: mergesort
     extra: true
     kind: challenge
     title: Mergesort
@@ -99,7 +98,7 @@ items:
     code:
       file: code/Mergesort.hs
       check: code/MergesortCheck.hs
-  - id: rational-numbers
+  - exercise: rational-numbers
     kind: challenge
     title: Rationale Zahlen
     after: [gcd-pf]
@@ -109,7 +108,7 @@ items:
 
   - section: Differenzieren
 
-  - id: symbolic-differentiation
+  - exercise: symbolic-differentiation
     kind: challenge
     title: Symbolisches Differenzieren
     start-here: true

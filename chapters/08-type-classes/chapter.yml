@@ -1,63 +1,65 @@
 title: Typklassen und Überladung
 summary: Ad-hoc Polymorphismus und eigene Instanzen.
 intro: intro.typ
-defaults:
-  scratch: haskell
+scratch: haskell
+shared:
+  polynomials:
+    files: [code/Polynomial.hs, code/Eigen.hs]
 items:
   - section: Grundlagen
 
   - lesson: typklassen-einstieg
     title: Typklassen im Überblick
 
-  - id: typeclass-what
+  - exercise: typeclass-what
     title: Was sind Typklassen?
-  - id: adhoc-vs-parametric
+  - exercise: adhoc-vs-parametric
     title: Zwei Arten von Polymorphismus
-  - id: show-rescued
+  - exercise: show-rescued
     title: "Die Rettung von `show`"
     after: [show-type]
-  - id: typeclasses-known
+  - exercise: typeclasses-known
     title: Welche Typklassen kennst du?
     start-here: true
   - lesson: class-instance-syntax
     title: Klassen und Instanzen schreiben
   - lesson: type-constraints
     title: Kontexte in Instanzen
-  - id: read-class
+  - exercise: read-class
     title: Werte aus Strings parsen
-  - id: hash-typeclass
+  - exercise: hash-typeclass
     title: Eine Hash-Funktion
-  - id: numeric-literals
+  - exercise: numeric-literals
     title: Zahlenliterale
-  - id: case-vs-if
+  - exercise: case-vs-if
     title: "`case` oder `if`?"
-  - id: popcnt-bits
+  - exercise: popcnt-bits
     title: Das Hamming-Gewicht
     after: [imperative-variables]
-  - id: typeclasses-other-languages
+  - exercise: typeclasses-other-languages
     title: Typklassen in anderen Sprachen
-  - id: most-general-types
+  - exercise: most-general-types
     title: Allgemeinste Typen
     level: 2
 
-  - page: generalize-types
+  - lesson: generalize-types
     title: Typen verallgemeinern
 
   - section: Instanzen
 
-  - id: eq-laws
+  - exercise: eq-laws
     title: "Die Typklasse `Eq`"
-  - id: eq-instance
+  - exercise: eq-instance
     title: "Eine `Eq`-Instanz"
     level: 2
     long: true
     start-here: true
     code:
       language: haskell
-  - id: ord-laws
+  - exercise: ord-laws
     title: "Die Typklasse `Ord`"
     level: 2
-  - id: ord-instance
+  - exercise: ord-instance
     title: "Eine `Ord`-Instanz"
     level: 2
     long: true
@@ -65,21 +67,21 @@ items:
     after: [eq-instance]
     code:
       language: haskell
-  - id: ord-defaults
+  - exercise: ord-defaults
     title: "Standarddefinitionen in `Ord`"
     level: 3
     long: true
-  - id: tojson-class
+  - exercise: tojson-class
     title: "Konvertierung nach JSON"
     level: 2
     long: true
     code:
       file: code/ToJson.hs
       check: code/ToJsonCheck.hs
-  - id: show-tree-runtime
+  - exercise: show-tree-runtime
     title: "Die Laufzeit von `show`"
     level: 2
-  - id: if-then-else-class
+  - exercise: if-then-else-class
     title: "`ifThenElse` für alle Typen"
     level: 2
     long: true
@@ -89,7 +91,7 @@ items:
     title: Assoziativität und Monoide
     extra: true
     tags: [typklassen]
-  - id: semigroup-monoid
+  - exercise: semigroup-monoid
     title: Halbgruppen und Monoide
     level: 2
     long: true
@@ -98,7 +100,7 @@ items:
 
   - section: Größere Aufgaben
 
-  - id: huffman
+  - exercise: huffman
     extra: true
     title: Komprimierung mit Huffman-Kodierung
     kind: challenge
@@ -111,7 +113,7 @@ items:
 
   - section: Differenzieren
 
-  - id: automatic-differentiation
+  - exercise: automatic-differentiation
     extra: true
     title: Automatisches Differenzieren
     kind: challenge
@@ -125,18 +127,18 @@ items:
 
   - section: Lineare Gleichungssysteme
 
-  - id: mat22
+  - exercise: mat22
     title: Rechnen mit 2×2-Matrizen
     code:
       file: code/Mat22.hs
       check: code/Mat22Check.hs
-  - id: log-fib
+  - exercise: log-fib
     title: Die n-te Fibonacci-Zahl in logarithmischer Zeit
     after: [binary-exponentiation, mat22]
     code:
       file: code/LogFib.hs
       check: code/LogFibCheck.hs
-  - id: tropical
+  - exercise: tropical
     extra: true
     title: Kürzeste Wege mit tropischen Zahlen
     kind: challenge
@@ -145,9 +147,9 @@ items:
     tags: [deep-dive]
     after: [block-matrices]
     code:
-      shared: linear-systems
+      shared: 04-pattern-matching/linear-systems
       check: code/TropicalCheck.hs
-  - id: lr-decomposition
+  - exercise: lr-decomposition
     extra: true
     title: LR-Zerlegung
     kind: challenge
@@ -155,12 +157,12 @@ items:
     tags: [deep-dive]
     after: [block-matrices, tropical]
     code:
-      shared: linear-systems
+      shared: 04-pattern-matching/linear-systems
       check: code/LrCheck.hs
 
   - section: Polynome und Eigenwerte
 
-  - id: polynomial-roots
+  - exercise: polynomial-roots
     extra: true
     title: Nullstellen ganzzahliger Polynome
     kind: challenge
@@ -169,7 +171,7 @@ items:
     code:
       shared: polynomials
       check: code/PolynomialCheck.hs
-  - id: eigenvalues
+  - exercise: eigenvalues
     extra: true
     title: Eigenwerte unimodularer Matrizen
     kind: challenge
@@ -182,11 +184,11 @@ items:
 
   - section: Vertiefung
 
-  - page: autodiff-any-derivative
+  - lesson: autodiff-any-derivative
     title: Ableitungen beliebiger Ordnung
     extra: true
 
-  - page: tropical-num-laws
+  - lesson: tropical-num-laws
     title: "`Num`-Gesetze und Halbringe"
     extra: true
 

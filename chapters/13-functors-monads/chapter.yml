@@ -1,28 +1,36 @@
 title: Funktoren, Applicatives und Monaden
 summary: Berechnungen im Kontext abstrahieren und sequenzieren.
 intro: intro.typ
-defaults:
-  scratch: haskell
+scratch: haskell
+shared:
+  search-tools:
+    files: [code/Search.hs, code/GraphColoring.hs]
+  regular-expressions:
+    files: [code/FA.hs]
+    support: [../02-types/code/RegExp.hs]
+  parser:
+    files: [code/MonadicParser.hs, code/RegExpParser.hs]
+    support: [../02-types/code/RegExp.hs]
 items:
   - section: Funktoren
 
-  - id: type-constructor-classes
+  - exercise: type-constructor-classes
     title: Typkonstruktorklassen
-  - id: tcc-instances
+  - exercise: tcc-instances
     title: Instanzen einer Typkonstruktorklasse
-  - id: functor-laws
+  - exercise: functor-laws
     title: "Die `Functor`-Gesetze"
     start-here: true
-  - id: functor-kind
+  - exercise: functor-kind
     title: Der Kind von f
-  - id: functor-instances
+  - exercise: functor-instances
     title: "`Functor`-Instanzen"
     start-here: true
-  - id: invalid-functors
+  - exercise: invalid-functors
     title: "Ungültige `Functor`-Instanzen"
-  - id: functor-law-proofs
+  - exercise: functor-law-proofs
     title: "Die `Functor`-Gesetze zeigen"
-  - id: bifunctor
+  - exercise: bifunctor
     title: Bifunktoren
     level: 2
     code:
@@ -30,14 +38,14 @@ items:
 
   - section: Applicatives
 
-  - id: applicative-laws
+  - exercise: applicative-laws
     title: "Die `Applicative`-Gesetze"
-  - id: applicative-instances
+  - exercise: applicative-instances
     title: "`Applicative`-Instanzen"
-  - id: applicative-fmap
+  - exercise: applicative-fmap
     title: "`fmap` und `(<*>)`"
     level: 2
-  - id: zip-list
+  - exercise: zip-list
     title: "`ZipList`"
     kind: challenge
     level: 2
@@ -48,55 +56,55 @@ items:
 
   - section: Monaden
 
-  - id: monad-laws
+  - exercise: monad-laws
     title: "Die `Monad`-Gesetze"
     start-here: true
-  - id: monad-instances
+  - exercise: monad-instances
     title: "`Monad`-Instanzen"
     start-here: true
-  - id: general-type-join
+  - exercise: general-type-join
     title: "Der Typ von mmx >>= id"
-  - id: monad-effects
+  - exercise: monad-effects
     title: Welche Monade für welchen Effekt?
-  - id: monad-sequencing
+  - exercise: monad-sequencing
     title: "Sequenzierung in `Maybe` und Listen"
-  - id: bind-vs-fmap
+  - exercise: bind-vs-fmap
     title: "`(>>=)` und `fmap`"
-  - id: monad-from-bind
+  - exercise: monad-from-bind
     title: "Alles aus `(>>=)`"
     level: 2
     code:
       language: haskell
-  - id: kleisli
+  - exercise: kleisli
     title: Monadische Funktionen komponieren
     level: 2
     code:
       language: haskell
-  - id: fiction-fix
+  - exercise: fiction-fix
     title: Fehler in Instanzen finden
     level: 2
-  - id: identity-instances
+  - exercise: identity-instances
     title: Die Identity-Monade
     level: 1
     code:
       language: haskell
-  - id: non-empty-instances
+  - exercise: non-empty-instances
     title: "Instanzen für `NonEmpty`"
     level: 2
     code:
       language: haskell
-  - id: reader
+  - exercise: reader
     title: Die Reader-Monade
     level: 2
     start-here: true
-  - id: list-writer
+  - exercise: list-writer
     title: "Die `ListWriter`-Monade"
     level: 2
     tags: [level-up]
     after: [reader]
     code:
       language: haskell
-  - id: monadic-functions
+  - exercise: monadic-functions
     title: Programmieren mit beliebigen Monaden
     level: 2
     long: true
@@ -106,24 +114,24 @@ items:
 
   - section: Fehlschläge
 
-  - id: guard-monadzero
+  - exercise: guard-monadzero
     title: guard
     level: 2
     tags: [level-up]
     code:
       language: haskell
-  - id: alternative-zero
+  - exercise: alternative-zero
     title: guard für Applicatives
     level: 2
     after: [guard-monadzero]
     code:
       language: haskell
-  - id: safe-div-applicative
+  - exercise: safe-div-applicative
     title: "Sichere Division ohne `(>>=)`"
     after: [guard-monadzero]
     code:
       language: haskell
-  - id: eval-errors
+  - exercise: eval-errors
     title: Fehlerbehandlung mit Monaden
     level: 3
     long: true
@@ -132,23 +140,23 @@ items:
     code:
       file: code/EvalErrors.hs
       check: code/EvalErrorsCheck.hs
-  - id: list-monad-lc
+  - exercise: list-monad-lc
     title: Listenmonade und list comprehensions
     level: 2
     after: [guard-monadzero]
 
   - section: do-Notation
 
-  - id: do-to-bind
+  - exercise: do-to-bind
     title: "Von `do` zu `(>>=)`"
     start-here: true
-  - id: bind-to-do
+  - exercise: bind-to-do
     title: "Von `(>>=)` zu `do`"
-  - id: do-return
+  - exercise: do-return
     title: "Was macht `return`?"
-  - id: do-if-error
+  - exercise: do-if-error
     title: "Ein Fehler in einem `do`"
-  - id: do-patterns
+  - exercise: do-patterns
     title: "Muster in der `do`-Notation"
     level: 2
     long: true
@@ -156,20 +164,20 @@ items:
 
   - section: Monaden anwenden
 
-  - id: all-trees
+  - exercise: all-trees
     title: Alle Bäume
     level: 2
     long: true
     code:
       file: code/AllTrees.hs
       check: code/AllTreesCheck.hs
-  - id: fold-deep
+  - exercise: fold-deep
     title: "Falten mit `fmap`"
     level: 2
-  - id: fold-t1-t2
+  - exercise: fold-t1-t2
     title: Faltungen mit gleicher Signatur
     level: 2
-  - id: sequence-state
+  - exercise: sequence-state
     title: Sequenzierung zustandsabhängiger Berechnungen
     level: 2
     long: true
@@ -177,7 +185,7 @@ items:
     code:
       file: code/SequenceState.hs
       check: code/SequenceStateCheck.hs
-  - id: graph-reachability
+  - exercise: graph-reachability
     title: Erreichbarkeit in Graphen
     kind: challenge
     level: 2
@@ -189,7 +197,7 @@ items:
 
   - section: Suchen
 
-  - id: search
+  - exercise: search
     extra: true
     title: Suchen
     kind: challenge
@@ -199,7 +207,7 @@ items:
     code:
       shared: search-tools
       check: code/SearchCheck.hs
-  - id: graph-coloring
+  - exercise: graph-coloring
     extra: true
     title: Graphfärbungsproblem
     kind: challenge
@@ -212,7 +220,7 @@ items:
 
   - section: Reguläre Ausdrücke und Automaten
 
-  - id: thompson
+  - exercise: thompson
     title: Thompson-Konstruktion
     kind: challenge
     level: 2
@@ -221,7 +229,7 @@ items:
     code:
       shared: regular-expressions
       check: code/ThompsonCheck.hs
-  - id: epsilon-elimination
+  - exercise: epsilon-elimination
     title: Elimination von ε-Transitionen
     kind: challenge
     level: 2
@@ -230,7 +238,7 @@ items:
     code:
       shared: regular-expressions
       check: code/EpsilonCheck.hs
-  - id: powerset-construction
+  - exercise: powerset-construction
     title: Potenzmengenkonstruktion
     kind: challenge
     level: 2
@@ -239,7 +247,7 @@ items:
     code:
       shared: regular-expressions
       check: code/PowersetCheck.hs
-  - id: state-elimination
+  - exercise: state-elimination
     title: Zustandseliminierung
     kind: challenge
     level: 2
@@ -251,7 +259,7 @@ items:
 
   - section: Parser
 
-  - id: parser-monadic
+  - exercise: parser-monadic
     title: Monadische Parser
     kind: challenge
     level: 2
@@ -261,7 +269,7 @@ items:
     code:
       shared: parser
       check: code/ParserMonadicCheck.hs
-  - id: regexp-parser
+  - exercise: regexp-parser
     title: Parser für reguläre Ausdrücke
     kind: challenge
     level: 2
@@ -274,7 +282,7 @@ items:
 
   - section: Vertiefung
 
-  - page: parsers-further
+  - lesson: parsers-further
     title: Tiefer in Parser einsteigen
 
   - checklist: selbstevaluation-funktoren-monaden

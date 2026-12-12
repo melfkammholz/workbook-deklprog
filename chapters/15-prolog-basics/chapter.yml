@@ -1,72 +1,80 @@
 title: "Prolog, Prolog!"
 summary: "Relationen statt Funktionen: Fakten, Regeln und Anfragen."
 intro: intro.typ
-defaults:
-  scratch: prolog
+scratch: prolog
+shared:
+  chords:
+    files: [code/Chords.pl]
+  peano:
+    files: [code/Peano.pl]
 items:
   - section: Grundlagen
 
-  - id: prolog-variables
+  - lesson: relationen-statt-funktionen
+    title: Relationen statt Funktionen
+  - exercise: prolog-variables
     title: Variablen in Haskell und Prolog
-  - id: prolog-principle
+  - exercise: functions-as-relations
+    title: Funktionen als Relationen
+  - exercise: bool-functions
+    title: "Funktionen nach `Bool`"
+  - lesson: fakten-regeln-anfragen
+    title: Fakten, Regeln und Anfragen
+  - exercise: prolog-principle
     title: Das Berechnungsprinzip von Prolog
     start-here: true
-  - id: prolog-rule-statement
+  - exercise: prolog-rule-statement
     title: Eine Aussage als Programm
-  - id: functions-as-relations
-    title: Funktionen als Relationen
-  - id: bool-functions
-    title: "Funktionen nach `Bool`"
-  - id: prolog-logic-syntax
+  - exercise: prolog-logic-syntax
     title: Prolog und Aussagenlogik
-  - id: fol-subset
+  - exercise: fol-subset
     title: Eine echte Teilmenge
-  - id: fact-rule-terms
+  - exercise: fact-rule-terms
     title: Fakt, Regel, Klausel, Prädikat, Relation
-  - id: prolog-tree-term
+  - exercise: prolog-tree-term
     title: Datentypen als Terme
-  - id: equality-prolog
+  - exercise: equality-prolog
     title: Gleichheit in Prolog
-  - id: unify-concepts
+  - exercise: unify-concepts
     title: Konzepte hinter Anfragen
 
   - section: Relationen und Listen
 
-  - id: count-answers
+  - exercise: count-answers
     title: Wie viele Ergebnisse?
     start-here: true
-  - id: relations-append
+  - exercise: relations-append
     title: In Relationen denken
     level: 2
-  - id: sublist-results
+  - exercise: sublist-results
     title: Alle Teillisten
-  - id: zip-prolog
+  - exercise: zip-prolog
     title: "`zip` und `unzip`"
     code:
       language: prolog
-  - id: append-predicates
+  - exercise: append-predicates
     title: "Listenprädikate mit `append`"
     level: 2
     long: true
     code:
       language: prolog
-  - id: not-member-bug
+  - exercise: not-member-bug
     title: Ein falsches not_member
     level: 2
-  - id: nth-peano
+  - exercise: nth-peano
     title: Das n-te Element
     code:
       language: prolog
-  - id: dice-nondeterminism
+  - exercise: dice-nondeterminism
     title: Nichtdeterminismus und die Listenmonade
     code:
       language: prolog
-  - id: fib-control
+  - exercise: fib-control
     title: Fibonacci und der Programmablauf
 
   - section: Graphen
 
-  - id: reachable-prolog
+  - exercise: reachable-prolog
     title: Erreichbarkeit in Graphen
     level: 2
     long: true
@@ -77,16 +85,16 @@ items:
 
   - section: Akkorde
 
-  - id: chord-terms
+  - exercise: chord-terms
     title: Atome, Fakten, Regeln und Variablen
-  - id: semitone-append
+  - exercise: semitone-append
     title: "Halbtonschritte mit `append`"
     level: 2
     after: [chord-terms]
     code:
       shared: chords
       check: code/SemitoneCheck.pl
-  - id: all-major
+  - exercise: all-major
     title: Diatonische Dur-Akkorde
     level: 2
     after: [chord-terms]
@@ -96,7 +104,7 @@ items:
 
   - section: Peano-Zahlen
 
-  - id: peano
+  - exercise: peano
     title: Peano-Arithmetik
     level: 2
     code:

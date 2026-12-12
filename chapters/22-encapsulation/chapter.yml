@@ -1,10 +1,9 @@
 title: Kapselung des Nichtdeterminismus
 summary: Alle Lösungen einsammeln mit findall/3.
 intro: intro.typ
-defaults:
-  scratch: prolog
+scratch: prolog
 items:
-  - id: all-trees-prolog
+  - exercise: all-trees-prolog
     title: Alle Bäume
     level: 2
     long: true
@@ -13,7 +12,7 @@ items:
       language: prolog
       file: code/AllTrees.pl
       check: code/AllTreesCheck.pl
-  - id: all-btrees
+  - exercise: all-btrees
     title: Alle Binärbäume
     level: 2
     after: [count-nodes]

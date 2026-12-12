@@ -1,32 +1,31 @@
 title: Ausdrücke und einfache Funktionen
 summary: Ausdrücke, Funktionen, Rekursion - die elementaren Bausteine funktionaler Programme.
 intro: intro.typ
-defaults:
-  scratch: haskell
+scratch: haskell
 items:
-  # - page: vorwort
+  # - lesson: vorwort
   #   title: Vorwort
 
   # - section: Ausdrücke und einfache Funktionen
 
-  - id: expressions-everything
+  - exercise: expressions-everything
     title: "\"Everything is an expression.\""
-  - id: side-effects
+  - exercise: side-effects
     title: Seiteneffektfrei
     start-here: true
-  - id: strong-typing
+  - exercise: strong-typing
     title: Streng getypte Programmiersprachen
-  - id: loops
+  - exercise: loops
     title: Schleifen in Haskell?
     start-here: true
-  - id: conditionals
+  - exercise: conditionals
     title: Bedingte Ausdrücke
-  - id: typing-pros-cons
+  - exercise: typing-pros-cons
     title: Pros & Cons von streng getypten Programmiersprachen
-  - id: imperative-variables
+  - exercise: imperative-variables
     title: Imperative Variablen in Haskell?
     start-here: true
-  - id: slot-machine
+  - exercise: slot-machine
     title: Einarmiger Bandit
     level: 2
     start-here: true
@@ -36,17 +35,17 @@ items:
 
   # - section: Rekursion
 
-  - id: recursion-care
+  - exercise: recursion-care
     title: Nie wieder stack overflows!
     tags: [rekursion]
     start-here: true
-  - id: mutual-recursion
+  - exercise: mutual-recursion
     tags: [rekursion]
     title: Gegenseitige Rekursion
     after: [recursion-care]
-  - id: local-definitions
+  - exercise: local-definitions
     title: Lokale Definitionen
-  - id: binary-exponentiation
+  - exercise: binary-exponentiation
     tags: [rekursion]
     title: Binäre Exponentiation
     start-here: true
@@ -54,11 +53,11 @@ items:
     code:
       file: code/BinaryExponentiation.hs
       check: code/BinaryExponentiationCheck.hs
-  - id: let-evaluation
+  - exercise: let-evaluation
     title: "Laziness in `let`"
-  - id: if-typecheck
+  - exercise: if-typecheck
     title: Typen in bedingten Ausdrücken
-  - id: no-result
+  - exercise: no-result
     title: Die partielleste Funktion
     code:
       language: haskell

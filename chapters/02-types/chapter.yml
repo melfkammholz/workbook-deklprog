@@ -1,31 +1,30 @@
 title: Algebraische Datentypen
 summary: Eigene Datentypen definieren und Funktionen darüber schreiben.
 intro: intro.typ
-defaults:
-  scratch: haskell
+scratch: haskell
 items:
-  - id: adt-definition
+  - exercise: adt-definition
     title: Algebraische Datentypen definieren
-  - id: adt-kinds
+  - exercise: adt-kinds
     title: Aufzählungstypen, Verbundstypen und rekursive Datentypen
     start-here: true
-  - id: prelude-constructors
+  - exercise: prelude-constructors
     title: Typen aus der Prelude
-  - id: int-list-length
+  - exercise: int-list-length
     title: "Die Länge einer `IntList`"
     start-here: true
     code:
       language: haskell
-  - id: show-values
+  - exercise: show-values
     title: Werte im GHCi anzeigen
-  - id: define-functions
+  - exercise: define-functions
     title: Wie definieren wir Funktionen?
-  - id: non-empty
+  - exercise: non-empty
     title: Listen mit mindestens einem Element
     level: 2
     code:
       language: haskell
-  - id: todo-list
+  - exercise: todo-list
     title: Zustand in einem Datentyp
     level: 2
     start-here: true
@@ -36,12 +35,12 @@ items:
 
   - section: Reguläre Ausdrücke und Automaten
 
-  - id: regexp-type
+  - exercise: regexp-type
     title: Algebraischer Datentyp für reguläre Ausdrücke
     level: 2
     code:
       language: haskell
-  - id: brzozowski
+  - exercise: brzozowski
     title: Brzozowski-Ableitung formaler Sprachen
     kind: challenge
     level: 3
@@ -55,7 +54,7 @@ items:
 
   - section: Vertiefung
 
-  - page: member-continuations
+  - lesson: member-continuations
     title: Das Wortproblem mit continuations
     extra: true
 

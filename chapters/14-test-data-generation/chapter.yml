@@ -1,21 +1,20 @@
 title: Automatische Testdatengenerierung
 summary: Eigene Generatoren schreiben und verstehen, wie QuickCheck funktioniert.
 intro: intro.typ
-defaults:
-  scratch: haskell
+scratch: haskell
 items:
-  - id: such-that
+  - exercise: such-that
     title: "`suchThat`"
     level: 2
     code:
       language: haskell
-  - id: positive-modifier
+  - exercise: positive-modifier
     title: Der Modifier Positive
     level: 2
     after: [such-that]
     code:
       language: haskell
-  - id: quickcheck-simple
+  - exercise: quickcheck-simple
     extra: true
     title: "Funktionen mit variabler Argumentanzahl am Beispiel `quickCheck`"
     kind: challenge
@@ -25,7 +24,7 @@ items:
     code:
       file: code/SimpleQuickCheck.hs
       check: code/SimpleQuickCheckCheck.hs
-  - id: quickcheck-prng
+  - exercise: quickcheck-prng
     extra: true
     title: Zufällige Parameter in QuickCheck
     kind: challenge
@@ -39,7 +38,7 @@ items:
 
   - section: Reguläre Ausdrücke und Automaten
 
-  - id: regexp-arbitrary
+  - exercise: regexp-arbitrary
     title: Zufällige reguläre Ausdrücke
     level: 2
     long: true

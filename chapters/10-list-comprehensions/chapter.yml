@@ -1,18 +1,17 @@
 title: List Comprehensions
 summary: Listen beschreiben statt zusammenbauen.
 intro: intro.typ
-defaults:
-  scratch: haskell
+scratch: haskell
 items:
-  - id: lc-math
+  - exercise: lc-math
     title: Das Vorbild von list comprehensions
-  - id: lc-parts
+  - exercise: lc-parts
     title: Die Teile einer list comprehension
-  - id: lc-basics
+  - exercise: lc-basics
     title: "`map`, `filter` und `concatMap`"
     code:
       language: haskell
-  - id: lc-translate
+  - exercise: lc-translate
     title: List comprehensions übersetzen
     level: 2
     start-here: true

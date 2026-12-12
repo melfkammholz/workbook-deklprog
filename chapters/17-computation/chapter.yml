@@ -1,131 +1,130 @@
 title: Rechnen in der Logikprogrammierung
 summary: Unifikation, SLD-Resolution und wie Prolog Anfragen beweist.
 intro: intro.typ
-defaults:
-  scratch: prolog
+scratch: prolog
 items:
   - section: Terme und Substitutionen
 
-  - id: modus-ponens
+  - exercise: modus-ponens
     title: Modus ponens
-  - id: resolution-simple
+  - exercise: resolution-simple
     title: Das einfache Resolutionsprinzip
-  - id: resolution-provable
+  - exercise: resolution-provable
     title: Beweisbarkeit
-  - id: terms-definition
+  - exercise: terms-definition
     title: Wie sind Terme definiert?
-  - id: terms-syntax
+  - exercise: terms-syntax
     title: Syntaktisch korrekte Terme
-  - id: substitution-method
+  - exercise: substitution-method
     title: Variablen ersetzen
-  - id: substitution-definition
+  - exercise: substitution-definition
     title: Die Substitution auf Termen
-  - id: substitution-apply
+  - exercise: substitution-apply
     title: Substitutionen anwenden
-  - id: substitution-welldefined
+  - exercise: substitution-welldefined
     title: Wohldefinierte Substitutionen
-  - id: substitution-stepwise
+  - exercise: substitution-stepwise
     title: Schritt für Schritt substituieren
-  - id: substitution-not-equal
+  - exercise: substitution-not-equal
     title: Zwei verschiedene Substitutionen
-  - id: substitution-in-sat
+  - exercise: substitution-in-sat
     title: Substitution im SAT-Löser
-  - id: composition-results
+  - exercise: composition-results
     title: Kompositionen berechnen
-  - id: composition-not-commutative
+  - exercise: composition-not-commutative
     title: Die Reihenfolge der Komposition
-  - id: composition-overwrite
+  - exercise: composition-overwrite
     title: Komposition mit gleicher Variable
-  - id: composition-not-union
+  - exercise: composition-not-union
     title: Komposition und Vereinigung
-  - id: composition-conditions
+  - exercise: composition-conditions
     title: Die Bedingungen der Komposition
     level: 2
 
   - section: Unifikation
 
-  - id: literal-match
+  - exercise: literal-match
     title: Wann passt ein Literal?
-  - id: unifiable-definition
+  - exercise: unifiable-definition
     title: Unifizierbarkeit
-  - id: unifier-mgu
+  - exercise: unifier-mgu
     title: Unifikatoren und allgemeinste Unifikatoren
-  - id: mgu-exists
+  - exercise: mgu-exists
     title: Wann gibt es einen allgemeinsten Unifikator?
-  - id: disagreement-set
+  - exercise: disagreement-set
     title: Die Unstimmigkeitsmenge
-  - id: disagreement-check
+  - exercise: disagreement-check
     title: Unstimmigkeitsmengen prüfen
-  - id: ds-check-g
+  - exercise: ds-check-g
     title: Eine verdächtige Unstimmigkeitsmenge
-  - id: unify-list-lengths
+  - exercise: unify-list-lengths
     title: Listen verschiedener Länge
-  - id: find-mgus
+  - exercise: find-mgus
     title: Allgemeinste Unifikatoren finden
     start-here: true
-  - page: unification-mistakes
+  - lesson: unification-mistakes
     title: Häufige Fehler bei der Unifikation
-  - id: substitution-idempotent
+  - exercise: substitution-idempotent
     title: Eine Substitution zweimal anwenden
-  - id: check-unifier
+  - exercise: check-unifier
     title: Einen Unifikator prüfen
-  - id: mgu-property
+  - exercise: mgu-property
     title: Warum allgemeinst?
-  - id: ds-empty
+  - exercise: ds-empty
     title: Eine leere Unstimmigkeitsmenge
-  - id: unification-terminates
+  - exercise: unification-terminates
     title: Terminierung der Unifikation
-  - id: unification-failures
+  - exercise: unification-failures
     title: Fehlschläge der Unifikation
-  - id: occurs-naive
+  - exercise: occurs-naive
     title: Naiv weiterrechnen
-  - id: occurs-check
+  - exercise: occurs-check
     title: Der Vorkommenstest
-  - id: substitution-on-terms
+  - exercise: substitution-on-terms
     title: Substitutionen auf Termen
     level: 2
-  - id: unification-course
+  - exercise: unification-course
     title: Ein Verlauf des Algorithmus
     level: 2
-  - id: exponential-example
+  - exercise: exponential-example
     title: Exponentielle Laufzeit
     level: 2
-  - id: exponential-why
+  - exercise: exponential-why
     title: Woher die exponentielle Laufzeit kommt
     level: 2
     after: [exponential-example]
 
   - section: SLD-Resolution
 
-  - id: sld-components
+  - exercise: sld-components
     title: Das allgemeine Resolutionsprinzip
-  - id: selection-function
+  - exercise: selection-function
     title: Die Selektionsfunktion
-  - id: sld-step
+  - exercise: sld-step
     title: Ein Resolutionsschritt
-  - id: rename-variables
+  - exercise: rename-variables
     title: Variablen umbenennen
     level: 2
-  - id: rename-essential
+  - exercise: rename-essential
     title: Ein essentieller Schritt
-  - id: sld-structure
+  - exercise: sld-structure
     title: Die Struktur eines SLD-Baums
-  - page: sld-trees
+  - lesson: sld-trees
     title: SLD-Bäume
-  - id: sld-tree-simple
+  - exercise: sld-tree-simple
     title: Ein erster SLD-Baum
     start-here: true
-  - id: sld-tree-recursive
+  - exercise: sld-tree-recursive
     title: Ein SLD-Baum mit Rekursion
     level: 2
     start-here: true
     after: [sld-tree-simple]
-  - id: sld-tree-cut
+  - exercise: sld-tree-cut
     title: Ein SLD-Baum mit Cut
     level: 2
     after: [sld-tree-simple]
     similar: [cut-sld]
-  - id: sld-tree-member
+  - exercise: sld-tree-member
     title: "SLD-Baum für `member`"
     level: 2
     after: [sld-tree-recursive]
@@ -134,20 +133,20 @@ items:
       language: sld
       file: code/member.sld
       program: code/member.pl
-  - page: sld-exams
+  - lesson: sld-exams
     title: Weitere SLD-Aufgaben
-  - id: append-unifier
+  - exercise: append-unifier
     title: "Ein Schritt von `append`"
-  - id: upto-graph
+  - exercise: upto-graph
     title: Lösungen schneller berechnen
     level: 2
-  - id: nth-trace
+  - exercise: nth-trace
     title: Was ist schief gelaufen?
     level: 2
-  - id: occurs-sld
+  - exercise: occurs-sld
     title: Unifikation im SLD-Baum
     level: 2
-  - id: sld-graphviz
+  - exercise: sld-graphviz
     extra: true
     title: SLD-Bäume generieren
     kind: challenge
@@ -156,22 +155,22 @@ items:
 
   - section: Auswertung in Prolog
 
-  - id: complete-strategy
+  - exercise: complete-strategy
     title: Eine vollständige Strategie
-  - id: dfs-preferred
+  - exercise: dfs-preferred
     title: Warum Tiefensuche?
-  - id: child-order
+  - exercise: child-order
     title: Die Reihenfolge der Kinder
-  - id: backtracking-role
+  - exercise: backtracking-role
     title: Die Rolle von Backtracking
-  - id: binding-variables
+  - exercise: binding-variables
     title: Variablen binden
-  - id: clause-order
+  - exercise: clause-order
     title: Spezialfälle zuerst
-  - id: fruit-salad
+  - exercise: fruit-salad
     title: Obstsalat
     level: 1
-  - id: prolog-lists
+  - exercise: prolog-lists
     title: Listen in Prolog
 
   - checklist: selbstevaluation-rechnen

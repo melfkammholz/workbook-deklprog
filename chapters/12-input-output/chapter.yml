@@ -1,49 +1,48 @@
 title: Ein- und Ausgabe
 summary: Seiteneffekte beschreiben, ohne die Reinheit aufzugeben.
 intro: intro.typ
-defaults:
-  scratch: haskell
+scratch: haskell
 items:
   - section: Grundlagen
 
-  - id: referential-transparency
+  - exercise: referential-transparency
     title: Referenzielle Transparenz
-  - id: io-type
+  - exercise: io-type
     title: "Der Typ `IO a`"
-  - id: io-combine
+  - exercise: io-combine
     title: "`IO`-Aktionen kombinieren"
-  - id: io-sequencing
+  - exercise: io-sequencing
     title: "Die Reihenfolge von `IO`-Aktionen"
     level: 3
     tags: [level-up]
 
   - section: IO-Programme
 
-  - id: read-int
+  - exercise: read-int
     title: Eine Zahl einlesen
     start-here: true
     code:
       language: haskell
-  - id: sum-file
+  - exercise: sum-file
     title: Zahlen aus einer Datei
     level: 1
     code:
       language: haskell
-  - id: liebe-harry
+  - exercise: liebe-harry
     title: Liebe Harry
     code:
       language: haskell
-  - id: dyck
+  - exercise: dyck
     title: Dyck-Wörter
     level: 2
     code:
       language: haskell
-  - id: dirty-dan
+  - exercise: dirty-dan
     title: Der dreckige Dan
     level: 2
     code:
       language: haskell
-  - id: guessing-game
+  - exercise: guessing-game
     title: Ein Rate-Spiel
     level: 2
     long: true

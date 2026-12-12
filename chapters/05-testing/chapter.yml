@@ -1,8 +1,7 @@
 title: Automatisches Testen
 summary: Eigenschaften von Funktionen mit QuickCheck prüfen.
 intro: intro.typ
-defaults:
-  scratch: haskell
+scratch: haskell
 items:
   - section: Eigenschaften mit QuickCheck testen
 
@@ -10,7 +9,7 @@ items:
     title: Warum testen?
   - lesson: quickcheck-eigenschaften
     title: Eigenschaften mit QuickCheck prüfen
-  - id: gesetze-pruefen
+  - exercise: gesetze-pruefen
     title: Gelten diese Gesetze?
     code:
       language: haskell
@@ -18,28 +17,28 @@ items:
     title: "Fallstricke der `quickCheck`-Funktion"
   - lesson: quickcheck-generatoren
     title: Woher kommen die Testdaten?
-  - id: sumtree-eigenschaften
+  - exercise: sumtree-eigenschaften
     title: "Eigenschaften für `sumTree`"
     start-here: true
     level: 2
     code:
       file: code/SumTree.hs
       check: code/SumTreeCheck.hs
-  - id: mirrortree-eigenschaften
+  - exercise: mirrortree-eigenschaften
     title: "Eigenschaften für `mirrorTree`"
     level: 2
     after: [sumtree-eigenschaften]
     code:
       file: code/MirrorTree.hs
       check: code/MirrorTreeCheck.hs
-  - id: tolist-eigenschaften
+  - exercise: tolist-eigenschaften
     title: "Eigenschaften für `toList`"
     level: 2
     after: [sumtree-eigenschaften]
     code:
       file: code/ToList.hs
       check: code/ToListCheck.hs
-  - id: build-balanciert
+  - exercise: build-balanciert
     title: Balancierte Bäume bauen
     start-here: true
     level: 2
@@ -50,23 +49,23 @@ items:
 
   - section: Mehr zu QuickCheck
 
-  - id: quickcheck-search-tree
+  - exercise: quickcheck-search-tree
     title: Eigenschaften von Suchbäumen
     start-here: true
     level: 2
     code:
       language: haskell
-  - id: quickcheck-preconditions
+  - exercise: quickcheck-preconditions
     title: Vorbedingungen in QuickCheck
     start-here: true
-  - id: quickcheck-implication
+  - exercise: quickcheck-implication
     title: "Nachteile von `(==>)`"
     level: 2
     after: [quickcheck-preconditions]
-  - id: testing-limits
+  - exercise: testing-limits
     title: Was Tests zeigen können
   # Noch ohne gutes Beispiel, siehe den Entwurf in der Datei.
-  # - id: quickcheck-reference-implementation
+  # - exercise: quickcheck-reference-implementation
   #   title: Referenz-Implementierungen
   - checklist: selbstevaluation-testen
     text: selfeval.typ

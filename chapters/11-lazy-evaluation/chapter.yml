@@ -1,31 +1,30 @@
 title: Lazy Evaluation
 summary: Nur rechnen, was gebraucht wird, und mit unendlichen Daten arbeiten.
 intro: intro.typ
-defaults:
-  scratch: haskell
+scratch: haskell
 items:
   - section: Grundlagen
 
-  - id: lazy-what
+  - exercise: lazy-what
     title: Was ist Lazy Evaluation?
   - lesson: eval-strategies
     title: Auswertungsstrategien
-  - id: lazy-trigger
+  - exercise: lazy-trigger
     title: Wie Berechnungen angestoßen werden
-  - id: lazy-stronger
+  - exercise: lazy-stronger
     title: Berechnungsstärker
-  - id: lazy-benefits
+  - exercise: lazy-benefits
     title: Praktische Vorteile
-  - id: lazy-sharing
+  - exercise: lazy-sharing
     title: Mehrfache Berechnungen vermeiden
-  - id: lazy-let
+  - exercise: lazy-let
     title: "Division in einem `let`"
-  - id: lazy-length-loop
+  - exercise: lazy-length-loop
     title: Die Länge von loops
     start-here: true
-  - id: foldl-infinite
+  - exercise: foldl-infinite
     title: "`foldl` auf unendlichen Listen"
-  - id: scans
+  - exercise: scans
     title: scanl und scanr
     code:
       language: haskell
@@ -37,14 +36,14 @@ items:
 
   - section: Zyklische Daten
 
-  - id: cyclic-list
+  - exercise: cyclic-list
     title: Zyklische Listen
     level: 2
     long: true
     start-here: true
     code:
       language: haskell
-  - id: doubly-linked
+  - exercise: doubly-linked
     title: Doppelt verkettete Listen
     level: 2
     long: true
@@ -55,7 +54,7 @@ items:
 
   - section: Unendliche Listen und Memoization
 
-  - id: sundaram
+  - exercise: sundaram
     title: Sieb von Sundaram
     kind: challenge
     level: 2
@@ -63,7 +62,7 @@ items:
     code:
       file: code/Sundaram.hs
       check: code/SundaramCheck.hs
-  - id: fixed-point
+  - exercise: fixed-point
     title: Fixpunktverfahren
     kind: challenge
     level: 2
@@ -71,7 +70,7 @@ items:
     code:
       file: code/FixedPoint.hs
       check: code/FixedPointCheck.hs
-  - id: edit-distance
+  - exercise: edit-distance
     extra: true
     title: Editierdistanz
     kind: challenge
@@ -80,7 +79,7 @@ items:
     code:
       file: code/EditDistance.hs
       check: code/EditDistanceCheck.hs
-  - id: grid-path
+  - exercise: grid-path
     extra: true
     title: Minimaler Pfad in einem ganzzahligen Gitter
     kind: challenge
@@ -94,7 +93,7 @@ items:
 
   - section: Reguläre Ausdrücke und Automaten
 
-  - id: automata-trees
+  - exercise: automata-trees
     title: Endliche Automaten als unendliche Bäume
     kind: challenge
     level: 2
@@ -102,13 +101,13 @@ items:
       file: code/AutomataTrees.hs
       check: code/AutomataTreesCheck.hs
 
-  - id: btree-folds
+  - exercise: btree-folds
     title: Baumdurchläufe mit Faltung
     level: 2
     code:
       file: code/BtreeFolds.hs
       check: code/BtreeFoldsCheck.hs
-  - id: replace-max-rec
+  - exercise: replace-max-rec
     title: Maximum ersetzen in einem Durchlauf
     level: 3
     after: [btree-folds]
@@ -118,7 +117,7 @@ items:
 
   - section: Differenzieren
 
-  - id: gradient-descent
+  - exercise: gradient-descent
     title: Gradientenverfahren
     kind: challenge
     level: 2

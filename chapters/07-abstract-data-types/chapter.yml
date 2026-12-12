@@ -1,67 +1,66 @@
 title: Abstrakte Datentypen
 summary: Schnittstellen und ihre Gesetze, unabhängig von der Implementierung.
 intro: intro.typ
-defaults:
-  scratch: haskell
+scratch: haskell
 items:
   - section: Grundlagen
 
   - lesson: adt-einfuehrung
     title: ADTs, Datenstrukturen und Schnittstellen
-  - id: adt-what-is
+  - exercise: adt-what-is
     title: Was ist ein abstrakter Datentyp?
   - lesson: adt-bestandteile
     title: Bestandteile eines ADTs
-  - id: adt-constructors
+  - exercise: adt-constructors
     title: Konstruktoren im ADT
   - lesson: adt-gesetze
     title: Gesetze
-  - id: adt-semantics
+  - exercise: adt-semantics
     title: Die Semantik eines ADTs
-  - id: adt-equality
+  - exercise: adt-equality
     title: Gleichheit auf einem ADT
   - lesson: adt-nutzen
     title: Wozu ADTs?
-  - id: adt-encapsulation
+  - exercise: adt-encapsulation
     title: Datenkapselung in Haskell
 
   - section: Gesetze
 
-  - id: adt-law-values
+  - exercise: adt-law-values
     title: Werte in Gesetzen
     level: 1
-  - id: adt-law-properties
+  - exercise: adt-law-properties
     title: Eigenschaften von Gesetzen
-  - id: adt-preconditions
+  - exercise: adt-preconditions
     title: Bedingungen in Gesetzen
-  - id: array-reverse-law
+  - exercise: array-reverse-law
     title: "Ein Gesetz für `reverse`"
     level: 2
-  - id: array-update-law
+  - exercise: array-update-law
     title: Ein Gesetz für update
     level: 2
-  - id: set-size-law
+  - exercise: set-size-law
     title: Ein falsches Gesetz für Mengen
     level: 2
 
   - section: ADTs angeben
 
-  - id: pomodoro-timer
+  - exercise: pomodoro-timer
     title: Pomodoro-Timer
     level: 2
     start-here: true
-  - id: list-adt
+  - exercise: list-adt
     title: Ein ADT für Listen
     level: 2
     long: true
-  - id: adt-collection
+  - exercise: adt-collection
     title: Eine Sammlung von ADTs
     kind: challenge
     level: 2
     long: true
     code:
       language: haskell
-  - id: queue-adt-critique
+  - exercise: queue-adt-critique
     title: Ein ADT voller Fehler
     level: 2
     long: true

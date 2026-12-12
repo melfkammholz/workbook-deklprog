@@ -1,19 +1,18 @@
 title: Sequenzen
 summary: Ranges und die Typklassen Enum und Bounded.
 intro: intro.typ
-defaults:
-  scratch: haskell
+scratch: haskell
 items:
-  - id: enum-ranges
+  - exercise: enum-ranges
     title: Ranges und Enum
-  - id: enum-defaults
+  - exercise: enum-defaults
     title: Die übrigen Funktionen von Enum
-  - id: direction
+  - exercise: direction
     title: Himmelsrichtungen
     start-here: true
     code:
       language: haskell
-  - id: cycle-from
+  - exercise: cycle-from
     title: Werte im Kreis
     level: 2
     after: [direction]

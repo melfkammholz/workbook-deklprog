@@ -1,14 +1,16 @@
 title: Elementare Programmiertechniken
 summary: Generate-and-test und musterorientierte Prädikate.
 intro: intro.typ
-defaults:
-  scratch: prolog
+scratch: prolog
+shared:
+  sat:
+    files: [code/Sat.pl]
 items:
-  - id: generate-test
+  - exercise: generate-test
     title: Generate-and-test
-  - id: pattern-predicates
+  - exercise: pattern-predicates
     title: Musterorientierte Prädikate
-  - id: combinatorics
+  - exercise: combinatorics
     title: Kombinatorik
     level: 2
     long: true
@@ -16,7 +18,7 @@ items:
       language: prolog
       file: code/Combinatorics.pl
       check: code/CombinatoricsCheck.pl
-  - id: hamilton
+  - exercise: hamilton
     title: Hamiltonkreise
     kind: challenge
     level: 2
@@ -29,7 +31,7 @@ items:
 
   - section: Ein SAT-Löser
 
-  - id: sat-solver
+  - exercise: sat-solver
     title: Erfüllbarkeitsproblem der Aussagenlogik
     kind: challenge
     level: 2
@@ -38,7 +40,7 @@ items:
     code:
       shared: sat
       check: code/SatCheck.pl
-  - id: desugar
+  - exercise: desugar
     title: Implikation und Äquivalenz
     level: 2
     long: true

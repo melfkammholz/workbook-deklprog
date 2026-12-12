@@ -1,13 +1,15 @@
 title: Pattern Matching
 summary: Auf Daten zugreifen und Fälle unterscheiden.
 intro: intro.typ
-defaults:
-  scratch: haskell
+scratch: haskell
+shared:
+  linear-systems:
+    files: [code/LinearAlgebra.hs, code/Tropical.hs]
 items:
-  - id: data-access
+  - exercise: data-access
     title: Auf Daten zugreifen
     start-here: true
-  - id: queue
+  - exercise: queue
     kind: challenge
     title: Queue
     start-here: true
@@ -15,7 +17,7 @@ items:
     code:
       file: code/Queue.hs
       check: code/QueueCheck.hs
-  - id: avl-trees
+  - exercise: avl-trees
     kind: challenge
     title: AVL-Bäume
     level: 2
@@ -26,19 +28,19 @@ items:
 
   - section: Guards
 
-  - id: guard-pitfalls
+  - exercise: guard-pitfalls
     title: Stolperfallen bei Guards
     start-here: true
     code:
       file: code/Guards.hs
-  - id: leap-years
+  - exercise: leap-years
     title: Schaltjahre
     level: 2
     after: [guard-pitfalls]
     code:
       file: code/LeapYear.hs
       check: code/LeapYearCheck.hs
-  - id: rewrite-guards
+  - exercise: rewrite-guards
     title: Guards umschreiben
     after: [guard-pitfalls]
     code:
@@ -47,7 +49,7 @@ items:
 
   - section: Lineare Gleichungssysteme
 
-  - id: block-matrices
+  - exercise: block-matrices
     title: Blockmatrizen
     level: 2
     long: true
@@ -57,7 +59,7 @@ items:
 
   - section: Vertiefung
 
-  - page: queue-guarantees
+  - lesson: queue-guarantees
     title: Queues mit besseren Garantien
     extra: true
 

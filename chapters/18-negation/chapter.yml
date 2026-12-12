@@ -1,22 +1,21 @@
 title: Negation
 summary: Negation als Fehlschlag und ihre Fallstricke.
 intro: intro.typ
-defaults:
-  scratch: prolog
+scratch: prolog
 items:
-  - id: naf
+  - exercise: naf
     title: Negation als Fehlschlag
-  - id: naf-provable
+  - exercise: naf-provable
     title: Wann ist \+ p beweisbar?
-  - id: naf-vs-logic
+  - exercise: naf-vs-logic
     title: Negation in der Logik
     level: 2
-  - id: naf-free-vars
+  - exercise: naf-free-vars
     title: Freie Variablen in der Negation
     start-here: true
-  - id: rule-quantifiers
+  - exercise: rule-quantifiers
     title: Quantoren in Regeln
-  - id: forall
+  - exercise: forall
     title: forall definieren
     after: [not-member-bug]
     code:
