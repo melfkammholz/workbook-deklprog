@@ -1,4 +1,4 @@
-Gegeben sei das folgende Prolog-Programm.
+Gegeben sei das Programm `cut.pl`:
 ```prolog
 q(1).
 q(2).
@@ -6,23 +6,22 @@ r(2).
 p(X) :- q(X), !, r(X).
 p(3).
 ```
-Gib den SLD-Baum für die Anfrage `?- p(Y).` an und markiere, welche Teile durch den Cut
+Zeichne den SLD-Baum für die Anfrage `?- p(Y).` und markiere, welche Teile durch den Cut
 abgeschnitten werden. Welche Lösungen berechnet Prolog? Wie verändert sich das Ergebnis,
 wenn wir den Cut entfernen?
 
+Die Notation ist dieselbe wie in #xref("sld-tree-simple"). Für den Cut kommt hinzu:
+- Gib dem Knoten, in dem der Cut gewählt wird, hinter dem Ziel einen Namen, zum Beispiel
+  `?- !, r(1).   @c`. Sein einziger Schritt ist `| !`.
+- Jede Alternative, die der Cut abschneidet, zeichnest du nicht, sondern schreibst an ihre
+  Stelle `| pruned q/1 #2 by @c`: Die zweite Klausel von `q/1` wird wegen des Cuts in `@c`
+  nicht ausprobiert.
+
+#hint[Der Cut schneidet die Alternativen des Knotens ab, der die Klausel mit dem Cut aufgerufen hat, und die aller Knoten zwischen diesem und dem Cut.]
+#hint[Ein `pruned`-Eintrag steht dort, wo der abgeschnittene Ast stehen würde, also nach den Ästen der Klauseln, die vor ihm kommen.]
+#hint[Nur Alternativen, deren Kopf unifizieren würde, werden als `pruned` aufgeführt.]
+
 #sample[
-  ```text
-  ?- p(Y).
-  |-- p(X1) :- q(X1), !, r(X1).    {Y |-> X1}
-  |   ?- q(X1), !, r(X1).
-  |   |-- q(1).                    {X1 |-> 1}
-  |   |   ?- !, r(1).
-  |   |   |  (Cut)
-  |   |   ?- r(1).
-  |   |   (keine Klausel passt, Fehlschlag)
-  |   |-- q(2).                    abgeschnitten
-  |-- p(3).                        abgeschnitten
-  ```
   Prolog berechnet keine Lösung, die Antwort ist `false`. Ohne den Cut gibt es die
   Lösungen ${Y |-> 2}$ und ${Y |-> 3}$.
 ]

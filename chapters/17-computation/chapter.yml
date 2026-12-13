@@ -114,16 +114,28 @@ items:
   - exercise: sld-tree-simple
     title: Ein erster SLD-Baum
     start-here: true
+    code:
+      language: sld
+      file: code/simple.sld
+      program: code/simple.pl
   - exercise: sld-tree-recursive
     title: Ein SLD-Baum mit Rekursion
     level: 2
     start-here: true
     after: [sld-tree-simple]
+    code:
+      language: sld
+      file: code/append.sld
+      program: code/append.pl
   - exercise: sld-tree-cut
     title: Ein SLD-Baum mit Cut
     level: 2
     after: [sld-tree-simple]
     similar: [cut-sld]
+    code:
+      language: sld
+      file: code/cut.sld
+      program: code/cut.pl
   - exercise: sld-tree-member
     title: "SLD-Baum für `member`"
     level: 2
