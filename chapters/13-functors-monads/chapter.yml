@@ -49,10 +49,16 @@ items:
     title: "`ZipList`"
     kind: challenge
     level: 2
-    long: true
     tags: [level-up]
     code:
-      language: haskell
+      file: code/ZipList.hs
+  - exercise: zip-list-laws
+    title: "`ZipList`-Gesetze"
+    kind: challenge
+    level: 2
+    long: true
+    tags: [level-up]
+    after: [zip-list]
 
   - section: Monaden
 

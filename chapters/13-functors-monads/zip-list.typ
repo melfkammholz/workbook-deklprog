@@ -8,19 +8,17 @@ Das Ziel ist es, `ZipList` als $n$-stellige Generalisierung von
 
 - Implementiere eine `Functor`-Instanz für `ZipList`.
 - Bevor du eine `Applicative`-Instanz für `ZipList`
-  implementierst, überlege warum
+  implementierst, überlege, warum
   ```haskell
   pure :: a -> ZipList a
   pure x = ZipList [x]
   ```
-  keine gültige Definition ist? Welche Gesetze wären verletzt und warum, würde
+  keine gültige Definition ist. Welche Gesetze wären verletzt und warum, würde
   man `pure` so definieren?
 - Implementiere eine `Applicative`-Instanz für `ZipList`.
-- Zeige, dass sowohl die `Functor`- als auch die
-  `Applicative`-Instanz die üblichen geforderten Gesetze erfüllen.
 
 #remark[
-  Das Umwickeln eines Typen mit `newtype`, für den wir bereits
+  Das Umwickeln eines Typs mit `newtype`, für den wir bereits
   Typklasseninstanzen haben, ist ein gängiger Trick, um alternative Instanzen
   für diese Typklassen bereitzustellen.
 
@@ -38,64 +36,47 @@ Das Ziel ist es, `ZipList` als $n$-stellige Generalisierung von
     /= ZipList [1, 2]
     ```
   ]
-  Es muss also dafür gesorgt sein, dass es genügend `id`s in der linken
+  Es muss also dafür gesorgt werden, dass es genügend `id`s in der linken
   `ZipList` gibt.
 ]
 
 #sample[
-  ```haskell
+  *`Functor`-Instanz*
+
+  `fmap` wendet die Funktion mit `map` auf jedes Element der eingewickelten
+  Liste an:
+  ```hs
   instance Functor ZipList where
-    fmap f = ZipList . fmap f . getZipList
+    fmap f (ZipList xs) = ZipList (map f xs)
+  ```
 
+  *Warum nicht `pure x = ZipList [x]`?*
+
+  `(<*>)` verbindet Funktionen und Argumente positionsweise: die erste
+  Funktion mit dem ersten Argument, die zweite mit dem zweiten und so weiter.
+  Ist eine der beiden Listen zu Ende, gibt es keine Paare mehr, und das
+  Ergebnis endet dort. `pure f = ZipList [f]` liefert aber nur für die erste
+  Position eine Funktion. Deshalb schneidet `pure f <*> v` die Liste in `v`
+  nach dem ersten Element ab. Damit sind zwei Gesetze verletzt:
+
+  - Identität: `pure id <*> ZipList [1, 2]` ergibt `ZipList [1]`, nicht
+    `ZipList [1, 2]`.
+  - Komposition: Für `u = ZipList [(+ 1), (+ 2)]`, `v = ZipList [(* 2), (* 3)]`
+    und `w = ZipList [1, 2]` ergibt `pure (.) <*> u <*> v <*> w` die Liste
+    `ZipList [3]`, aber `u <*> (v <*> w)` ergibt `ZipList [3, 8]`.
+
+  Homomorphismus und Interchange gelten dagegen: Auf beiden Seiten steht
+  höchstens ein Element. Damit `pure` nichts abschneidet, muss `pure x` an
+  jeder Position ein `x` liefern, egal wie lang die andere Liste ist, also
+  unendlich viele: `repeat x`.
+
+  *`Applicative`-Instanz*
+
+  `pure x` liefert `x` an jeder Position, `(<*>)` verbindet Funktionen und
+  Argumente positionsweise mit `zipWith ($)`:
+  ```hs
   instance Applicative ZipList where
-    pure = ZipList . repeat
-    zfs <*> zxs = ZipList (zipWith ($) (getZipList zfs) (getZipList zxs))
-
-  -- Functor, Identität
-  --   fmap id (ZipList xs)
-  -- = ZipList (fmap id (getZipList (ZipList xs)))
-  -- = ZipList (fmap id xs)
-  -- = ZipList xs
-  -- = id (ZipList xs)
-
-  -- Functor, Komposition
-  --   fmap (f . g) (ZipList xs)
-  -- = ZipList (fmap (f . g) xs)
-  -- = ZipList (fmap f (fmap g xs))
-  -- = fmap f (ZipList (fmap g xs))
-  -- = fmap f (fmap g (ZipList xs))
-  -- = (fmap f . fmap g) (ZipList xs)
-
-  -- Applicative, Identität
-  --   pure id <*> ZipList xs
-  -- = ZipList (repeat id) <*> ZipList xs
-  -- = ZipList (zipWith ($) (repeat id) xs)
-  -- = ZipList (($) id x1 : ($) id x2 : ... : ($) id xn : [])
-  -- = ZipList xs
-
-  -- Applicative, Komposition
-  --   pure (.) <*> ZipList fs <*> ZipList gs <*> ZipList xs
-  -- = ZipList (repeat (.)) <*> ZipList fs <*> ZipList gs <*> ZipList xs
-  -- = ZipList (map (.) fs) <*> ZipList gs <*> ZipList xs
-  -- = ZipList (zipWith (.) fs gs) <*> ZipList xs
-  -- = ZipList (zipWith ($) (zipWith (.) fs gs) xs)
-  -- = ZipList (f1 (g1 x1) : f2 (g2 x2) : ... : fn (gn xn) : [])
-  -- = ZipList (zipWith ($) fs (zipWith ($) gs xs))
-  -- = ZipList fs <*> ZipList (zipWith ($) gs xs)
-  -- = ZipList fs <*> (ZipList gs <*> ZipList xs)
-
-  -- Applicative, Homomorphismus
-  --   pure f <*> pure x
-  -- = ZipList (repeat f) <*> ZipList (repeat x)
-  -- = ZipList (zipWith ($) (repeat f) (repeat x))
-  -- = ZipList (repeat (f x))
-  -- = pure (f x)
-
-  -- Applicative, Interchange
-  --   ZipList fs <*> pure y
-  -- = ZipList (zipWith ($) fs (repeat y))
-  -- = ZipList (f1 y : f2 y : ... : fn y : [])
-  -- = ZipList (zipWith ($) (repeat ($ y)) fs)
-  -- = pure ($ y) <*> ZipList fs
+    pure x = ZipList (repeat x)
+    ZipList fs <*> ZipList xs = ZipList (zipWith ($) fs xs)
   ```
 ]
