@@ -7,13 +7,14 @@ items:
     title: "`suchThat`"
     level: 2
     code:
-      language: haskell
+      file: code/SuchThat.hs
+      check: code/SuchThatCheck.hs
   - exercise: positive-modifier
     title: Der Modifier Positive
     level: 2
     after: [such-that]
     code:
-      language: haskell
+      file: code/Positive.hs
   - exercise: quickcheck-simple
     extra: true
     title: "Funktionen mit variabler Argumentanzahl am Beispiel `quickCheck`"

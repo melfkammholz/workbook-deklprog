@@ -20,12 +20,3 @@ Jetzt werden keine Testeingaben verworfen.
   #link("https://hackage-content.haskell.org/package/QuickCheck/docs/Test-QuickCheck.html")[type-level modifiers],
   die das Generator-Verhalten verändern.
 ]
-
-#sample[
-  ```haskell
-  newtype Positive a = Positive { getPositive :: a }
-
-  instance (Arbitrary a, Num a, Ord a) => Arbitrary (Positive a) where
-    arbitrary = fmap Positive (fmap abs arbitrary `suchThat` (> 0))
-  ```
-]

@@ -68,7 +68,7 @@ items:
   - exercise: dice-nondeterminism
     title: Nichtdeterminismus und die Listenmonade
     code:
-      language: prolog
+      file: code/Dice.pl
   - exercise: fib-control
     title: Fibonacci und der Programmablauf
 

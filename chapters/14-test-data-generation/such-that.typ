@@ -12,12 +12,3 @@ Implementiere `suchThat`.
   hier die
   #link("https://hackage-content.haskell.org/package/QuickCheck/docs/src/Test.QuickCheck.Gen.html#suchThat")[`suchThat`-Implementierung von QuickCheck].
 ]
-
-#sample[
-  ```haskell
-  suchThat :: Gen a -> (a -> Bool) -> Gen a
-  suchThat g p = g >>= \x -> if p x
-                               then return x
-                               else g `suchThat` p
-  ```
-]

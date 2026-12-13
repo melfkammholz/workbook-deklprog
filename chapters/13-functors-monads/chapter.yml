@@ -125,7 +125,7 @@ items:
     level: 2
     tags: [level-up]
     code:
-      language: haskell
+      file: code/MonadZero.hs
   - exercise: alternative-zero
     title: guard für Applicatives
     level: 2
@@ -136,7 +136,7 @@ items:
     title: "Sichere Division ohne `(>>=)`"
     after: [guard-monadzero]
     code:
-      language: haskell
+      file: code/SafeDiv.hs
   - exercise: eval-errors
     title: Fehlerbehandlung mit Monaden
     level: 3

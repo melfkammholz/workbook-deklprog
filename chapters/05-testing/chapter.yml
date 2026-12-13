@@ -12,7 +12,7 @@ items:
   - exercise: gesetze-pruefen
     title: Gelten diese Gesetze?
     code:
-      language: haskell
+      file: code/Laws.hs
   - lesson: quickcheck-typen
     title: "Fallstricke der `quickCheck`-Funktion"
   - lesson: quickcheck-generatoren

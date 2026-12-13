@@ -41,7 +41,7 @@ Berechne alle Möglichkeiten, wie man drei Würfel werfen kann, um die
 Augenzahl 11 zu erhalten. Gib deine Lösung sowohl in Prolog als auch in
 Haskell an. Um zu prüfen, ob die Summe von drei Zahlen einer anderen Zahl
 entspricht, kannst du `sum3(X, Y, Z, S) :- S is X + Y + Z.`
-nutzen.
+nutzen; es steht schon im Editor.
 
 #sample[
   ```haskell
@@ -56,10 +56,5 @@ nutzen.
     if x + y + z == 11
       then return (x, y, z)
       else []
-  ```
-  ```prolog
-  dice(X) :- member(X, [1, 2, 3, 4, 5, 6]).
-
-  eleven(X, Y, Z) :- dice(X), dice(Y), dice(Z), sum3(X, Y, Z, 11).
   ```
 ]

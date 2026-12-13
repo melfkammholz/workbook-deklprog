@@ -8,7 +8,7 @@ safeDiv a b = guard (b /= 0) >> return (a `div` b)
 ```
 
 - Implementiere die Funktion `guard :: Bool -> Maybe ()` mit
-  `Maybe ()` als konkreten Ergebnistypen.
+  `Maybe ()` als konkreten Ergebnistypen. Im Editor heißt sie `guardMaybe`.
 - Die Typklasse `MonadZero` wird gängigerweise wie folgt definiert.
   ```haskell
   class Monad m => MonadZero m where
@@ -32,21 +32,4 @@ safeDiv a b = guard (b /= 0) >> return (a `div` b)
   `guard` ist auf Basis von `Alternative` bzw.
   `MonadPlus` implementiert. `MonadZero` ist nicht Teil der
   Standardbibliothek, aber es ist definiert als Teil von `MonadPlus`.
-]
-
-#sample[
-  ```haskell
-  class Monad m => MonadZero m where
-    mzero :: m a
-
-  instance MonadZero Maybe where
-    mzero = Nothing
-
-  instance MonadZero [] where
-    mzero = []
-
-  guard :: MonadZero m => Bool -> m ()
-  guard False = mzero
-  guard True  = return ()
-  ```
 ]

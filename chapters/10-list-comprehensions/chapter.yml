@@ -16,7 +16,8 @@ items:
     level: 2
     start-here: true
     code:
-      language: haskell
+      file: code/Translate.hs
+      check: code/TranslateCheck.hs
 
   - checklist: selbstevaluation-list-comprehensions
     text: selfeval.typ
