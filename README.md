@@ -12,29 +12,30 @@ Dieses Workbook basiert auf [DeklProgSelftests](https://github.com/Ziharrk/Deklp
 
 ## Loslegen
 
-1. Richte das Workbook ein, wie es in seinem
-   [README](https://github.com/melfkammholz/workbook#set-it-up) beschrieben ist.
-2. Öffne <http://localhost:8080> und füge diese Adresse als Kurs hinzu:
+Öffne <https://melfkammholz.github.io/workbook-deklprog/>. Das Workbook läuft ganz im Browser: Haskell und Prolog
+werden dort ausgeführt, nichts muss installiert werden. Nach dem ersten Besuch geht es auch offline, und es lässt sich
+als App installieren.
 
-   ```text
-   https://github.com/melfkammholz/workbook-deklprog
-   ```
-
-Wenn es neue Aufgaben gibt, zeigt das Workbook das an. Deine bisherige Arbeit bleibt dabei erhalten.
+Deine Arbeit speichert der Browser. Auf der Startseite kannst du sie in eine Datei sichern und auf einem anderen Gerät oder
+in einem anderen Browser wieder laden. Wenn es neue Aufgaben gibt, zeigt das Workbook das an; deine bisherige Arbeit
+bleibt dabei erhalten.
 
 ## Fehler gefunden?
 
-Bei jeder Aufgabe gibt es einen Link, der hier ein Issue mit Titel und Kennung der Aufgabe anlegt. Deine Lösung wird
-dabei nicht mitgeschickt.
+Lege hier ein [Issue](https://github.com/melfkammholz/workbook-deklprog/issues/new) an und nenne die Aufgabe (Titel
+oder die Kennung aus der Adresse, etwa `#/item/binary-exponentiation`).
 
 ## Für Autorinnen und Autoren
 
-Das Format der Aufgaben beschreibt
-[docs/authoring.md](https://github.com/melfkammholz/workbook/blob/main/docs/authoring.md) im Workbook. Prüfe Änderungen
-vor einem Commit mit
+Das Format beschreiben [format/chapter-yml.md](https://github.com/melfkammholz/workbook/blob/main/format/chapter-yml.md)
+und [format/typst.md](https://github.com/melfkammholz/workbook/blob/main/format/typst.md) im Workbook. Aus dem Ordner
+des Workbooks (Node ≥ 24, nach `npm install`; das GHC-Image wie in seinem README):
 
 ```sh
-docker compose run --rm workbook node server/dist/cli.js lint --render --solutions
+node src/build/cli.ts dev <kurs>      # Vorschau, baut bei jeder Änderung neu
+node src/build/cli.ts build <kurs>    # prüft den Kurs (auch die SLD-Bäume) und baut ihn nach <kurs>/dist
+node test/e2e-solutions.mjs <kurs>/dist .runtime/screenshots 01-expressions-functions …
+                                      # jede Aufgabe mit Tests: Vorlage scheitert, Lösung besteht
 ```
 
-aus dem Ordner des Workbooks, mit diesem Kurs in `compose.override.yaml` eingebunden.
+Jeder Push auf `main` baut den Kurs neu und veröffentlicht ihn auf GitHub Pages (`.github/workflows/pages.yml`).

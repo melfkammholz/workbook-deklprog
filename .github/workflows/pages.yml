@@ -1,0 +1,71 @@
+# Builds the course with the workbook (melfkammholz/workbook, main) and publishes it on GitHub Pages.
+# The GHC image is not in the workbook's git: it is built here from the workbook's runtime/haskell (pinned toolchain)
+# and cached until runtime/haskell changes.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: course
+      - uses: actions/checkout@v5
+        with:
+          repository: melfkammholz/workbook
+          ref: main
+          path: workbook
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: workbook/package-lock.json
+      - name: Install the workbook
+        run: npm ci
+        working-directory: workbook
+      - id: runtime
+        uses: actions/cache@v4
+        with:
+          path: workbook/.runtime/haskell-build/site
+          key: haskell-runtime-${{ hashFiles('workbook/runtime/haskell/**') }}
+      - name: Build the GHC image
+        if: steps.runtime.outputs.cache-hit != 'true'
+        run: |
+          runtime/haskell/setup-toolchain.sh
+          npm run build:runtime
+        working-directory: workbook
+      # Results the build computed for widgets, so GHC starts only for new expressions.
+      - uses: actions/cache@v4
+        with:
+          path: workbook/.runtime/evaluations.json
+          key: evaluations-${{ github.sha }}
+          restore-keys: evaluations-
+      - name: Build
+        run: node workbook/src/build/cli.ts build --out _site course
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
