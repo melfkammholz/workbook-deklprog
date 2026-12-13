@@ -7,7 +7,8 @@ power :: Num a => a -> Integer -> a
 power x n = undefined
 #else
 power _ 0 = 1
+power x 2 = x * x
 power x n
-  | even n    = let h = power x (n `div` 2) in h * h
-  | otherwise = x * power x (n - 1)
+  | even n    = power (power x (n `div` 2)) 2
+  | otherwise = x * power (power x ((n - 1) `div` 2)) 2
 #endif
