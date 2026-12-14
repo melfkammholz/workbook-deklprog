@@ -1,6 +1,6 @@
-In #xref("relationen-statt-funktionen") haben wir ein erstes Prolog-Programm
-gesehen. Hier sehen wir uns an, woraus ein Prolog-Programm besteht, wie Prolog
-damit rechnet und was das mit Logik zu tun hat. Zur Erinnerung das Programm:
+Woraus besteht ein Prolog-Programm, wie rechnet Prolog damit, und was hat das
+mit Logik zu tun? Als Beispiel dient wieder der Stammbaum der Tiere aus
+#xref("relationen-statt-funktionen"):
 
 ```prolog
 parent(mammal,  animal).

@@ -12,6 +12,8 @@ items:
 
   - lesson: relationen-statt-funktionen
     title: Relationen statt Funktionen
+  - lesson: haskell-und-prolog
+    title: Von Haskell nach Prolog
   - exercise: prolog-variables
     title: Variablen in Haskell und Prolog
   - exercise: functions-as-relations

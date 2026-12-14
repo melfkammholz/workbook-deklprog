@@ -252,11 +252,16 @@ benutzen:
 
 #table(
   columns: 3,
-  [*Anfrage*], [*Frage*], [*in Haskell*],
-  [`?- parent(dog, Y).`], [Zu welcher Gruppe gehört `dog`?], [`parent Dog`],
-  [`?- parent(X, bird).`], [Welche Taxa gehören zu `bird`?], [`children Bird`],
-  [`?- parent(dog, mammal).`], [Gehört `dog` zu `mammal`?], [`parent Dog == Just Mammal`],
-  [`?- parent(X, Y).`], [Welche Paare stehen in Beziehung?], [`[(c, p) | c <- [minBound ..], Just p <- [parent c]]`],
+  table.header([Anfrage], [Frage], [in Haskell]),
+  [`?- parent(dog, Y).`], [Zu welcher Gruppe gehört `dog`?], [```haskell parent Dog```],
+  [`?- parent(X, bird).`], [Welche Taxa gehören zu `bird`?], [```haskell children Bird```],
+  [`?- parent(dog, mammal).`], [Gehört `dog` zu `mammal`?], [```haskell parent Dog == Just Mammal```],
+  [`?- parent(X, Y).`], [Welche Paare stehen in Beziehung?], [
+    ```haskell
+    [(c, p) | c <- [minBound ..],
+              Just p <- [parent c]]
+    ```
+  ],
 )
 
 Das gilt für jede Relation. Nehmen wir eine dreistellige Relation `r`. In
@@ -266,7 +271,7 @@ Ausgaben:
 
 #table(
   columns: 3,
-  [*Anfrage*], [*Eingaben*], [*Ausgaben*],
+  table.header([Anfrage], [Eingaben], [Ausgaben]),
   [`?- r(a, b, Z).`], [erste und zweite Stelle], [dritte Stelle],
   [`?- r(a, Y, c).`], [erste und dritte Stelle], [zweite Stelle],
   [`?- r(X, Y, c).`], [dritte Stelle], [erste und zweite Stelle],
@@ -289,4 +294,4 @@ Schreiben eines Prädikats lohnt es sich darum, nicht zu fragen "Was berechnet
 es?", sondern "Welche Werte stehen zueinander in Beziehung?".
 
 
-#practice("prolog-variables", "functions-as-relations", "bool-functions")
+#practice("prolog-variables")
