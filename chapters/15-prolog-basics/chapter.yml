@@ -40,6 +40,14 @@ items:
   - exercise: unify-concepts
     title: Konzepte hinter Anfragen
 
+  - section: Biathlon-Weltcup
+
+  - exercise: biathlon
+    title: Biathlon-Weltcup
+    after: [fakten-regeln-anfragen]
+    code:
+      language: prolog
+
   - section: Relationen und Listen
 
   - exercise: count-answers

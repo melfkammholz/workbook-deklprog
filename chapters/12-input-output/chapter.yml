@@ -2,9 +2,15 @@ title: Ein- und Ausgabe
 summary: Seiteneffekte beschreiben, ohne die Reinheit aufzugeben.
 intro: intro.typ
 scratch: haskell
+shared:
+  black-jack:
+    files: [code/BlackJack.hs]
+    support: [code/Cards.hs]
 items:
   - section: Grundlagen
 
+  - lesson: io-wiederholung
+    title: "Seiteneffekte mit `IO`"
   - exercise: referential-transparency
     title: Referenzielle Transparenz
   - exercise: io-type
@@ -22,33 +28,54 @@ items:
     title: Eine Zahl einlesen
     start-here: true
     code:
-      language: haskell
+      file: code/ReadInt.hs
+      check: code/ReadIntCheck.hs
+  - exercise: yes-no-question
+    title: Eine Ja-Nein-Frage
+    level: 1
+    code:
+      shared: black-jack
+      check: code/YesNoCheck.hs
   - exercise: sum-file
     title: Zahlen aus einer Datei
     level: 1
     code:
-      language: haskell
+      file: code/SumFile.hs
+      check: code/SumFileCheck.hs
   - exercise: liebe-harry
     title: Liebe Harry
     code:
-      language: haskell
+      file: code/LiebeHarry.hs
+      check: code/LiebeHarryCheck.hs
   - exercise: dyck
     title: Dyck-Wörter
     level: 2
     code:
-      language: haskell
+      file: code/Dyck.hs
+      check: code/DyckCheck.hs
   - exercise: dirty-dan
     title: Der dreckige Dan
     level: 2
     code:
-      language: haskell
+      file: code/DirtyDan.hs
+      check: code/DirtyDanCheck.hs
   - exercise: guessing-game
     title: Ein Rate-Spiel
     level: 2
     long: true
     start-here: true
     code:
-      language: haskell
+      file: code/GuessingGame.hs
+      check: code/GuessingGameCheck.hs
+
+  - exercise: black-jack
+    title: Black Jack
+    level: 2
+    long: true
+    after: [yes-no-question]
+    code:
+      shared: black-jack
+      check: code/BlackJackCheck.hs
 
   - checklist: selbstevaluation-ein-ausgabe
     text: selfeval.typ

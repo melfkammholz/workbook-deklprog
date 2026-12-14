@@ -1,0 +1,12 @@
+title: "Präsenzübung 7: Funktoren, Applicatives und Monaden in der Anwendung, IO"
+kind: session
+summary: Die Präsenzaufgaben der 7. Übung, mit den Lektionen, die sie vorbereiten. Erst Funktoren, Applicatives, Monaden und do-Notation in der Anwendung, dann IO.
+steps:
+  - fmap-anwendung
+  - applicative-anwendung
+  - bind-fortfuehrung
+  - do-notation-einfuehrung
+  - io-wiederholung
+  - do-obscure-program
+  - yes-no-question
+  - black-jack

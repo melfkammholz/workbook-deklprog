@@ -14,10 +14,14 @@ shared:
 items:
   - section: Funktoren
 
+  - lesson: fmap-anwendung
+    title: "`fmap` als verallgemeinerte Funktionsanwendung"
   - exercise: type-constructor-classes
     title: Typkonstruktorklassen
   - exercise: tcc-instances
     title: Instanzen einer Typkonstruktorklasse
+  - lesson: fmap-struktur
+    title: "`fmap` erhält die Struktur"
   - exercise: functor-laws
     title: "Die `Functor`-Gesetze"
     start-here: true
@@ -30,6 +34,9 @@ items:
     title: "Ungültige `Functor`-Instanzen"
   - exercise: functor-law-proofs
     title: "Die `Functor`-Gesetze zeigen"
+  - exercise: fmap-fmap-fmap
+    title: "Der Typ von `fmap fmap fmap`"
+    level: 2
   - exercise: bifunctor
     title: Bifunktoren
     level: 2
@@ -38,6 +45,8 @@ items:
 
   - section: Applicatives
 
+  - lesson: applicative-anwendung
+    title: Mehrstellige Funktionen in Strukturen
   - exercise: applicative-laws
     title: "Die `Applicative`-Gesetze"
   - exercise: applicative-instances
@@ -62,12 +71,34 @@ items:
 
   - section: Monaden
 
+  - lesson: anwendung-hierarchie
+    title: Drei Arten, Funktionen anzuwenden
+  - lesson: bind-fortfuehrung
+    title: Berechnungen fortführen
   - exercise: monad-laws
     title: "Die `Monad`-Gesetze"
     start-here: true
+  - lesson: gesetze-als-anwendung
+    title: Gesetze als Funktionsanwendung
   - exercise: monad-instances
     title: "`Monad`-Instanzen"
     start-here: true
+  - exercise: result-instances
+    title: Instanzen für einen Fehlertyp
+    level: 1
+    code:
+      file: code/Result.hs
+      check: code/ResultCheck.hs
+  - exercise: result-either
+    title: "`Result` und `Either String`"
+    after: [result-instances]
+  - exercise: result-law-proofs
+    title: "Gesetze für `Result` zeigen"
+    after: [result-instances]
+  - exercise: result-collect-errors
+    title: Fehler sammeln
+    level: 2
+    after: [result-instances]
   - exercise: general-type-join
     title: "Der Typ von mmx >>= id"
   - exercise: monad-effects
@@ -153,6 +184,8 @@ items:
 
   - section: do-Notation
 
+  - lesson: do-notation-einfuehrung
+    title: "Die `do`-Notation"
   - exercise: do-to-bind
     title: "Von `do` zu `(>>=)`"
     start-here: true
@@ -162,6 +195,9 @@ items:
     title: "Was macht `return`?"
   - exercise: do-if-error
     title: "Ein Fehler in einem `do`"
+  - exercise: do-obscure-program
+    title: Ein verkorkstes IO-Programm
+    level: 2
   - exercise: do-patterns
     title: "Muster in der `do`-Notation"
     level: 2

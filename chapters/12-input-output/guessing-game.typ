@@ -5,7 +5,8 @@ werden.
   ist, den das Orakel festgelegt hat.
 - In jeder Runde des Spiels ratest du eine Zahl.
 - Wenn die Zahl kleiner als die unbekannte Zahl ist, dann soll der Hinweis
-  "Die gesuchte Zahl ist größer." ausgegeben werden. Wenn die unbekannte Zahl kleiner ist, soll ebenso eine entsprechende Nachricht ausgegeben werden.
+  "Die gesuchte Zahl ist größer." ausgegeben werden. Wenn die unbekannte Zahl kleiner ist, soll ebenso
+  "Die gesuchte Zahl ist kleiner." ausgegeben werden. (Die Tests suchen in der Ausgabe nach "größer" und "kleiner".)
 - Wenn die korrekte Zahl erraten wurde, bricht das Spiel ab.
 Implementiere das Spiel als Funktion `game :: Read a => (a -> Ordering) -> IO ()`.
 

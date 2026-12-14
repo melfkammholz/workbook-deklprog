@@ -1,0 +1,6 @@
+title: "Abenteuer: Differenzieren"
+summary: Symbolisch und automatisch ableiten, bis zum Gradientenverfahren.
+steps:
+  - symbolic-differentiation
+  - automatic-differentiation
+  - gradient-descent

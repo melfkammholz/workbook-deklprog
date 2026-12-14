@@ -1,0 +1,8 @@
+title: "Abenteuer: Lineare Gleichungssysteme"
+summary: Von Blockmatrizen zur LR-Zerlegung.
+steps:
+  - block-matrices
+  - mat22
+  - log-fib
+  - tropical
+  - lr-decomposition

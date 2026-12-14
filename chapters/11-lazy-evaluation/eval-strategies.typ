@@ -190,7 +190,7 @@ Fast alle Sprachen, die du kennst, rechnen innermost:
 
 #table(
   columns: 3,
-  [*Sprache*], [*Strategie*], [*`f(1, 1/0)` mit `f(x, y) = x`*],
+  table.header([Sprache], [Strategie], [`f(1, 1/0)` mit `f(x, y) = x`]),
   [Python (auch Java, C)], [innermost: Argumente zuerst], [`ZeroDivisionError`],
   [Haskell], [outermost mit Sharing], [`1`],
 )

@@ -1,0 +1,8 @@
+title: "Präsenzübung 9: Einstieg in Prolog"
+kind: session
+summary: Die 9. Übung, die erste zu Prolog. Relationen statt Funktionen, von Haskell nach Prolog, dann Fakten, Regeln und Anfragen, und als Präsenzaufgabe der Biathlon-Weltcup.
+steps:
+  - relationen-statt-funktionen
+  - haskell-und-prolog
+  - fakten-regeln-anfragen
+  - biathlon

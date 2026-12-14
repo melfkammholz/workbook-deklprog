@@ -1,0 +1,12 @@
+title: "Präsenzübung 8: Gesetze für Funktoren, Applicatives und Monaden"
+kind: session
+summary: Die Präsenzaufgaben der 8. Übung, mit den Lektionen, die sie vorbereiten. Erst die Gesetze und was sie über Funktionsanwendung sagen, dann Instanzen für einen Fehlertyp.
+steps:
+  - fmap-struktur
+  - anwendung-hierarchie
+  - gesetze-als-anwendung
+  - result-instances
+  - result-either
+  - result-law-proofs
+  - result-collect-errors
+  - fmap-fmap-fmap

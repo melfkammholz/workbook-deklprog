@@ -68,7 +68,7 @@ anders aus, von außen nicht:
 
     #table(
       columns: 2,
-      [*Aufruf*], [*Ergebnis*],
+      table.header([Aufruf], [Ergebnis]),
       [`member 1 s`], [`True`],
       [`member 2 s`], [`False`],
       [`size s`], [`2`],
@@ -84,7 +84,7 @@ anders aus, von außen nicht:
 
     #table(
       columns: 2,
-      [*Aufruf*], [*Ergebnis*],
+      table.header([Aufruf], [Ergebnis]),
       [`member 1 s`], [`True`],
       [`member 2 s`], [`False`],
       [`size s`], [`2`],
@@ -103,7 +103,7 @@ anders aus, von außen nicht:
 
     #table(
       columns: 2,
-      [*Aufruf*], [*Ergebnis*],
+      table.header([Aufruf], [Ergebnis]),
       [`member 1 s`], [`True`],
       [`member 2 s`], [`False`],
       [`size s`], [`2`],
@@ -119,7 +119,7 @@ anders aus, von außen nicht:
 
     #table(
       columns: 2,
-      [*Aufruf*], [*Ergebnis*],
+      table.header([Aufruf], [Ergebnis]),
       [`member 1 s`], [`True`],
       [`member 2 s`], [`False`],
       [`size s`], [`2`],

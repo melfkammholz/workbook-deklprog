@@ -1,0 +1,6 @@
+title: "Abenteuer: Parser"
+summary: Vom einfachen Parser über monadische Kombinatoren zu regulären Ausdrücken.
+steps:
+  - parser-combinators
+  - parser-monadic
+  - regexp-parser

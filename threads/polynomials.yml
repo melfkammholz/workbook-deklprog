@@ -1,0 +1,5 @@
+title: "Abenteuer: Polynome und Eigenwerte"
+summary: Von ganzzahligen Polynomen über unimodulare Matrizen bis zu Eigenwerten.
+steps:
+  - polynomial-roots
+  - eigenvalues

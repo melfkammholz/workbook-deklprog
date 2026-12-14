@@ -20,6 +20,8 @@ Programmierkenntnisse gebraucht hast, um voranzukommen, hast du sie ganz
 nebenbei geübt und vertieft -- als angenehmer Nebeneffekt deiner
 Auseinandersetzung mit den eigentlichen Inhalten.
 
+Die Abenteuer findest du unter den Lernpfaden.
+
 == Wenn du nicht weiterkommst
 
 Für die meisten Aufgaben wird es keine Lösung geben. Besprich deine Antworten
