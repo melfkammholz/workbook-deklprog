@@ -244,4 +244,49 @@ an welchen Stellen der Anfrage Variablen stehen.
   genau vorgeht, sehen wir uns in #xref("sld-trees") an.
 ]
 
+= Eine Relation, viele Richtungen
+
+Die Relation `parent` hat zwei Stellen, und an jeder kann in einer Anfrage ein
+bekannter Wert oder eine Variable stehen. Das ergibt vier Arten, sie zu
+benutzen:
+
+#table(
+  columns: 3,
+  [*Anfrage*], [*Frage*], [*in Haskell*],
+  [`?- parent(dog, Y).`], [Zu welcher Gruppe gehört `dog`?], [`parent Dog`],
+  [`?- parent(X, bird).`], [Welche Taxa gehören zu `bird`?], [`children Bird`],
+  [`?- parent(dog, mammal).`], [Gehört `dog` zu `mammal`?], [`parent Dog == Just Mammal`],
+  [`?- parent(X, Y).`], [Welche Paare stehen in Beziehung?], [`[(c, p) | c <- [minBound ..], Just p <- [parent c]]`],
+)
+
+Das gilt für jede Relation. Nehmen wir eine dreistellige Relation `r`. In
+einer Anfrage schreiben wir bekannte Werte klein (`a`, `b`, `c`) und Variablen
+groß (`X`, `Y`, `Z`). Die bekannten Werte sind die Eingaben, die Variablen die
+Ausgaben:
+
+#table(
+  columns: 3,
+  [*Anfrage*], [*Eingaben*], [*Ausgaben*],
+  [`?- r(a, b, Z).`], [erste und zweite Stelle], [dritte Stelle],
+  [`?- r(a, Y, c).`], [erste und dritte Stelle], [zweite Stelle],
+  [`?- r(X, Y, c).`], [dritte Stelle], [erste und zweite Stelle],
+  [`?- r(X, b, Z).`], [zweite Stelle], [erste und dritte Stelle],
+  [`?- r(a, b, c).`], [alle drei Stellen], [keine: nur `true` oder `false`],
+  [`?- r(X, Y, Z).`], [keine], [alle drei Stellen],
+)
+
+Mit drei Stellen, von denen jede bekannt oder unbekannt sein kann, gibt es
+$2^3 = 8$ solche Muster. In Haskell bräuchten wir für jedes Muster eine eigene
+Funktion, etwa `A -> B -> [C]` für die erste Zeile oder `C -> [(A, B)]` für die
+dritte. Die Ergebnisse sind dabei Listen, denn eine Relation kann einer Eingabe
+keinen, einen oder mehrere Werte zuordnen. In Prolog schreiben wir die Relation
+einmal auf und haben damit alle acht Richtungen.
+
+Die gewohnte Funktion ist also nur eine dieser Richtungen: die, bei der alle
+Stellen bis auf die letzte bekannt sind. Viele Prädikate, die wir noch
+kennenlernen, werden wir in mehrere Richtungen benutzen. Beim Lesen und
+Schreiben eines Prädikats lohnt es sich darum, nicht zu fragen "Was berechnet
+es?", sondern "Welche Werte stehen zueinander in Beziehung?".
+
+
 #practice("prolog-variables", "functions-as-relations", "bool-functions")
