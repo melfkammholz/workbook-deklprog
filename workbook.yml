@@ -10,4 +10,4 @@ parts:
     chapters: [15-prolog-basics, 16-programming-techniques, 17-computation, 18-negation, 19-cut, 20-arithmetic, 21-higher-order-predicates, 22-encapsulation, 23-logic-puzzles]
 # Paths through items across chapters (see workbook-base format/threads.md): the topics in course order of their first
 # step, then the weekly sessions (Präsenzaufgaben with the lessons that prepare them).
-threads: [regular-expressions, differentiation, linear-systems, parser, polynomials, praesenzuebung-03, praesenzuebung-04, praesenzuebung-05, praesenzuebung-06, praesenzuebung-07, praesenzuebung-08, praesenzuebung-09]
+threads: [regular-expressions, differentiation, linear-systems, parser, polynomials, praesenzuebung-03, praesenzuebung-04, praesenzuebung-05, praesenzuebung-06, praesenzuebung-07, praesenzuebung-08, praesenzuebung-09, praesenzuebung-10]

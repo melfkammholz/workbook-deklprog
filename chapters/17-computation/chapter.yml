@@ -5,12 +5,10 @@ scratch: prolog
 items:
   - section: Terme und Substitutionen
 
-  - exercise: modus-ponens
-    title: Modus ponens
-  - exercise: resolution-simple
-    title: Das einfache Resolutionsprinzip
-  - exercise: resolution-provable
-    title: Beweisbarkeit
+  - lesson: terme-substitutionen
+    title: Terme und Substitutionen
+  - lesson: komposition
+    title: Substitutionen komponieren
   - exercise: terms-definition
     title: Wie sind Terme definiert?
   - exercise: terms-syntax
@@ -43,6 +41,17 @@ items:
 
   - section: Unifikation
 
+  - lesson: unifikatoren
+    title: Terme gleich machen
+  - lesson: unstimmigkeitsmenge
+    title: Wo unterscheiden sich zwei Terme?
+  - lesson: unifikationsalgorithmus
+    title: Der Unifikationsalgorithmus
+  - lesson: unification-mistakes
+    title: Häufige Fehler bei der Unifikation
+  - exercise: unifikation-termpaar
+    title: Ein Termpaar unifizieren
+    after: [unifikationsalgorithmus]
   - exercise: literal-match
     title: Wann passt ein Literal?
   - exercise: unifiable-definition
@@ -62,8 +71,6 @@ items:
   - exercise: find-mgus
     title: Allgemeinste Unifikatoren finden
     start-here: true
-  - lesson: unification-mistakes
-    title: Häufige Fehler bei der Unifikation
   - exercise: substitution-idempotent
     title: Eine Substitution zweimal anwenden
   - exercise: check-unifier
@@ -96,6 +103,20 @@ items:
 
   - section: SLD-Resolution
 
+  - lesson: resolution
+    title: Vom Modus ponens zur SLD-Resolution
+  - lesson: sld-trees
+    title: SLD-Bäume
+  - lesson: sld-loesungen
+    title: Lösungen berechnen
+  - lesson: sld-notation
+    title: SLD-Bäume aufschreiben
+  - exercise: modus-ponens
+    title: Modus ponens
+  - exercise: resolution-simple
+    title: Das einfache Resolutionsprinzip
+  - exercise: resolution-provable
+    title: Beweisbarkeit
   - exercise: sld-components
     title: Das allgemeine Resolutionsprinzip
   - exercise: selection-function
@@ -109,8 +130,6 @@ items:
     title: Ein essentieller Schritt
   - exercise: sld-structure
     title: Die Struktur eines SLD-Baums
-  - lesson: sld-trees
-    title: SLD-Bäume
   - exercise: sld-tree-simple
     title: Ein erster SLD-Baum
     start-here: true
@@ -118,6 +137,15 @@ items:
       language: sld
       file: code/simple.sld
       program: code/simple.pl
+  - exercise: sld-nth
+    title: "SLD-Baum für `nth`"
+    level: 2
+    after: [sld-notation]
+    similar: [sld-tree-recursive]
+    code:
+      language: sld
+      file: code/nth.sld
+      program: code/nth.pl
   - exercise: sld-tree-recursive
     title: Ein SLD-Baum mit Rekursion
     level: 2
@@ -164,6 +192,15 @@ items:
     kind: challenge
     level: 2
     tags: [deep-dive]
+
+  - section: Typen und Unifikation
+
+  - lesson: typen-unifizieren
+    title: Haskell unifiziert Typen
+    extra: true
+  - lesson: typ-fmap-fmap-fmap
+    title: "Der Typ von `fmap fmap fmap` mit dem Algorithmus"
+    extra: true
 
   - section: Auswertung in Prolog
 

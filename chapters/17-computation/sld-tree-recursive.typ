@@ -8,7 +8,7 @@ Klauseln in jedem Schritt um, und schreibe an jedes Blatt die Lösung oder den G
 Fehlschlag. Welche Lösungen berechnet Prolog, und an welcher Stelle schlägt eine
 Unifikation fehl?
 
-Die Notation ist dieselbe wie in #xref("sld-tree-simple").
+Die Schreibweise wird in #xref("sld-notation") erklärt.
 
 #hint[Benenne die Variablen einer Klausel bei jeder Verwendung neu, zum Beispiel `L1` im ersten Schritt und `E2`, `R2`, `L2`, `RL2` im zweiten. Kein Name darf auf dem Ast schon vorkommen.]
 #hint[Eine Klausel, deren Kopf nicht mit dem gewählten Literal unifiziert, ist keine Kante im Baum und wird nicht gezeichnet.]

@@ -1,0 +1,16 @@
+title: "Präsenzübung 10: Unifikation und SLD-Resolution"
+kind: session
+summary: Die Präsenzaufgaben der 10. Übung, mit den Lektionen, die sie vorbereiten. Erst Substitutionen und der Unifikationsalgorithmus, dann SLD-Bäume und ihre Lösungen.
+steps:
+  - terme-substitutionen
+  - komposition
+  - unifikatoren
+  - unstimmigkeitsmenge
+  - unifikationsalgorithmus
+  - unification-mistakes
+  - unifikation-termpaar
+  - resolution
+  - sld-trees
+  - sld-loesungen
+  - sld-notation
+  - sld-nth

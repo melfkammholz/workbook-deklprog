@@ -1,68 +1,87 @@
-Zu den am häufigsten gemachten Fehlern beim Angeben eines SLD-Baums gehört die
-fehlerhafte Anwendung des Unifikationsalgorithmus. Beim intuitiven Anwenden des
-Algorithmus suchen wir oftmals nur die Stellen in den Ausgangstermen, an denen
-Variablen auf Terme stoßen, und vergessen, zuvor freie durch bereits gebundene
-Variablen zu ersetzen. Als Unifikator für z.B. `f(1, Y)` und `f(X, [X|R])` wird oft
-$ sigma = { X |-> 1, Y |-> [X|R] } $
-angegeben. Das ist falsch, da
-$ sigma(f(1, Y)) = f(1, [X|R]) != f(1, [1|R]) = sigma(f(X, [X|R])). $
-Auf der linken Seite könnten wir den Unifikator zwar erneut anwenden, um den
-korrekten Term zu erhalten, damit halten wir uns allerdings nicht an die Definition
-der Unifizierbarkeit.
+Den Unifikationsalgorithmus führen wir oft intuitiv aus: Wir suchen in den
+Ausgangstermen die Stellen, an denen Variablen auf Terme stoßen, und schreiben die
+Zuordnungen hin. Das geht schnell und oft schief. Wer den Algorithmus Schritt für Schritt
+ausführt, macht die folgenden Fehler nicht.
 
-Wenn wir den Unifikationsalgorithmus auf die beiden Terme Schritt für Schritt mit
-Zwischenergebnissen anwenden, sehen wir in der ersten Iteration, dass der Teilterm
-$[X|R]$ nicht mehr in $sigma_1(t_2) = f(1,[1|R])$ vorkommt.
+= Fehler 1: Mit den Ausgangstermen weiterrechnen
+
+Als Unifikator für $t_0 = f(1, Y)$ und $t_1 = f(X, [X|R])$ wird oft
+$ sigma = { X |-> 1, Y |-> [X|R] } $
+angegeben. Das ist falsch, denn
+$ sigma(f(1, Y)) = f(1, [X|R]) != f(1, [1|R]) = sigma(f(X, [X|R])). $
+Auf der linken Seite könnten wir $sigma$ zwar noch einmal anwenden und bekämen den richtigen
+Term. Ein Unifikator muss die Terme aber schon bei *einmaligem* Anwenden gleich machen.
+
+Mit der Tabelle aus #xref("unifikationsalgorithmus") passiert das nicht:
 #align(center)[
   #table(
     columns: (auto, auto, auto, auto, auto),
-    table.header([$k$], [$sigma_k$], [$sigma_k (t_1)$], [$sigma_k (t_2)$], [$"ds"(sigma_k (t_1), sigma_k (t_2))$]),
-    [$0$], [$emptyset$], [$f(1,Y)$], [$f(X, [X|R])$], [${X,1}$],
+    table.header([$k$], [$sigma_k$], [$sigma_k (t_0)$], [$sigma_k (t_1)$], [$"ds"$]),
+    [$0$], [$emptyset$], [$f(1,Y)$], [$f(X, [X|R])$], [${1, X}$],
     [$1$], [${X |-> 1}$], [$f(1,Y)$], [$f(1, [1|R])$], [${Y,[1|R]}$],
     [$2$], [${X |-> 1, Y |-> [1|R]}$], [$f(1,[1|R])$], [$f(1, [1|R])$], [$emptyset$],
   )
 ]
-Der obige Fehler kommt zustande, da wir beim Berechnen der zweiten
-Unstimmigkeitsmenge noch die Ausgangsterme $t_1$ und $t_2$ anstatt der neuen Terme
-$sigma_1 (t_1)$ und $sigma_1 (t_2)$ nutzen, in denen $X$ dann substituiert ist.
+In der Zeile $k = 1$ kommt $[X|R]$ gar nicht mehr vor, dort steht schon $[1|R]$. Der Fehler
+entsteht, wenn wir die zweite Unstimmigkeit in $t_0$ und $t_1$ suchen statt in
+$sigma_1 (t_0)$ und $sigma_1 (t_1)$.
 
-Wie können wir daran denken? Wenn eine Variable $X$ in der $k$-ten Iteration gebunden
-wird, dann kann $X$ weder in $sigma_k (t_1)$ noch in $sigma_k (t_2)$ vorkommen. Für
-dieses Beispiel bedeutet das: Wenn wir kurz davor sind, $Y |-> [X|R]$ hinzuschreiben,
-sollten wir uns vergewissern, ob bereits gebundene Variablen auf der rechten Seite
-vorkommen (hier $X$) und entsprechend ersetzen (hier mit $1$). In einem anderen Fall
-können wir Variablen haben, die bereits an Terme gebunden sind, aber noch freie
-Vorkommen von Variablen haben -- betrachte z.B. $f(X, 1)$ und $f([Y|R], Y)$ mit
-${Y |-> 1} compose {X |-> [Y|R]}$. Hier müssen wir andersherum schauen, ob die neue
-Belegung alte Belegungen verändert. Das geht aus der linken Menge der Definition der
-Komposition hervor.
-$
-phi compose psi
-  = {v |-> phi(t) | v |-> t in psi, phi(t) != v}
-  union {v |-> t | v |-> t in phi, v in.not D(psi) }.
-$
+*Woran du denken kannst:* Bevor du eine Zuordnung wie $Y |-> [X|R]$ hinschreibst, schau auf
+ihre rechte Seite. Kommt dort eine Variable vor, die schon gebunden ist (hier $X$), dann
+ersetze sie.
 
-Ein Unifikator $sigma$, den der Unifikationsalgorithmus berechnet, erfüllt die
-Eigenschaft
-$ forall v |-> t in sigma : "Vars"(t) inter D(sigma) = emptyset $
-oder alternativ $sigma compose sigma = sigma$. Es dürfen also auf den rechten Seiten
-keine Variablen vorkommen, die durch den Unifikator selbst gebunden werden. Solange
-diese Eigenschaft nicht erfüllt ist, müssen wir solche Vorkommen durch die Belegungen
-ersetzen. In #xref("find-mgus") findest du Beispiele zum Üben.
+= Fehler 2: Alte Zuordnungen nicht aktualisieren
 
-Hier sind andere Fehler, die seltener geschehen, über die man sich trotzdem Gedanken
-machen kann.
-- Basierend auf dem obigen Beispiel wird als Zwischenschritt manchmal
+Der umgekehrte Fall: Die neue Zuordnung ist richtig, aber sie verändert eine alte. Wir
+unifizieren $t_0 = f(X, 1)$ und $t_1 = f([Y|R], Y)$:
+#align(center)[
+  #table(
+    columns: (auto, auto, auto, auto, auto),
+    table.header([$k$], [$sigma_k$], [$sigma_k (t_0)$], [$sigma_k (t_1)$], [$"ds"$]),
+    [$0$], [$emptyset$], [$f(X, 1)$], [$f([Y|R], Y)$], [${X, [Y|R]}$],
+    [$1$], [${X |-> [Y|R]}$], [$f([Y|R], 1)$], [$f([Y|R], Y)$], [${1, Y}$],
+    [$2$], [${X |-> [1|R], Y |-> 1}$], [$f([1|R], 1)$], [$f([1|R], 1)$], [$emptyset$],
+  )
+]
+Wer $Y |-> 1$ nur dazuschreibt, erhält ${X |-> [Y|R], Y |-> 1}$, und das ist kein
+Unifikator. Richtig ist die Komposition
+$ {Y |-> 1} compose {X |-> [Y|R]} = {X |-> [1|R], Y |-> 1}. $
+Das ist der erste Schritt im Rezept aus #xref("komposition"): die neue Substitution auf die
+alten rechten Seiten anwenden.
+
+*Woran du denken kannst:* Nachdem du eine Variable gebunden hast, geh alle bisherigen rechten
+Seiten durch und ersetze sie dort.
+
+= Eine schnelle Probe
+
+Beide Fehler erkennst du am Ergebnis. Ein Unifikator $sigma$, den der Algorithmus berechnet,
+erfüllt
+$ forall v |-> t in sigma : "Vars"(t) inter D(sigma) = emptyset, $
+oder gleichwertig $sigma compose sigma = sigma$. Auf den rechten Seiten kommt also keine
+Variable vor, die $sigma$ selbst bindet. In ${X |-> 1, Y |-> [X|R]}$ steht $X$ links und
+rechts, da stimmt etwas nicht.
+
+Die Probe findet nur diese beiden Fehler. Ob $sigma$ wirklich ein Unifikator ist, siehst du,
+wenn du $sigma$ auf beide Ausgangsterme anwendest und die Ergebnisse vergleichst.
+
+#quiz(
+  [Welche dieser Substitutionen kann *nicht* das Ergebnis des Algorithmus sein?],
+  choice[${X |-> f(Z), Y |-> Z}$][$Z$ kommt zwar zweimal rechts vor, wird aber selbst nicht gebunden. Das ist erlaubt.],
+  choice(correct: true)[${X |-> f(Y), Y |-> a}$][Genau: $Y$ ist gebunden und kommt trotzdem noch rechts vor. Richtig wäre ${X |-> f(a), Y |-> a}$.],
+  choice[${X |-> a, Y |-> a}$][Zwei Variablen dürfen an denselben Term gebunden sein.],
+)
+
+= Seltenere Fehler
+
+- *Gleichheitszeichen zwischen verschiedenen Substitutionen.* Als Zwischenschritt wird manchmal
   $ { Y |-> [X|R], X |-> 1 } = { Y |-> [1|R], X |-> 1 } $
-  aufgeschrieben. Das ist falsch, denn hier besteht keine Gleichheit. Die linke
-  Substitution bildet $Y$ auf $[X|R]$ ab, während die rechte $Y$ auf $[1|R]$ abbildet.
-  Die Terme $[X|R]$ und $[1|R]$ sind nicht gleich -- selbst wenn in den beiden
-  Substitutionen $X$ auf $1$ abgebildet wird.
-- In den Unifikatoren müssen alle Belegungen stehen, die benötigt werden, um die linke
-  Seite einer Regel mit dem derzeitig selektierten Literal zu unifizieren. Das ist
-  unabhängig davon, ob diese Belegungen am Ende zur Berechnung einer Lösung benötigt
-  werden. Es geht um die korrekte Anwendung eines Algorithmus und nicht darum, dass du
-  logisch schließen kannst, dass manche Belegungen irrelevant sind.
+  aufgeschrieben. Hier besteht keine Gleichheit: Die linke Substitution bildet $Y$ auf $[X|R]$
+  ab, die rechte auf $[1|R]$. Das sind verschiedene Terme, auch wenn beide Substitutionen $X$
+  auf $1$ abbilden.
+- *Zuordnungen weglassen.* Der Unifikator enthält alle Zuordnungen, die nötig sind, um die
+  beiden Terme gleich zu machen. Lass keine weg, weil dich ihre Variable am Ende nicht interessiert.
+
+In #xref("find-mgus") findest du Beispiele zum Üben.
 
 // TODO aus dem alten Dokument:
 // Der Fall "${Z |-> Y} compose {Y |-> X} = {Z |-> Y, Y |-> X}$" kann im
@@ -70,3 +89,5 @@ machen kann.
 // Terme unifizierbar sind, dann können wir eine Substitution gemäß des Algorithmus
 // auf den Ausgangstermen definieren, und die Komposition mit sich selbst bis zu einem
 // Fixpunkt berechnen.
+
+#practice("find-mgus", "check-unifier", "substitution-idempotent", "unification-course")

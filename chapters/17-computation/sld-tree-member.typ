@@ -3,9 +3,7 @@ Gegeben sei das Programm `member.pl`. Zeichne den SLD-Baum für die Anfrage
 und den Unifikator, und an jedes Blatt die Lösung oder den Grund für den Fehlschlag.
 Dein Baum wird gegen das Programm geprüft, und du siehst jeden Fehler, der darin steckt.
 
-Die vollständige Notation steht in der
-#link("https://github.com/melfkammholz/sldcheck/blob/main/NOTATION.md")[Dokumentation von sldcheck]
-(auf Englisch), das deinen Baum prüft.
+Die Schreibweise wird in #xref("sld-notation") erklärt.
 
 #hint[Die zweite Klausel von `member` hat die Variablen `X`, `_` und `T`. Benenne sie in jedem Schritt neu, zum Beispiel `X2`, `_2` und `T2`, und achte darauf, dass jeder Name nur einmal vorkommt.]
 #hint[`Y is 1 + 1` ist ein eingebautes Prädikat: Der Schritt heißt `builtin`, und der Unifikator ist `{Y |-> 2}`.]

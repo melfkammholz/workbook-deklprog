@@ -85,6 +85,11 @@
   )
 ]
 
+#remark[
+  In #xref("typ-fmap-fmap-fmap") leiten wir denselben Typ noch einmal her, dann mit dem Unifikationsalgorithmus aus dem
+  Prolog-Teil.
+]
+
 #draft-note[Widget-Idee: Unifikation Schritt für Schritt (Folien 22–24): die Gleichungstabelle füllt sich Zeile für
 Zeile, und beim Einsetzen wird jeweils die ersetzte Variable hervorgehoben. Dazu ein Kästchenbild wie auf Folie 25:
 eine Liste von `Maybe`s, auf die `fmap fmap fmap (+ 1)` zwei Ebenen tief wirkt.]

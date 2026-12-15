@@ -10,7 +10,12 @@ Zeichne den SLD-Baum für die Anfrage `?- p(Y).` und markiere, welche Teile durc
 abgeschnitten werden. Welche Lösungen berechnet Prolog? Wie verändert sich das Ergebnis,
 wenn wir den Cut entfernen?
 
-Die Notation ist dieselbe wie in #xref("sld-tree-simple"). Für den Cut kommt hinzu:
+*Der Cut.* Ist das aktuelle Literal ein Cut, dann betrachten wir im nächsten Schritt die
+Anfrage ohne den Cut. Das Beweisen des Cuts führt dazu, dass sowohl für die Regel, die
+den Cut eingeführt hat, als auch für alle Literale, die in dieser Regel links vom Cut
+stehen, keine alternativen Resolutionsschritte mehr durchgeführt werden.
+
+Die Schreibweise wird in #xref("sld-notation") erklärt. Für den Cut kommt hinzu:
 - Gib dem Knoten, in dem der Cut gewählt wird, hinter dem Ziel einen Namen, zum Beispiel
   `?- !, r(1).   @c`. Sein einziger Schritt ist `| !`.
 - Jede Alternative, die der Cut abschneidet, zeichnest du nicht, sondern schreibst an ihre
