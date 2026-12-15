@@ -61,5 +61,5 @@ items:
     title: Die partielleste Funktion
     code:
       language: haskell
-  - checklist: selbstevaluation-typklassen
+  - checklist: selbstevaluation-ausdruecke-funktionen
     text: selfeval.typ
