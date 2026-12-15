@@ -3,6 +3,8 @@ summary: Eigene Datentypen definieren und Funktionen darüber schreiben.
 intro: intro.typ
 scratch: haskell
 items:
+  - lesson: induktion-datentyp
+    title: Induktion über den Datentyp
   - exercise: adt-definition
     title: Algebraische Datentypen definieren
   - exercise: adt-kinds
