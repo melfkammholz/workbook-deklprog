@@ -42,6 +42,13 @@ items:
     level: 2
     code:
       language: haskell
+  - exercise: flip-functor
+    title: "`fmap` für `Left`"
+    level: 2
+    after: [bifunctor]
+    code:
+      file: code/FlipFunctor.hs
+      check: code/FlipFunctorCheck.hs
 
   - section: Applicatives
 
