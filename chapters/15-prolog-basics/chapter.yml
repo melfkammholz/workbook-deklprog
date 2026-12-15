@@ -50,6 +50,8 @@ items:
 
   - section: Relationen und Listen
 
+  - exercise: list-notation
+    title: Eine Liste, viele Schreibweisen
   - exercise: count-answers
     title: Wie viele Ergebnisse?
     start-here: true

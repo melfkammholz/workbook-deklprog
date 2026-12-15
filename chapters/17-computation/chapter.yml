@@ -182,8 +182,6 @@ items:
   - exercise: fruit-salad
     title: Obstsalat
     level: 1
-  - exercise: prolog-lists
-    title: Listen in Prolog
 
   - checklist: selbstevaluation-rechnen
     text: selfeval.typ
