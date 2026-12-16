@@ -76,6 +76,9 @@ items:
     long: true
     tags: [level-up]
     after: [zip-list]
+    code:
+      file: code/zip-list.eq
+      theory: code/zip-list.eqt
 
   - section: Monaden
 
@@ -103,6 +106,9 @@ items:
   - exercise: result-law-proofs
     title: "Gesetze für `Result` zeigen"
     after: [result-instances]
+    code:
+      file: code/result.eq
+      theory: code/result.eqt
   - exercise: result-collect-errors
     title: Fehler sammeln
     level: 2

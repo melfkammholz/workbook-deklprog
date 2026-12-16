@@ -1,0 +1,46 @@
+-- The definitions and laws you may use, and at the end the laws to prove.
+newtype ZipList a = ZipList [a]
+
+id :: a -> a
+(.) :: (b -> c) -> (a -> b) -> a -> c
+($) :: (a -> b) -> a -> b
+map :: (a -> b) -> [a] -> [b]
+repeat :: a -> [a]
+zipWith :: (a -> b -> c) -> [a] -> [b] -> [c]
+fmap :: Functor f => (a -> b) -> f a -> f b
+pure :: Applicative f => a -> f a
+(<*>) :: Applicative f => f (a -> b) -> f a -> f b
+
+define
+  id x = x
+  (f . g) x = f (g x)
+  f $ x = f x
+  fmap f (ZipList xs) = ZipList (map f xs)
+  pure x = ZipList (repeat x)
+  ZipList fs <*> ZipList xs = ZipList (zipWith ($) fs xs)
+
+law "Identitätsgesetz für Listen"
+  map id = id
+law "Kompositionsgesetz für Listen"
+  map f . map g = map (f . g)
+law "Hilfsaussage 1"
+  zipWith ($) (repeat f) xs = map f xs
+law "Hilfsaussage 2"
+  zipWith ($) (zipWith ($) (map (.) fs) gs) xs = zipWith ($) fs (zipWith ($) gs xs)
+law "Hilfsaussage 3"
+  map f (repeat x) = repeat (f x)
+law "Hilfsaussage 4"
+  zipWith ($) fs (repeat y) = map ($ y) fs
+
+prove "Functor identity"
+  fmap id = id :: ZipList a -> ZipList a
+prove "Functor composition"
+  fmap f . fmap g = fmap (f . g) :: ZipList a -> ZipList c
+prove "Applicative identity"
+  pure id <*> v = v :: ZipList a
+prove "Applicative composition"
+  pure (.) <*> u <*> v <*> w = u <*> (v <*> w) :: ZipList c
+prove "Homomorphism"
+  pure f <*> pure x = pure (f x) :: ZipList b
+prove "Interchange"
+  u <*> pure y = pure ($ y) <*> u :: ZipList b

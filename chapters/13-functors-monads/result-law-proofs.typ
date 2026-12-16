@@ -5,7 +5,16 @@ Zeige, dass deine Instanzen für `Result` aus #xref("result-instances") die folg
 + das Identitätsgesetz für Applicatives `pure id <*> v = v`,
 + das Homomorphismusgesetz für Applicatives `pure f <*> pure x = pure (f x)`.
 
-Schreibe zu jedem Schritt, welche Definition du anwendest.
+Schreibe für jedes Gesetz und jeden Fall eine Gleichungskette, einen Schritt pro Zeile. Der Kommentar am Ende einer
+Zeile nennt den Schritt zur nächsten Zeile, zum Beispiel so:
+```haskell
+(id . f) x   -- Definition (.)
+= id (f x)   -- Definition id
+= f x
+```
+
+Jeder Schritt verwendet genau eine Definition an genau einer Stelle, von links nach rechts oder von rechts nach links.
+Geprüft wird dein Beweis mit den Definitionen in `result.eqt`. Wenn deine Instanzen anders aussehen, verwende hier diese.
 
 #hint[
   Zwei Funktionen sind gleich, wenn sie für jedes Argument dasselbe Ergebnis liefern. Zeige also
@@ -22,67 +31,26 @@ Schreibe zu jedem Schritt, welche Definition du anwendest.
 ]
 
 #sample[
-  Die Kommentare geben jeweils an, welche Definition im nächsten Schritt angewendet wird.
+  Den vollständigen Beweis findest du in `result.eq`.
 
   #steps(
     step(label: "fmap id = id")[
-      Fallunterscheidung über `r`.
-
-      ```haskell
-        fmap id (Failure s)   -- Def. fmap
-      = Failure s             -- Def. id
-      = id (Failure s)
-
-        fmap id (Success x)   -- Def. fmap
-      = Success (id x)        -- Def. id
-      = Success x             -- Def. id
-      = id (Success x)
-      ```
+      Fallunterscheidung über `r`: Wir zeigen `fmap id r = id r` für `Failure s` und für `Success x`.
     ],
     step(label: "fmap f . fmap g = fmap (f . g)")[
       Fallunterscheidung über `r`.
-
-      ```haskell
-        (fmap f . fmap g) (Failure s)   -- (.)
-      = fmap f (fmap g (Failure s))     -- fmap
-      = fmap f (Failure s)              -- fmap
-      = Failure s                       -- fmap
-      = fmap (f . g) (Failure s)
-
-        (fmap f . fmap g) (Success x)   -- (.)
-      = fmap f (fmap g (Success x))     -- fmap
-      = fmap f (Success (g x))          -- fmap
-      = Success (f (g x))               -- (.)
-      = Success ((f . g) x)             -- fmap
-      = fmap (f . g) (Success x)
-      ```
 
       Im `Failure`-Fall wird die Gleichung `Failure s = fmap (f . g) (Failure s)` von rechts nach links gelesen: Die
       Definition von `fmap` gilt in beide Richtungen.
     ],
     step(label: "pure id <*> v = v")[
       Fallunterscheidung über `v`.
-
-      ```haskell
-        pure id <*> Failure s     -- pure
-      = Success id <*> Failure s  -- (<*>)
-      = Failure s
-
-        pure id <*> Success x     -- pure
-      = Success id <*> Success x  -- (<*>)
-      = Success (id x)            -- id
-      = Success x
-      ```
     ],
     step(label: "pure f <*> pure x = pure (f x)")[
       Hier ist keine Fallunterscheidung nötig: `pure` liefert immer `Success`.
 
-      ```haskell
-        pure f <*> pure x        -- pure
-      = Success f <*> Success x  -- (<*>)
-      = Success (f x)            -- pure
-      = pure (f x)
-      ```
+      Die Definition von `pure` wird am Anfang zweimal verwendet, einmal für `pure f` und einmal für `pure x`. Das sind
+      zwei Schritte, also auch zwei Zeilen.
     ],
   )
 ]
