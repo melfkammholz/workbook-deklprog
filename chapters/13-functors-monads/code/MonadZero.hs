@@ -8,7 +8,13 @@ class Monad m => MonadZero m where
 guardMaybe :: Bool -> Maybe ()
 guardMaybe = undefined
 
--- Then: guard for every MonadZero, and the instances for Maybe and lists.
+-- Then: the instances for Maybe and lists, and guard for every MonadZero.
+instance MonadZero Maybe where
+  mzero = undefined
+
+instance MonadZero [] where
+  mzero = undefined
+
 guard :: MonadZero m => Bool -> m ()
 guard = undefined
 #else

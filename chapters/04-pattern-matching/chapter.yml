@@ -33,6 +33,7 @@ items:
     start-here: true
     code:
       file: code/Guards.hs
+      check: code/GuardsCheck.hs
   - exercise: leap-years
     title: Schaltjahre
     level: 2

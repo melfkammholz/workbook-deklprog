@@ -69,7 +69,8 @@ items:
     level: 2
     long: true
     code:
-      language: prolog
+      file: code/AppendPredicates.pl
+      check: code/AppendPredicatesCheck.pl
   - exercise: not-member-bug
     title: Ein falsches not_member
     level: 2
@@ -81,6 +82,7 @@ items:
     title: Nichtdeterminismus und die Listenmonade
     code:
       file: code/Dice.pl
+      check: code/DiceCheck.pl
   - exercise: fib-control
     title: Fibonacci und der Programmablauf
 

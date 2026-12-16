@@ -1,10 +1,9 @@
 module ZipWith where
 
 import Prelude hiding (zip, zipWith)
-#ifndef TEMPLATE
 import qualified Prelude as P
-#endif
 
+-- Use P.zip here, the zip of the Prelude: zip is your own function below.
 zipWith :: (a -> b -> c) -> [a] -> [b] -> [c]
 #ifdef TEMPLATE
 zipWith = undefined

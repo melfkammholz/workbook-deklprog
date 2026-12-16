@@ -68,6 +68,7 @@ items:
     after: [partial-functions-spotting]
     code:
       file: code/PartialFunctions.hs
+      check: code/PartialFunctionsCheck.hs
 
   - section: Bäume
 

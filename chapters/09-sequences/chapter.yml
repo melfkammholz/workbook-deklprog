@@ -11,7 +11,8 @@ items:
     title: Himmelsrichtungen
     start-here: true
     code:
-      language: haskell
+      file: code/Direction.hs
+      check: code/DirectionCheck.hs
   - exercise: cycle-from
     title: Werte im Kreis
     level: 2

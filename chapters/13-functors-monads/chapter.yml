@@ -68,6 +68,7 @@ items:
     tags: [level-up]
     code:
       file: code/ZipList.hs
+      check: code/ZipListCheck.hs
   - exercise: zip-list-laws
     title: "`ZipList`-Gesetze"
     kind: challenge
@@ -164,6 +165,7 @@ items:
     tags: [level-up]
     code:
       file: code/MonadZero.hs
+      check: code/MonadZeroCheck.hs
   - exercise: alternative-zero
     title: guard für Applicatives
     level: 2
@@ -175,6 +177,7 @@ items:
     after: [guard-monadzero]
     code:
       file: code/SafeDiv.hs
+      check: code/SafeDivCheck.hs
   - exercise: eval-errors
     title: Fehlerbehandlung mit Monaden
     level: 3

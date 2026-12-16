@@ -40,6 +40,7 @@ items:
     level: 2
     code:
       file: code/ZipWith.hs
+      check: code/ZipWithCheck.hs
   - exercise: while-loop
     title: Kontrollstrukturen als Funktionen
     level: 2
@@ -120,7 +121,8 @@ items:
     level: 3
     tags: [level-up]
     code:
-      language: haskell
+      file: code/LeafTreeFoldr.hs
+      check: code/LeafTreeFoldrCheck.hs
 
   - section: Entfalten
 
@@ -165,7 +167,8 @@ items:
     title: Einfügen, ändern und löschen in einem
     level: 2
     code:
-      language: haskell
+      file: code/Alter.hs
+      check: code/AlterCheck.hs
   - exercise: swaps
     kind: challenge
     title: Vertauschungen
