@@ -37,7 +37,7 @@ main = do
 
 #quiz(
   [Warum ist `length getLine` ein Typfehler?],
-  choice(correct: true)[`getLine` ist eine Aktion `IO String`, kein `String`][Genau. Die Zeile gibt es erst, wenn die
+  choice(correct: true)[`getLine` ist eine Aktion `IO String`, kein `String`][Die Zeile gibt es erst, wenn die
     Aktion ausgeführt wird. Richtig ist `length <$> getLine :: IO Int` oder `s <- getLine` in einem `do`-Block.],
   choice[`length` funktioniert nur auf Listen von Zahlen][`length` funktioniert auf jeder Liste, also auch auf
     `String`.],
@@ -72,6 +72,6 @@ readMaybe "4x2" :: Maybe Int   -- Nothing
   [Welchen Typ hat `readMaybe <$> getLine`, wenn eine `Int` gelesen werden soll?],
   choice[`Maybe Int`][`getLine` ist eine Aktion, also ist auch das Ergebnis von `<$>` eine.],
   choice[`Maybe (IO Int)`][`fmap` lässt die äußere Struktur stehen: Außen bleibt `IO`.],
-  choice(correct: true)[`IO (Maybe Int)`][Genau. Die Aktion liest eine Zeile und liefert `Nothing`, wenn sie keine
+  choice(correct: true)[`IO (Maybe Int)`][Die Aktion liest eine Zeile und liefert `Nothing`, wenn sie keine
     Zahl ist.],
 )

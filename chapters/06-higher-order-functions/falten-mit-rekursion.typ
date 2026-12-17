@@ -191,7 +191,7 @@ foldTree fempty fleaf fnode value =
   [Was macht aus den Teilbäumen `ts :: [Tree a b]` die Liste `[r]`, die `fnode` erwartet?],
   choice[`foldTree' ts`][`foldTree' :: Tree a b -> r` faltet einen einzelnen Baum. `ts` ist aber eine Liste von
     Bäumen.],
-  choice(correct: true)[`map foldTree' ts`][Genau. `map` schickt jeden Teilbaum einzeln durch `foldTree'`, und aus
+  choice(correct: true)[`map foldTree' ts`][`map` schickt jeden Teilbaum einzeln durch `foldTree'`, und aus
     jedem wird ein `r`. Das ist der rekursive Aufruf. Dass wir `map` brauchen, sagen uns allein die Typen:
     `(a -> b) -> [a] -> [b]`.],
   choice[`map fnode ts`][`fnode :: b -> [r] -> r` braucht die schon gefalteten Ergebnisse, keinen Baum. So würde nichts
@@ -233,7 +233,7 @@ Vergleiche die Faltungen miteinander: Der Baum und das Verfahren bleiben gleich,
 
 #quiz(
   [Was ist `foldTree Empty Leaf Node`?],
-  choice(correct: true)[Die Identität auf `Tree a b`][Genau, wie schon bei `foldMaybe Nothing Just`.],
+  choice(correct: true)[Die Identität auf `Tree a b`][Wie schon bei `foldMaybe Nothing Just`.],
   choice[Eine Funktion, die alle Blätter entfernt][Hier wird jeder Konstruktor durch sich selbst ersetzt. Was ändert
     sich dadurch?],
   choice[Ein Typfehler][Mit dem Ergebnistyp `Tree a b` passen alle drei Argumente.],
@@ -241,7 +241,7 @@ Vergleiche die Faltungen miteinander: Der Baum und das Verfahren bleiben gleich,
 
 #quiz(
   [Welche Funktion, die du schon kennst, entspricht der natürlichen Faltung auf Listen?],
-  choice(correct: true)[`foldr`][Genau: `foldr` hat eine Funktion pro Konstruktor von `[a]`.],
+  choice(correct: true)[`foldr`][`foldr` hat eine Funktion pro Konstruktor von `[a]`.],
   choice[`foldl`][`foldl` tauscht keine Konstruktoren aus. Es läuft mit einem Akkumulator durch die Liste.],
   choice[`map`][`map` bekommt nur eine Funktion. Die natürliche Faltung braucht eine pro Konstruktor, also zwei.],
 )
@@ -249,7 +249,7 @@ Vergleiche die Faltungen miteinander: Der Baum und das Verfahren bleiben gleich,
 #quiz(
   [Wie bekommst du aus `foldr` die Identität auf Listen?],
   choice[`foldr (:) [0]`][Das hängt am Ende noch eine `0` an.],
-  choice(correct: true)[`foldr (:) []`][Genau: Jeder Konstruktor wird durch sich selbst ersetzt.],
+  choice(correct: true)[`foldr (:) []`][Jeder Konstruktor wird durch sich selbst ersetzt.],
   choice[`foldr (flip (:)) []`][`flip (:)` hat den Typ `[a] -> a -> [a]`, `foldr` erwartet `a -> [a] -> [a]`. Das ist
     ein Typfehler.],
 )

@@ -39,31 +39,20 @@ Formuliere mit den Relationen folgende Anfragen in Prolog und probiere sie aus:
 + Konkurriert Davidova mit Herrmann?
 + Wer konkurriert mit Lien?
 
+Damit die Tests deine Anfragen prüfen können, schreibe jede zusätzlich als Fakt
+`anfrage(...)` in die Datei, ohne `?-` und ohne Punkt in den Klammern. Aus der
+Anfrage `?- nimmtTeilAn(lien, sprint).` wird zum Beispiel:
+
+```prolog
+anfrage(nimmtTeilAn(lien, sprint)).
+```
+
+Die Reihenfolge der Anfragen und die Namen der Variablen sind egal.
+
 #hint[Zwei Personen laufen zusammen, wenn es ein Team gibt, für das beide laufen.
 Im Rumpf einer Regel darf eine Variable vorkommen, die im Kopf nicht vorkommt.]
 
 #sample[
-  ```prolog
-  laeuftFuer(herrmann,   ger).
-  laeuftFuer(voigt,      ger).
-  laeuftFuer(davidova,   cze).
-  laeuftFuer(samuelsson, swe).
-  laeuftFuer(boe,        nor).
-  laeuftFuer(lien,       nor).
-  laeuftFuer(laegreid,   nor).
-
-  nimmtTeilAn(herrmann,   sprint).
-  nimmtTeilAn(voigt,      verfolgungf).
-  nimmtTeilAn(davidova,   sprint).
-  nimmtTeilAn(samuelsson, verfolgungm).
-  nimmtTeilAn(boe,        verfolgungm).
-  nimmtTeilAn(lien,       verfolgungf).
-  nimmtTeilAn(laegreid,   verfolgungm).
-
-  laufenZusammen(P1, P2) :- laeuftFuer(P1, T), laeuftFuer(P2, T).
-
-  konkurriertMit(P1, P2) :- nimmtTeilAn(P1, W), nimmtTeilAn(P2, W).
-  ```
   Die Anfragen:
   ```prolog
   ?- laeuftFuer(herrmann, swe).
@@ -97,7 +86,7 @@ Im Rumpf einer Regel darf eine Variable vorkommen, die im Kopf nicht vorkommt.]
   P = lien ;
   false.
   ```
-  Mit diesen Regeln läuft jede Person mit sich selbst zusammen und konkurriert
+  Mit den Regeln aus der Lösung läuft jede Person mit sich selbst zusammen und konkurriert
   mit sich selbst. Wer das ausschließen will, ergänzt im Rumpf `P1 \= P2`:
   ```prolog
   laufenZusammen(P1, P2) :- laeuftFuer(P1, T), laeuftFuer(P2, T), P1 \= P2.

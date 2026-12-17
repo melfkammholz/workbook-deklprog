@@ -1,3 +1,5 @@
+#import "@preview/diagraph:0.3.6"
+
 In Haskell definieren wir Funktionen: Eine Funktion bildet jede Eingabe auf genau
 ein Ergebnis ab, und sie wird immer in diese eine Richtung ausgewertet. In Prolog
 definieren wir stattdessen _Relationen_: Wir legen fest, welche Objekte
@@ -6,65 +8,83 @@ und was Ergebnis ist, entscheidet erst die Frage, die wir stellen.
 
 Warum das nützlich ist, sehen wir an einem kleinen Beispiel.
 
-= Ein Stammbaum der Tiere
+= Eine Radtour durch Kiel
 
-Wir ordnen ein paar Tiere in Gruppen ein:
+Wir planen eine Radtour. Die Pfeile zeigen, zwischen welchen Orten es in unserem
+vereinfachten Netz einen direkten Abschnitt gibt und in welche Richtung wir ihn
+fahren:
 
-- Tier
-  - Säugetier: Hund, Katze, Wal
-  - Vogel: Pinguin, Adler
-  - Fisch: Lachs
+#align(center, diagram(diagraph.raw-render(
+  ```dot
+  digraph {
+    ranksep=0.3;
+    nodesep=0.3;
+    node[shape=box, style=rounded];
 
-In Haskell liegt es nahe, jedem Taxon die Gruppe zuzuordnen, zu der es direkt
-gehört. `Animal` ist die oberste Gruppe und gehört zu keiner, darum liefert
-`parent` einen `Maybe`-Wert.
+    hauptbahnhof -> rathausplatz;
+    hauptbahnhof -> alter_markt;
+    schrevenpark -> rathausplatz;
+    rathausplatz -> schlossgarten;
+    alter_markt -> schlossgarten;
+    schlossgarten -> kiellinie;
+    holstein_stadion -> schrevenpark;
+  }
+  ```,
+  labels: (
+    "hauptbahnhof": [Hauptbahnhof],
+    "rathausplatz": [Rathausplatz],
+    "alter_markt": [Alter Markt],
+    "schrevenpark": [Schrevenpark],
+    "schlossgarten": [Schlossgarten],
+    "kiellinie": [Kiellinie],
+    "holstein_stadion": [Holstein-Stadion],
+  ),
+)))
+
+In Haskell liegt es nahe, jedem Ort die Orte zuzuordnen, zu denen von dort ein
+direkter Abschnitt führt. Das können mehrere sein oder, wie bei der Kiellinie,
+gar keiner. Darum liefert `nextPlaces` eine Liste.
 
 ```haskell
-data Taxon = Animal
-           | Mammal | Bird | Fish
-           | Dog | Cat | Whale | Penguin | Eagle | Salmon
+data Place = Hauptbahnhof | Schrevenpark | Rathausplatz | AlterMarkt
+           | Schlossgarten | Kiellinie | HolsteinStadion
   deriving (Show, Eq, Enum, Bounded)
 
-parent :: Taxon -> Maybe Taxon
-parent Mammal  = Just Animal
-parent Bird    = Just Animal
-parent Fish    = Just Animal
-parent Dog     = Just Mammal
-parent Cat     = Just Mammal
-parent Whale   = Just Mammal
-parent Penguin = Just Bird
-parent Eagle   = Just Bird
-parent Salmon  = Just Fish
-parent Animal  = Nothing
+nextPlaces :: Place -> [Place]
+nextPlaces Hauptbahnhof    = [Rathausplatz, AlterMarkt]
+nextPlaces Schrevenpark    = [Rathausplatz]
+nextPlaces Rathausplatz    = [Schlossgarten]
+nextPlaces AlterMarkt      = [Schlossgarten]
+nextPlaces Schlossgarten   = [Kiellinie]
+nextPlaces HolsteinStadion = [Schrevenpark]
+nextPlaces Kiellinie       = []
 ```
 
-Nach oben zu gehen, ist einfach: Wir folgen der Funktion, bis sie `Nothing`
-liefert.
+Vorwärts zu fahren, ist einfach: Wir folgen der Funktion, bis es nicht mehr
+weitergeht. Das endet, weil unser Netz keine Rundwege enthält. (Das Ergebnis
+von `reachablePlaces` kann Duplikate enthalten.)
 
 ```haskell
-ancestors :: Taxon -> [Taxon]
-ancestors x = case parent x of
-                Nothing -> []
-                Just p  -> p : ancestors p
+reachablePlaces :: Place -> [Place]
+reachablePlaces start =
+  nextPlaces start ++ concatMap reachablePlaces (nextPlaces start)
 ```
 
-Nach unten zu gehen, ist schwieriger. `parent` lässt sich nicht rückwärts
-ausführen. Also probieren wir _alle_ Taxa durch und behalten die, die direkt
-zu `x` gehören:
+Rückwärts zu suchen, ist schwieriger. `nextPlaces` lässt sich nicht rückwärts
+ausführen. Also probieren wir _alle_ Orte durch und behalten die, von denen ein
+direkter Abschnitt zu `goal` führt:
 
 ```haskell
-children :: Taxon -> [Taxon]
-children x = [c | c <- [minBound .. maxBound], parent c == Just x]
-
-descendants :: Taxon -> [Taxon]
-descendants p = concatMap (\c -> c : descendants c) (children p)
+previousPlaces :: Place -> [Place]
+previousPlaces goal =
+  [start | start <- [minBound .. maxBound], goal `elem` nextPlaces start]
 ```
 
 Und für eine Ja/Nein-Frage brauchen wir noch eine Funktion:
 
 ```haskell
-isKindOf :: Taxon -> Taxon -> Bool
-isKindOf x y = y `elem` ancestors x
+isReachable :: Place -> Place -> Bool
+isReachable start goal = goal `elem` reachablePlaces start
 ```
 
 = Fünf Fragen, viele Funktionen
@@ -72,64 +92,67 @@ isKindOf x y = y `elem` ancestors x
 Mit diesem Programm wollen wir ein paar Fragen beantworten.
 
 #tabs(label: "Frage",
-  tab("Lachs ein Fisch?")[
-    Ist ein Lachs ein Fisch?
+  tab("Direkt?")[
+    Führt ein direkter Abschnitt vom Hauptbahnhof zum Rathausplatz?
     ```haskell
-    ghci> isKindOf Salmon Fish
+    ghci> Rathausplatz `elem` nextPlaces Hauptbahnhof
     True
     ```
   ],
-  tab("Adler ein Tier?")[
-    Ist ein Adler ein Tier?
+  tab("Erreichbar?")[
+    Kommen wir vom Holstein-Stadion zur Kiellinie?
     ```haskell
-    ghci> isKindOf Eagle Animal
+    ghci> isReachable HolsteinStadion Kiellinie
     True
     ```
   ],
-  tab("Welche Vögel?")[
-    Welche Vögel gibt es?
+  tab("Von wo?")[
+    Von wo führt ein direkter Abschnitt zum Rathausplatz?
     ```haskell
-    ghci> children Bird
-    [Penguin,Eagle]
+    ghci> previousPlaces Rathausplatz
+    [Hauptbahnhof,Schrevenpark]
     ```
   ],
-  tab("Welche Tiere?")[
-    Welche Tiere gibt es?
+  tab("Wohin?")[
+    Wohin kommen wir vom Hauptbahnhof?
     ```haskell
-    ghci> descendants Animal
-    [Mammal,Dog,Cat,Whale,Bird,Penguin,Eagle,Fish,Salmon]
+    ghci> reachablePlaces Hauptbahnhof
+    [Rathausplatz,AlterMarkt,Schlossgarten,Kiellinie,Schlossgarten,Kiellinie]
     ```
+    Schlossgarten und Kiellinie kommen doppelt vor, denn zu beiden führen zwei
+    Wege: einer über den Rathausplatz und einer über den Alten Markt.
   ],
-  tab("Wie Hunde?")[
-    Welche Tiere gehören zur gleichen Klasse wie Hunde?
+  tab("Treffpunkt?")[
+    Eine Person startet am Hauptbahnhof, eine am Holstein-Stadion. Wo können sie
+    sich treffen?
     ```haskell
-    ghci> maybe [] children (parent Dog)
-    [Dog,Cat,Whale]
+    ghci> [place | place <- reachablePlaces Hauptbahnhof, isReachable HolsteinStadion place]
+    [Rathausplatz,Schlossgarten,Kiellinie,Schlossgarten,Kiellinie]
     ```
   ],
 )
 
 Jede Frage geht die Daten in eine andere Richtung durch, und für fast jede
 Richtung haben wir eine eigene Funktion geschrieben. Dabei steckt das Wissen
-nur an einer Stelle: in `parent`. Alles andere ist Code, der dieses Wissen in
-die gewünschte Richtung umbaut.
+nur an einer Stelle: in `nextPlaces`. Alles andere ist Code, der dieses Wissen
+in die gewünschte Richtung umbaut.
 
 #quiz(
-  [Warum durchsucht `children` alle Taxa, statt `parent` einfach zu benutzen?],
-  choice[Weil Listen-Comprehensions schneller sind][Um Geschwindigkeit geht es nicht. `children` ist sogar langsam, weil es jedes Taxon anfasst.],
-  choice(correct: true)[Weil eine Funktion nur von der Eingabe zum Ergebnis ausgewertet werden kann][Genau: `parent` beantwortet "Zu welcher Gruppe gehört `x`?", aber nicht "Welche Taxa gehören zu `x`?". Für die Umkehrung bleibt nur, alle Kandidaten auszuprobieren. Das geht hier nur, weil `Taxon` endlich ist und `Enum` und `Bounded` hat.],
-  choice[Weil `parent` ein `Maybe` liefert][Auch ohne `Maybe`, etwa mit `parent :: Taxon -> Taxon` und einem Sonderfall für `Animal`, könnten wir `parent` nicht rückwärts auswerten.],
+  [Warum durchsucht `previousPlaces` alle Orte, statt `nextPlaces` einfach zu benutzen?],
+  choice[Weil Listen-Comprehensions schneller sind][Um Geschwindigkeit geht es nicht. `previousPlaces` ist sogar langsam, weil es jeden Ort anfasst.],
+  choice(correct: true)[Weil eine Funktion nur von der Eingabe zum Ergebnis ausgewertet werden kann][`nextPlaces` beantwortet "Wohin führt ein Abschnitt von `x`?", aber nicht "Von wo führt ein Abschnitt zu `x`?". Für die Umkehrung bleibt nur, alle Kandidaten auszuprobieren. Das geht hier nur, weil `Place` endlich ist und `Enum` und `Bounded` hat.],
+  choice[Weil `nextPlaces` eine Liste liefert][Auch wenn von jedem Ort genau ein Abschnitt ausginge und `nextPlaces` den Typ `Place -> Place` hätte, könnten wir die Funktion nicht rückwärts auswerten.],
 )
 
 = Der Wunsch: nach `x` auflösen
 
-Schön wäre es, wenn wir die Gleichung
-```haskell parent x == Just Bird```
-einfach nach `x` auflösen könnten, so wie in der Mathematik: "Für welche `x`
-gilt das?" Dann bräuchten wir `children` nicht.
+Schön wäre es, wenn wir die Bedingung
+```haskell Rathausplatz `elem` nextPlaces x```
+einfach nach `x` auflösen könnten, so wie eine Gleichung in der Mathematik: "Für
+welche `x` gilt das?" Dann bräuchten wir `previousPlaces` nicht.
 
 In Haskell geht das nicht, denn jede Variable steht dort für einen festen Wert.
-Bevor `parent x` ausgewertet wird, muss `x` schon bekannt sein. Was wir uns
+Bevor `nextPlaces x` ausgewertet wird, muss `x` schon bekannt sein. Was wir uns
 wünschen, ist eine _freie logische Variable_: eine Variable, die zunächst für
 keinen Wert steht und deren Wert erst beim Lösen der Anfrage gefunden wird.
 Gibt es mehrere passende Werte, wollen wir alle bekommen.
@@ -138,30 +161,30 @@ Genau das bietet Prolog.
 
 = Dieselben Fragen in Prolog
 
-In Prolog schreiben wir die Beziehung zwischen einem Taxon und seiner Gruppe
-als Relation auf. `parent(dog, mammal)` lesen wir als "`dog` gehört direkt zu
-`mammal`".
+In Prolog schreiben wir die Beziehung zwischen Start und Ziel eines Abschnitts
+als Relation auf. `segment(hauptbahnhof, rathausplatz)` lesen wir als "Vom
+Hauptbahnhof führt ein direkter Abschnitt zum Rathausplatz".
 
 ```prolog
-parent(mammal,  animal).
-parent(bird,    animal).
-parent(fish,    animal).
-parent(dog,     mammal).
-parent(cat,     mammal).
-parent(whale,   mammal).
-parent(penguin, bird).
-parent(eagle,   bird).
-parent(salmon,  fish).
+segment(hauptbahnhof,     rathausplatz).
+segment(hauptbahnhof,     alter_markt).
+segment(schrevenpark,     rathausplatz).
+segment(rathausplatz,     schlossgarten).
+segment(alter_markt,      schlossgarten).
+segment(schlossgarten,    kiellinie).
+segment(holstein_stadion, schrevenpark).
 ```
 
-Die oberste Gruppe braucht keinen Sonderfall: Für `animal` gibt es einfach
-keinen Eintrag. Die Vorfahren beschreiben wir mit zwei Regeln: `Y` ist ein
-Vorfahre von `X`, wenn `X` direkt zu `Y` gehört, oder wenn `Y` ein Vorfahre der
-Gruppe von `X` ist.
+Die Kiellinie braucht keinen Sonderfall: Es gibt einfach keinen Eintrag, der
+dort beginnt. Die Erreichbarkeit beschreiben wir mit zwei Regeln: `Goal` ist von
+`Start` aus erreichbar, wenn ein direkter Abschnitt dorthin führt, oder wenn ein
+Abschnitt zu einem Ort `Via` führt, von dem aus `Goal` erreichbar ist.
 
 ```prolog
-ancestor(X, Y) :- parent(X, Y).
-ancestor(X, Z) :- parent(X, Y), ancestor(Y, Z).
+reachable(Start, Goal) :- segment(Start, Goal).
+reachable(Start, Goal) :-
+    segment(Start, Via),
+    reachable(Via, Goal).
 ```
 
 Das ist das ganze Programm. Die Fragen stellen wir als _Anfragen_. Großgeschriebene
@@ -169,99 +192,92 @@ Namen wie `X` sind Variablen, nach denen Prolog auflöst. Gibt es mehrere
 Antworten, fordern wir mit `;` die nächste an.
 
 #tabs(label: "Frage",
-  tab("Lachs ein Fisch?")[
+  tab("Direkt?")[
     ```prolog
-    ?- ancestor(salmon, fish).
+    ?- segment(hauptbahnhof, rathausplatz).
+    true.
+    ```
+  ],
+  tab("Erreichbar?")[
+    ```prolog
+    ?- reachable(holstein_stadion, kiellinie).
     true ;
     false.
     ```
     Prolog findet eine Begründung und meldet `true`. Fragen wir mit `;` nach
     einer weiteren, findet es keine mehr und meldet `false`.
   ],
-  tab("Adler ein Tier?")[
+  tab("Von wo?")[
     ```prolog
-    ?- ancestor(eagle, animal).
-    true ;
+    ?- segment(X, rathausplatz).
+    X = hauptbahnhof ;
+    X = schrevenpark.
+    ```
+    Das ist die Bedingung ```haskell Rathausplatz `elem` nextPlaces x```, nach
+    `X` aufgelöst. Wir benutzen dieselbe Relation `segment`, nur mit der
+    Variablen an der anderen Stelle.
+  ],
+  tab("Wohin?")[
+    ```prolog
+    ?- reachable(hauptbahnhof, X).
+    X = rathausplatz ;
+    X = alter_markt ;
+    X = schlossgarten ;
+    X = kiellinie ;
+    X = schlossgarten ;
+    X = kiellinie ;
     false.
     ```
+    Wie in Haskell erscheinen Schlossgarten und Kiellinie zweimal. Prolog liefert
+    eine Antwort für jede Begründung, die es findet, und hier gibt es je eine über
+    den Rathausplatz und eine über den Alten Markt.
   ],
-  tab("Welche Vögel?")[
+  tab("Treffpunkt?")[
     ```prolog
-    ?- parent(X, bird).
-    X = penguin ;
-    X = eagle.
-    ```
-    Das ist die Gleichung ```haskell parent x == Just Bird```, nach `X`
-    aufgelöst. Wir benutzen dieselbe Relation `parent`, nur mit der Variablen an
-    der anderen Stelle.
-  ],
-  tab("Welche Tiere?")[
-    ```prolog
-    ?- ancestor(X, animal).
-    X = mammal ;
-    X = bird ;
-    X = fish ;
-    X = dog ;
-    X = cat ;
-    X = whale ;
-    X = penguin ;
-    X = eagle ;
-    X = salmon ;
+    ?- reachable(hauptbahnhof, X), reachable(holstein_stadion, X).
+    X = rathausplatz ;
+    X = schlossgarten ;
+    X = kiellinie ;
+    X = schlossgarten ;
+    X = kiellinie ;
     false.
     ```
-  ],
-  tab("Wie Hunde?")[
-    ```prolog
-    ?- parent(dog, P), parent(X, P).
-    P = mammal,
-    X = dog ;
-    P = mammal,
-    X = cat ;
-    P = mammal,
-    X = whale.
-    ```
-    Das Komma verknüpft zwei Bedingungen mit "und": Erst wird die Gruppe `P`
-    von `dog` gesucht, dann alle `X`, die direkt zu `P` gehören. Wie in
-    Haskell ist `dog` selbst auch dabei.
+    Das Komma verknüpft zwei Bedingungen mit "und". Weil in beiden dieselbe
+    Variable `X` steht, muss es auch derselbe Ort sein.
   ],
 )
 
-Wo wir in Haskell `parent`, `ancestors`, `children`, `descendants` und
-`isKindOf` gebraucht haben, genügen in Prolog die Relationen `parent` und
-`ancestor`. Ob wir prüfen, nach oben oder nach unten suchen, entscheidet nur,
+Wo wir in Haskell `nextPlaces`, `reachablePlaces`, `previousPlaces` und
+`isReachable` gebraucht haben, genügen in Prolog die Relationen `segment` und
+`reachable`. Ob wir prüfen, vorwärts oder rückwärts suchen, entscheidet nur,
 an welchen Stellen der Anfrage Variablen stehen.
 
 #quiz(
-  [Mit welcher Anfrage finden wir alle Gruppen, zu denen ein Pinguin gehört?],
-  choice[`?- ancestor(X, penguin).`][Diese Anfrage sucht alle `X`, deren Vorfahre `penguin` ist. Da es keine gibt, antwortet Prolog `false`.],
-  choice(correct: true)[`?- ancestor(penguin, Y).`][Genau: Prolog antwortet `Y = bird` und dann `Y = animal`. In Haskell hätten wir dafür `ancestors Penguin` gebraucht.],
-  choice[`?- parent(penguin, Y).`][Das liefert nur die direkte Gruppe `bird`, nicht aber `animal`.],
+  [Mit welcher Anfrage finden wir alle Orte, die wir vom Schrevenpark aus erreichen?],
+  choice[`?- reachable(X, schrevenpark).`][Diese Anfrage sucht in die andere Richtung: alle Orte, von denen aus wir zum Schrevenpark kommen. Prolog antwortet `X = holstein_stadion`.],
+  choice(correct: true)[`?- reachable(schrevenpark, Y).`][Prolog antwortet `Y = rathausplatz`, dann `Y = schlossgarten` und dann `Y = kiellinie`. In Haskell hätten wir dafür `reachablePlaces Schrevenpark` gebraucht.],
+  choice[`?- segment(schrevenpark, Y).`][Das liefert nur das direkte Ziel `rathausplatz`, nicht aber `schlossgarten` und `kiellinie`.],
 )
 
 #remark[
   Die Antworten kommen in einer festen Reihenfolge: zuerst alles, was die erste
-  Regel von `ancestor` liefert, dann alles aus der zweiten. Wie Prolog dabei
+  Regel von `reachable` liefert, dann alles aus der zweiten. Wie Prolog dabei
   genau vorgeht, sehen wir uns in #xref("sld-trees") an.
 ]
 
 = Eine Relation, viele Richtungen
 
-Die Relation `parent` hat zwei Stellen, und an jeder kann in einer Anfrage ein
+Die Relation `segment` hat zwei Stellen, und an jeder kann in einer Anfrage ein
 bekannter Wert oder eine Variable stehen. Das ergibt vier Arten, sie zu
 benutzen:
 
 #table(
-  columns: 3,
-  table.header([Anfrage], [Frage], [in Haskell]),
-  [`?- parent(dog, Y).`], [Zu welcher Gruppe gehört `dog`?], [```haskell parent Dog```],
-  [`?- parent(X, bird).`], [Welche Taxa gehören zu `bird`?], [```haskell children Bird```],
-  [`?- parent(dog, mammal).`], [Gehört `dog` zu `mammal`?], [```haskell parent Dog == Just Mammal```],
-  [`?- parent(X, Y).`], [Welche Paare stehen in Beziehung?], [
-    ```haskell
-    [(c, p) | c <- [minBound ..],
-              Just p <- [parent c]]
-    ```
-  ],
+  columns: 2,
+  table.header([Anfrage], [in Haskell]),
+  [`?- segment(schrevenpark, Y).` \ Wohin führt ein Abschnitt vom Schrevenpark?], [```haskell nextPlaces Schrevenpark```],
+  [`?- segment(X, rathausplatz).` \ Von wo führt ein Abschnitt zum Rathausplatz?], [```haskell previousPlaces Rathausplatz```],
+  [`?- segment(schlossgarten, kiellinie).` \ Führt ein Abschnitt vom Schlossgarten zur Kiellinie?], [```haskell Kiellinie `elem` ``` \ ```haskell nextPlaces Schlossgarten```],
+  [`?- segment(X, Y).` \ Welche Paare stehen in Beziehung?], [```haskell [(x, y) | x <- [minBound ..],``` \ ```haskell y <- nextPlaces x]```],
 )
 
 Das gilt für jede Relation. Nehmen wir eine dreistellige Relation `r`. In

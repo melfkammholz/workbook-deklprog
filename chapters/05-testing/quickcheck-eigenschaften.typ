@@ -44,7 +44,7 @@ immer noch verletzt. Das Ergebnis ist ein möglichst einfaches Gegenbeispiel.
 
 #quiz(
   [Warum meldet QuickCheck `[0,1]` und nicht `[0,0]` als Gegenbeispiel für `reverse xs == xs`?],
-  choice(correct: true)[Weil `[0,0]` die Eigenschaft erfüllt][Genau: `reverse [0,0] == [0,0]`. Beim Verkleinern bleibt
+  choice(correct: true)[Weil `[0,0]` die Eigenschaft erfüllt][`reverse [0,0] == [0,0]`. Beim Verkleinern bleibt
     nur eine Variante, die die Eigenschaft weiterhin verletzt. `[0,1]` ist das kleinste Beispiel, das das tut.],
   choice[Weil QuickCheck zufällig auswählt][Die Eingaben sind zufällig, das Verkleinern aber nicht: Es behält nur
     Varianten, die die Eigenschaft weiterhin verletzen.],
@@ -73,7 +73,7 @@ prop_sortLength xs = length (sort xs) == length xs  -- es geht nichts verloren
   [Welche falsche Implementierung besteht alle drei Eigenschaften?],
   choice[`sort = id`][Für `[2, 1]` ist das Ergebnis nicht sortiert, also verletzt es `prop_sortSorted`.],
   choice[`sort _ = []`][Die Länge ändert sich, das verletzt `prop_sortLength`.],
-  choice(correct: true)[`sort xs = replicate (length xs) 0`][Genau: Das Ergebnis ist sortiert, nochmal sortieren ändert nichts, und die Länge stimmt. Es fehlt: Das Ergebnis muss eine Permutation der Eingabe sein.],
+  choice(correct: true)[`sort xs = replicate (length xs) 0`][Das Ergebnis ist sortiert, nochmal sortieren ändert nichts, und die Länge stimmt. Es fehlt: Das Ergebnis muss eine Permutation der Eingabe sein.],
 )
 
 Wenn alle Eigenschaften bestehen, ist die Funktion nicht automatisch richtig.

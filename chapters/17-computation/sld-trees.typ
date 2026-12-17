@@ -68,54 +68,55 @@ markieren ihn als _Fehlschlag_.
 
 = Ein vollständiger SLD-Baum
 
-Wir nehmen das Programm aus #xref("resolution") und suchen alle Vorfahren von `eagle`:
+Wir nehmen das Programm aus #xref("resolution") und suchen alle Module, von denen
+`main` abhängt:
 
 #let program = ```prolog
-parent(eagle, bird).                             % (1)
-parent(bird, animal).                            % (2)
-ancestor(X, Y) :- parent(X, Y).                  % (1)
-ancestor(X, Z) :- parent(X, Y), ancestor(Y, Z).  % (2)
+imports(main, parser).                           % (1)
+imports(parser, lexer).                          % (2)
+depends(X, Y) :- imports(X, Y).                  % (1)
+depends(X, Z) :- imports(X, Y), depends(Y, Z).   % (2)
 ```
 #program
 
 An den Kanten stehen hier aus Platzgründen nur die Nummer der Klausel und der Unifikator. Die
-Nummern zählen für jedes Prädikat von vorne: (1) an einem Schritt mit `ancestor` ist die erste Klausel
-von `ancestor`. Die Variablen der Regeln haben wir in jedem Schritt mit einem neuen Index versehen. Das
+Nummern zählen für jedes Prädikat von vorne: (1) an einem Schritt mit `depends` ist die erste Klausel
+von `depends`. Die Variablen der Regeln haben wir in jedem Schritt mit einem neuen Index versehen. Das
 ausgewählte Literal ist hinterlegt, Lösungen sind grün, und ein Fehlschlag ist rot und heißt `no rule`.
 
 #sld-tree(program: program, ```sld
-?- ancestor(eagle, A).
-  | ancestor(X1, Y1) :- parent(X1, Y1).
-  | {X1 |-> eagle, A |-> Y1}
-  ?- parent(eagle, Y1).
-    | parent(eagle, bird).
-    | {Y1 |-> bird}
-    ?- .                                        {A |-> bird}
-  | ancestor(X2, Z2) :- parent(X2, Y2), ancestor(Y2, Z2).
-  | {X2 |-> eagle, A |-> Z2}
-  ?- parent(eagle, Y2), ancestor(Y2, Z2).
-    | parent(eagle, bird).
-    | {Y2 |-> bird}
-    ?- ancestor(bird, Z2).
-      | ancestor(X3, Y3) :- parent(X3, Y3).
-      | {X3 |-> bird, Z2 |-> Y3}
-      ?- parent(bird, Y3).
-        | parent(bird, animal).
-        | {Y3 |-> animal}
-        ?- .                                    {A |-> animal}
-      | ancestor(X4, Z4) :- parent(X4, Y4), ancestor(Y4, Z4).
-      | {X4 |-> bird, Z2 |-> Z4}
-      ?- parent(bird, Y4), ancestor(Y4, Z4).
-        | parent(bird, animal).
-        | {Y4 |-> animal}
-        ?- ancestor(animal, Z4).
-          | ancestor(X5, Y5) :- parent(X5, Y5).
-          | {X5 |-> animal, Z4 |-> Y5}
-          ?- parent(animal, Y5).
+?- depends(main, A).
+  | depends(X1, Y1) :- imports(X1, Y1).
+  | {X1 |-> main, A |-> Y1}
+  ?- imports(main, Y1).
+    | imports(main, parser).
+    | {Y1 |-> parser}
+    ?- .                                        {A |-> parser}
+  | depends(X2, Z2) :- imports(X2, Y2), depends(Y2, Z2).
+  | {X2 |-> main, A |-> Z2}
+  ?- imports(main, Y2), depends(Y2, Z2).
+    | imports(main, parser).
+    | {Y2 |-> parser}
+    ?- depends(parser, Z2).
+      | depends(X3, Y3) :- imports(X3, Y3).
+      | {X3 |-> parser, Z2 |-> Y3}
+      ?- imports(parser, Y3).
+        | imports(parser, lexer).
+        | {Y3 |-> lexer}
+        ?- .                                    {A |-> lexer}
+      | depends(X4, Z4) :- imports(X4, Y4), depends(Y4, Z4).
+      | {X4 |-> parser, Z2 |-> Z4}
+      ?- imports(parser, Y4), depends(Y4, Z4).
+        | imports(parser, lexer).
+        | {Y4 |-> lexer}
+        ?- depends(lexer, Z4).
+          | depends(X5, Y5) :- imports(X5, Y5).
+          | {X5 |-> lexer, Z4 |-> Y5}
+          ?- imports(lexer, Y5).
             | no rule
-          | ancestor(X6, Z6) :- parent(X6, Y6), ancestor(Y6, Z6).
-          | {X6 |-> animal, Z4 |-> Z6}
-          ?- parent(animal, Y6), ancestor(Y6, Z6).
+          | depends(X6, Z6) :- imports(X6, Y6), depends(Y6, Z6).
+          | {X6 |-> lexer, Z4 |-> Z6}
+          ?- imports(lexer, Y6), depends(Y6, Z6).
             | no rule
 ```)
 
@@ -123,26 +124,26 @@ So ist der Baum entstanden:
 
 #steps(
   step(label: "Die Wurzel")[
-    `ancestor(eagle, A)` passt zu den Köpfen beider Regeln von `ancestor`. Die Wurzel hat also
+    `depends(main, A)` passt zu den Köpfen beider Regeln von `depends`. Die Wurzel hat also
     zwei Kinder, das linke mit Regel (1), weil sie im Programm zuerst steht.
   ],
   step(label: "Der linke Ast")[
-    Prolog steigt zuerst ganz in den linken Ast ab. `parent(eagle, Y1)` passt nur
-    zum Fakt (1) von `parent`. Danach ist die Anfrage leer: Das ist die erste Lösung, `bird`.
+    Prolog steigt zuerst ganz in den linken Ast ab. `imports(main, Y1)` passt nur
+    zum Fakt (1) von `imports`. Danach ist die Anfrage leer: Das ist die erste Lösung, `parser`.
   ],
   step(label: "Zurück zur Wurzel")[
-    Für `parent(eagle, Y1)` gibt es keine weitere Klausel, also geht es zurück zur Wurzel
+    Für `imports(main, Y1)` gibt es keine weitere Klausel, also geht es zurück zur Wurzel
     und dort weiter mit Regel (2). Aus einem Literal werden zwei. Das erste,
-    `parent(eagle, Y2)`, liefert ${Y_2 |-> "bird"}$, und das zweite wird dadurch zu
-    `ancestor(bird, Z2)`.
+    `imports(main, Y2)`, liefert ${Y_2 |-> "parser"}$, und das zweite wird dadurch zu
+    `depends(parser, Z2)`.
   ],
   step(label: "Dasselbe eine Ebene höher")[
-    `ancestor(bird, Z2)` passt wieder zu beiden Regeln. Mit Regel (1) finden wir die zweite
-    Lösung, `animal`.
+    `depends(parser, Z2)` passt wieder zu beiden Regeln. Mit Regel (1) finden wir die zweite
+    Lösung, `lexer`.
   ],
   step(label: "Die Sackgassen")[
-    Mit Regel (2) suchen wir noch Vorfahren von `animal`. Es gibt aber keinen Fakt
-    `parent(animal, ...)`. Beide Äste enden mit einem Fehlschlag, und danach ist nichts mehr zu
+    Mit Regel (2) suchen wir noch Module, von denen `lexer` abhängt. Es gibt aber keinen Fakt
+    `imports(lexer, ...)`. Beide Äste enden mit einem Fehlschlag, und danach ist nichts mehr zu
     probieren.
   ],
 )
@@ -152,9 +153,9 @@ rechts. Die Lösungen erscheinen deshalb in der Reihenfolge, in der die Blätter
 rechts stehen:
 
 ```prolog
-?- ancestor(eagle, A).
-A = bird ;
-A = animal ;
+?- depends(main, A).
+A = parser ;
+A = lexer ;
 false.
 ```
 
@@ -166,7 +167,7 @@ Das `false` am Ende sagt, dass Prolog nach der letzten Lösung noch gesucht, abe
 - Wende den Unifikator auf die *ganze* Anfrage an, nicht nur auf den neuen Rumpf.
 - Zeichne auch die Sackgassen. Sie gehören zum SLD-Baum.
 - Der Kopf einer Klausel muss zum Literal *unifizierbar* sein. Derselbe Prädikatname allein reicht
-  nicht: `parent(bird, animal).` ist kein Kind von `?- parent(eagle, Y1).`.
+  nicht: `imports(parser, lexer).` ist kein Kind von `?- imports(main, Y1).`.
 
 Wie wir die Lösungen an den Blättern berechnen, sehen wir in #xref("sld-loesungen").
 
@@ -174,7 +175,7 @@ Wie wir die Lösungen an den Blättern berechnen, sehen wir in #xref("sld-loesun
   [Das Programm besteht aus `q(a).`, `q(b).` und `r(b).`. Wie viele Kinder hat die Wurzel des
    SLD-Baums zu `?- q(X), r(X).`?],
   choice[eins][Dass `r(a)` nicht beweisbar ist, zeigt sich erst eine Ebene tiefer. Bei der Wurzel zählt nur das erste Literal `q(X)`.],
-  choice(correct: true)[zwei][Genau: `q(X)` passt zu `q(a).` und zu `q(b).`. Der Ast mit `q(a).` ist eine Sackgasse, gehört aber zum Baum.],
+  choice(correct: true)[zwei][`q(X)` passt zu `q(a).` und zu `q(b).`. Der Ast mit `q(a).` ist eine Sackgasse, gehört aber zum Baum.],
   choice[drei][`r(b).` passt nicht zum ersten Literal `q(X)`. `r(X)` kommt erst später an die Reihe.],
 )
 

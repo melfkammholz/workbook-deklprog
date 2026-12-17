@@ -30,7 +30,7 @@ anderen Implementierung falsch wird.
   kann sich ändern?],
   choice[Die Ergebnisse des Programms][Die Ergebnisse hängen nur von dem ab,
     was die Funktionen liefern, und das legen die Gesetze fest.],
-  choice(correct: true)[Laufzeit und Speicherbedarf][Genau: Wie schnell
+  choice(correct: true)[Laufzeit und Speicherbedarf][Wie schnell
     `insert` oder `member` sind, sagt der ADT nicht. Darin unterscheiden sich
     Implementierungen, und deshalb tauscht man sie.],
   choice[Nichts, alle Implementierungen sind gleich][Gleich sind sie nur in

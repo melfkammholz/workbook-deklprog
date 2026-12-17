@@ -116,7 +116,7 @@ Prolog-Systeme lässt GHC den Vorkommenstest darum nicht weg.
   [Welche beiden Typen unifizieren wir, um den Typ von `Just not` zu bestimmen?],
   choice[`a -> Maybe a` und `Bool -> Bool`][Das wären die Typen von Funktion und Argument. Gesucht ist aber
     eine Funktion, die dieses *Argument annimmt*.],
-  choice(correct: true)[`a -> Maybe a` und `(Bool -> Bool) -> r`][Genau: Für `r` kommt `Maybe (Bool -> Bool)`
+  choice(correct: true)[`a -> Maybe a` und `(Bool -> Bool) -> r`][Für `r` kommt `Maybe (Bool -> Bool)`
     heraus.],
   choice[`a -> Maybe a` und `Bool -> Bool -> r`][Die Klammern fehlen. `Bool -> Bool -> r` nimmt zuerst ein `Bool`
     an, keine Funktion.],
@@ -127,7 +127,7 @@ Prolog-Systeme lässt GHC den Vorkommenstest darum nicht weg.
   choice["fail", wie bei `\x -> x x`][`id` hat einen bekannten allgemeinen Typ, also bekommt jedes Vorkommen eigene
     Variablen. Darum schlägt der Vorkommenstest nicht an.],
   choice[`a1`][`a1` wurde in der ersten Runde gebunden. Ersetze es überall.],
-  choice(correct: true)[`a2 -> a2`][Genau: Erst wird `a1` zu `a2 -> a2`, und damit auch das Ergebnis.],
+  choice(correct: true)[`a2 -> a2`][Erst wird `a1` zu `a2 -> a2`, und damit auch das Ergebnis.],
 )
 
 #practice("most-general-types")

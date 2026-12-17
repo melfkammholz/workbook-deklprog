@@ -46,7 +46,9 @@ items:
     title: Biathlon-Weltcup
     after: [fakten-regeln-anfragen]
     code:
-      language: prolog
+      # Named like the scratch editor's file, which this exercise had first: code students saved then stays.
+      file: code/Scratch.pl
+      check: code/BiathlonCheck.pl
 
   - section: Relationen und Listen
 

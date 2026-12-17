@@ -28,7 +28,7 @@ Im kompilierten Programm bricht `replaceMax` mit `<<loop>>` ab (im Interpreter h
 #quiz(
   [Warum ergibt `go (Leaf x) !mm` ein `<<loop>>`?],
   choice[Bang Patterns sind in `where`-Blöcken nicht erlaubt.][Sie sind erlaubt, das Programm wird sogar übersetzt.],
-  choice(correct: true)[`mm` ist das Maximum, das gerade erst berechnet wird; es zu erzwingen heißt, auf das eigene Ergebnis zu warten.][Genau: `mm` ist `m`, und `m` kommt aus `go t m`, das ohne `mm` nicht weiterkommt.],
+  choice(correct: true)[`mm` ist das Maximum, das gerade erst berechnet wird; es zu erzwingen heißt, auf das eigene Ergebnis zu warten.][`mm` ist `m`, und `m` kommt aus `go t m`, das ohne `mm` nicht weiterkommt.],
   choice[`!mm` macht `go` strikt im Baum.][Der Bang betrifft nur `mm`, nicht den Baum.],
 )
 

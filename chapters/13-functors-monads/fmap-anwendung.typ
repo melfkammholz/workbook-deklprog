@@ -58,7 +58,7 @@ wenn du Funktionen zusammensetzt.
 
 #quiz(
   [Was ergibt `fmap (* 2) (Just 3)`?],
-  choice(correct: true)[`Just 6`][Genau. Die Funktion wird auf den Wert im `Just` angewendet, das `Just` bleibt.],
+  choice(correct: true)[`Just 6`][Die Funktion wird auf den Wert im `Just` angewendet, das `Just` bleibt.],
   choice[`6`][Das Ergebnis von `fmap` steckt wieder in derselben Struktur: Der Typ ist `Maybe Int`, nicht `Int`.],
   choice[`Just (* 2) 3`][Das ist kein gültiger Ausdruck: `Just` nimmt genau ein Argument.],
 )
@@ -81,7 +81,7 @@ negate <$>    [1, -2]      -- fmap negate :: [Int]        -> [Int]
 #quiz(
   [Welchen Typ hat `length <$> getLine`?],
   choice[`Int`][`getLine` ist eine Aktion, kein String. Das Ergebnis von `<$>` steckt wieder in `IO`.],
-  choice(correct: true)[`IO Int`][Genau. Beim Ausführen liest die Aktion eine Zeile und liefert deren Länge.],
+  choice(correct: true)[`IO Int`][Beim Ausführen liest die Aktion eine Zeile und liefert deren Länge.],
   choice[`IO String -> IO Int`][Das ist der Typ von `fmap length` für `IO`. Mit `getLine` als Argument bleibt
     `IO Int` übrig.],
 )

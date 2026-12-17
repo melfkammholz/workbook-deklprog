@@ -60,7 +60,7 @@ wenn wir es ausdrücklich aufrufen.
   [Wie schreiben wir den Haskell-Wert ```haskell Mul (Add (Num 1) (Num 2)) (Num 3)``` als Prolog-Term?],
   choice[`Mul(Add(Num(1), Num(2)), Num(3))`][Namen, die mit einem Großbuchstaben beginnen, sind in Prolog Variablen. Eine Variable kann nicht vor einer Klammer stehen.],
   choice[`mul add(num(1), num(2)) num(3)`][In Prolog stehen die Argumente in Klammern hinter dem Namen, durch Kommas getrennt.],
-  choice(correct: true)[`mul(add(num(1), num(2)), num(3))`][Genau: Jeder Konstruktor wird zu einem kleingeschriebenen Namen, seine Argumente stehen in Klammern dahinter.],
+  choice(correct: true)[`mul(add(num(1), num(2)), num(3))`][Jeder Konstruktor wird zu einem kleingeschriebenen Namen, seine Argumente stehen in Klammern dahinter.],
 )
 
 = Funktionen als Relationen
@@ -247,7 +247,7 @@ eine Funktion genau ein Ergebnis haben soll. Aus demselben Grund steht bei
 #quiz(
   [In Haskell würden wir ```haskell combine``` eher so schreiben: ```haskell combine op (Just v1) (Just v2) = apply op v1 v2``` und ```haskell combine _ _ _ = Nothing```. Was liefert die wörtliche Übersetzung mit den Klauseln `combine(Op, just(V1), just(V2), R) :- apply(Op, V1, V2, R).` und `combine(_, _, _, nothing).` für `?- combine(plus, just(1), just(2), R).`?],
   choice[Nur `R = just(3)`][Das wäre in Haskell so, denn dort gilt die erste passende Gleichung. Prolog probiert aber auch die zweite Klausel.],
-  choice(correct: true)[Erst `R = just(3)`, dann `R = nothing`][Genau: Der Kopf `combine(_, _, _, nothing)` passt auf jede Anfrage, also auch auf diese. Die Relation ordnet `just(1)` und `just(2)` dann zwei Ergebnisse zu, und eines davon ist falsch.],
+  choice(correct: true)[Erst `R = just(3)`, dann `R = nothing`][Der Kopf `combine(_, _, _, nothing)` passt auf jede Anfrage, also auch auf diese. Die Relation ordnet `just(1)` und `just(2)` dann zwei Ergebnisse zu, und eines davon ist falsch.],
   choice[Nur `R = nothing`][Die erste Klausel passt und liefert `R = just(3)`. Prolog verwirft eine Antwort nicht, weil eine spätere Klausel auch passt.],
 )
 
@@ -333,7 +333,7 @@ eingebaut: Eine Konjunktion gilt nur, wenn alle ihre Teile gelten. Schlägt
   [In Haskell könnten wir den Fall auch mit einer eigenen Gleichung abfangen, etwa ```haskell safeDiv _ 0 = Nothing```. Wie sieht die passende Klausel für `safe_div/3` in Prolog aus?],
   choice[`safe_div(_, 0, nothing).`][Dann gälte `safe_div(6, 0, nothing)`, und `nothing` wäre ein Ergebnis wie jede Zahl. Wer `safe_div` aufruft, müsste es wie in Haskell eigens prüfen.],
   choice[`safe_div(_, 0, _) :- false.`][So eine Klausel ist erlaubt, ändert aber nichts: Sie gilt nie. Sie kann höchstens als Kommentar dienen.],
-  choice(correct: true)[Es gibt keine: Für die Division durch null lassen wir die Klausel einfach weg.][Genau: Wofür keine Klausel gilt, das schlägt fehl. Die Klausel `safe_div(X, Y, Z) :- Y =\= 0, Z is X // Y.` deckt alle anderen Fälle ab.],
+  choice(correct: true)[Es gibt keine: Für die Division durch null lassen wir die Klausel einfach weg.][Wofür keine Klausel gilt, das schlägt fehl. Die Klausel `safe_div(X, Y, Z) :- Y =\= 0, Z is X // Y.` deckt alle anderen Fälle ab.],
 )
 
 = Nur fast eine Relation

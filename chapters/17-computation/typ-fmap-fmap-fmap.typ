@@ -164,7 +164,7 @@ eine Instanz, und die Bedingung fällt weg.
   [In Runde 2 binden wir `f1` an `(->) (a3 -> b3)`. Warum nicht an den ganzen Typ
    `(a3 -> b3) -> f3 a3 -> f3 b3`?],
   choice[Weil der Vorkommenstest anschlägt.][`f1` kommt in dem Typ nicht vor.],
-  choice(correct: true)[Weil links nicht `f1` allein steht, sondern `f1` mit einem Argument.][Genau: Beide
+  choice(correct: true)[Weil links nicht `f1` allein steht, sondern `f1` mit einem Argument.][Beide
     Typen sind Anwendungen. Das Argument links passt zum letzten Argument von `->`, und für `f1` bleibt der
     Rest.],
   choice[Weil Variablen nur an Variablen gebunden werden.][Variablen dürfen an beliebige Terme gebunden werden,

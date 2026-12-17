@@ -23,7 +23,7 @@ das `pretty` auf der linken Seite das von `[a]`. Es sind verschiedene Funktionen
 
 #quiz(
   [Gilt `pretty [Red, Blue]`?],
-  choice(correct: true)[Ja][Genau. `Color` ist `Pretty`, also ist `[Color]` es auch.],
+  choice(correct: true)[Ja][`Color` ist `Pretty`, also ist `[Color]` es auch.],
   choice[Nein, es fehlt eine Instanz für `[Color]`][Die Instanz `Pretty a => Pretty [a]` deckt jede Liste ab, deren
     Elementtyp `Pretty` ist.],
 )
@@ -31,7 +31,7 @@ das `pretty` auf der linken Seite das von `[a]`. Es sind verschiedene Funktionen
 #quiz(
   [Gilt `pretty [not]`?],
   choice[Ja][Dafür müsste `Bool -> Bool` `Pretty` sein. Für Funktionstypen gibt es keine Instanz.],
-  choice(correct: true)[Nein][Genau. Der Kontext `Pretty a` verlangt eine Instanz für den Elementtyp, und Funktionen
+  choice(correct: true)[Nein][Der Kontext `Pretty a` verlangt eine Instanz für den Elementtyp, und Funktionen
     haben keine.],
 )
 
@@ -99,7 +99,7 @@ im Kontext.
   [Was passiert, wenn du in `instance Pretty a => Pretty (Tree a)` den Kontext weglässt?],
   choice[Nichts, der Compiler leitet ihn selbst her][Bei Instanzdeklarationen schreibst du den Kontext selbst. Der
     Compiler prüft ihn nur.],
-  choice(correct: true)[Es gibt einen Fehler: für `pretty x` fehlt `Pretty a`][Genau. Der Compiler meldet, dass er
+  choice(correct: true)[Es gibt einen Fehler: für `pretty x` fehlt `Pretty a`][Der Compiler meldet, dass er
     keine Instanz für `Pretty a` findet.],
   choice[Die Instanz gilt dann für alle Bäume, auch für solche mit Funktionen][Im Gegenteil: ohne Kontext lässt sich
     `pretty x` nicht typisieren, die Instanz wird abgelehnt.],

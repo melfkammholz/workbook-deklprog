@@ -45,7 +45,7 @@ ghci> sample (arbitrary :: Gen (Tree Int))
 #quiz(
   [Der Generator ruft sich für die Teilbäume selbst wieder auf. Mit welcher Wahrscheinlichkeit ist der erzeugte Baum nur
     ein einzelnes Blatt?],
-  choice(correct: true)[Mit Wahrscheinlichkeit $1\/2$][Genau: Die Hälfte der Zeit wählt `oneof` sofort den Fall `Leaf`.],
+  choice(correct: true)[Mit Wahrscheinlichkeit $1\/2$][Die Hälfte der Zeit wählt `oneof` sofort den Fall `Leaf`.],
   choice[Fast nie][Das erste Element von `oneof` hat dasselbe Gewicht wie das zweite.],
   choice[Nie, denn Bäume sind rekursiv][Der Fall `Leaf` ist die Abbruchbedingung und wird in der Hälfte der Fälle gewählt.],
 )
@@ -70,7 +70,7 @@ Für dich heißt das:
   [Wie ließe sich der Generator verbessern?],
   choice[Das Gewicht für `Leaf` auf $1\/10$ senken][Dann würden die Bäume im Mittel noch größer. Wir brauchen eine
     Größenbeschränkung.],
-  choice(correct: true)[Dem Generator eine Größe mitgeben und die Teilbäume mit kleinerer Größe erzeugen][Genau, so
+  choice(correct: true)[Dem Generator eine Größe mitgeben und die Teilbäume mit kleinerer Größe erzeugen][So
     bricht jede Zweigtiefe irgendwann ab. QuickCheck bietet dafür `sized`.],
   choice[`oneof` durch eine Schleife ersetzen][Haskell hat keine Schleifen, und das Problem liegt am rekursiven Aufbau.],
 )

@@ -38,13 +38,13 @@ Funktion:
   choice[`safeRecip <$> Just 4`][Das kompiliert, liefert aber `Just (Just 0.25)` vom Typ `Maybe (Maybe Double)`:
     `(<$>)` packt das Ergebnis noch einmal ein.],
   choice[`Just safeRecip <*> Just 4`][Auch hier steckt das `Maybe` des Ergebnisses noch einmal im `Just`.],
-  choice(correct: true)[`safeRecip =<< Just 4`][Genau. `safeRecip` erzeugt selbst die Struktur, `(=<<)` packt sie
+  choice(correct: true)[`safeRecip =<< Just 4`][`safeRecip` erzeugt selbst die Struktur, `(=<<)` packt sie
     nicht noch einmal ein.],
 )
 
 #quiz(
   [Mit welchem Operator setzt du die Lücke in `Just (+ 1) □ Just 2` sinnvoll, sodass `Just 3` herauskommt?],
   choice[`(<$>)`][Links muss dann eine gewöhnliche Funktion stehen, hier steckt sie aber in einem `Just`.],
-  choice(correct: true)[`(<*>)`][Genau. Funktion und Argument stecken beide in der Struktur.],
+  choice(correct: true)[`(<*>)`][Funktion und Argument stecken beide in der Struktur.],
   choice[`(=<<)`][`(=<<)` erwartet links eine Funktion `a -> Maybe b`, kein `Maybe`.],
 )

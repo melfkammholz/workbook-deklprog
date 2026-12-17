@@ -133,7 +133,7 @@ height (Node l r) = 1 + max (height l) (height r)
   [Wir wollen die Blätter eines Baums zählen: `leaves :: Tree -> Int`. Der Basisfall ist `leaves (Leaf _) = 1`. Wie
     lautet der induktive Fall?],
   choice[`leaves (Node l r) = 1 + leaves l + leaves r`][Das zählt den Knoten mit. Ein `Node` ist aber selbst kein Blatt.],
-  choice(correct: true)[`leaves (Node l r) = leaves l + leaves r`][Genau. Angenommen, beide Teilergebnisse stimmen. Dann
+  choice(correct: true)[`leaves (Node l r) = leaves l + leaves r`][Angenommen, beide Teilergebnisse stimmen. Dann
     müssen wir sie nur noch addieren.],
   choice[`leaves (Node l r) = leaves (Node r l)`][Der Baum wird nicht kleiner. Die Funktion vertauscht endlos die
     Teilbäume und liefert nie ein Ergebnis.],
@@ -243,7 +243,7 @@ Frage nicht: Jeder Aufruf bekommt eine kürzere Liste, und eine endliche Liste i
   [Welche Funktion ist induktiv über `IntList` definiert?],
   choice[`f xs = f (Cons 0 xs)`][Das ist Rekursion, aber die Liste wird bei jedem Aufruf länger. Einen Basisfall gibt es
     auch nicht.],
-  choice(correct: true)[`f Nil = Nil` und `f (Cons x xs) = Cons (2 * x) (f xs)`][Genau: eine Regel pro Konstruktor, und der
+  choice(correct: true)[`f Nil = Nil` und `f (Cons x xs) = Cons (2 * x) (f xs)`][Eine Regel pro Konstruktor, und der
     rekursive Aufruf bekommt den Rest `xs`. Die Funktion verdoppelt jedes Element.],
   choice[`f Nil = 0` und `f (Cons x xs) = f (Cons x xs)`][Für jeden Konstruktor gibt es eine Regel, aber der rekursive Aufruf
     bekommt dieselbe Liste noch einmal. So kommt nie ein Ergebnis heraus.],
@@ -353,7 +353,7 @@ linke Seite überall durch die rechte ersetzen und umgekehrt.
   [Jemand schreibt `sumList Nil = 1` und lässt die zweite Regel, wie sie ist. Was passiert?],
   choice[Nur das Ergebnis für die leere Liste ist falsch.][Jede Auswertung endet beim Basisfall. Rechne
     `sumList (Cons 3 Nil)` nach.],
-  choice(correct: true)[Das Ergebnis ist für jede endliche Liste um 1 zu groß.][Genau. Der induktive Fall stimmt, aber nur
+  choice(correct: true)[Das Ergebnis ist für jede endliche Liste um 1 zu groß.][Der induktive Fall stimmt, aber nur
     unter der Annahme, dass der rekursive Aufruf stimmt. Der Fehler im Basisfall wandert in jedes Ergebnis.],
   choice[Die Auswertung endet nicht mehr.][Die Liste wird weiterhin kürzer, und der Basisfall wird erreicht. Nur sein
     Ergebnis ist falsch.],

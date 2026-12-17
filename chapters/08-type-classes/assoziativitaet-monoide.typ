@@ -50,13 +50,13 @@ Funktion dahintersteckt, und prüfe dann.
   [Was ist `foldr (+) 0`?],
   choice[`product`][Das wäre `foldr (*) 1`.],
   choice[`length`][`length` zählt die Elemente, es addiert sie nicht.],
-  choice(correct: true)[`sum`][Genau. `(+)` ist assoziativ und `0` neutral: `foldr (+) 0 [1, 2, 3] = 6`.],
+  choice(correct: true)[`sum`][`(+)` ist assoziativ und `0` neutral: `foldr (+) 0 [1, 2, 3] = 6`.],
   choice[`maximum`][`maximum` nimmt das größte Element.],
 )
 
 #quiz(
   [Was ist `foldr (*) 1`?],
-  choice(correct: true)[`product`][Genau. Das neutrale Element der Multiplikation ist `1`. Mit `0` käme immer `0`
+  choice(correct: true)[`product`][Das neutrale Element der Multiplikation ist `1`. Mit `0` käme immer `0`
     heraus.],
   choice[`sum`][Das wäre `foldr (+) 0`.],
   choice[`and`][`and` arbeitet auf Wahrheitswerten.],
@@ -66,7 +66,7 @@ Funktion dahintersteckt, und prüfe dann.
 #quiz(
   [Was ist `foldr (++) []`?],
   choice[`reverse`][`reverse` hat den Typ `[a] -> [a]`. Hier kommt aus einer Liste von Listen eine Liste.],
-  choice(correct: true)[`concat`][Genau: `concat ["ab", "c"] = "abc"`.],
+  choice(correct: true)[`concat`][`concat ["ab", "c"] = "abc"`.],
   choice[`id`][Die Identität hat den Typ `[a] -> [a]`. Hier ist die Eingabe eine Liste von Listen.],
   choice[`unwords`][`unwords` fügt Leerzeichen ein. Das tut `(++)` nicht.],
 )
@@ -76,14 +76,14 @@ Funktion dahintersteckt, und prüfe dann.
   choice[`or`][Das wäre `foldr (||) False`.],
   choice[`all`][`all` bekommt zusätzlich ein Prädikat.],
   choice[`any`][`any` bekommt zusätzlich ein Prädikat.],
-  choice(correct: true)[`and`][Genau. `True` ist neutral für `(&&)`, darum ist `and []` gleich `True`.],
+  choice(correct: true)[`and`][`True` ist neutral für `(&&)`, darum ist `and []` gleich `True`.],
 )
 
 #quiz(
   [Was ist `foldr max minBound`?],
   choice[`minimum`][Das wäre `foldr min maxBound`.],
   choice[`sum`][`sum` addiert, es vergleicht nicht.],
-  choice(correct: true)[`maximum`][Genau, mit einem Unterschied: Auf der leeren Liste liefert diese Faltung `minBound`,
+  choice(correct: true)[`maximum`][Mit einem Unterschied: Auf der leeren Liste liefert diese Faltung `minBound`,
     während `maximum []` einen Fehler wirft. Dafür braucht diese Faltung ein neutrales Element.],
   choice[`length`][`length` zählt die Elemente.],
 )
@@ -91,7 +91,7 @@ Funktion dahintersteckt, und prüfe dann.
 #quiz(
   [Was ergibt `foldr (.) id [(+ 1), (* 2)] 5`?],
   choice[`12`][Das wäre erst `(+ 1)` und dann `(* 2)`. Es ist aber `(+ 1) . (* 2)`: Zuerst wirkt `(* 2)`.],
-  choice(correct: true)[`11`][Genau: `(+ 1) . (* 2) . id` auf `5` ist `(+ 1) ((* 2) 5) = 11`. Auch Funktionen bilden
+  choice(correct: true)[`11`][`(+ 1) . (* 2) . id` auf `5` ist `(+ 1) ((* 2) 5) = 11`. Auch Funktionen bilden
     mit `(.)` und `id` ein Monoid.],
   choice[`10`][Das ist nur `(* 2) 5`. Es fehlt `(+ 1)`.],
   choice[`6`][Das ist nur `(+ 1) 5`. Es fehlt `(* 2)`.],
@@ -142,7 +142,7 @@ length xs = getSum (foldMap (const (Sum 1)) xs)
 
 #quiz(
   [Wann ergeben `foldl` und `foldr` dasselbe Ergebnis?],
-  choice(correct: true)[Wenn die Operation assoziativ und der Startwert neutral ist][Genau: Das ist der Fall, wenn
+  choice(correct: true)[Wenn die Operation assoziativ und der Startwert neutral ist][Das ist der Fall, wenn
     $(T, ast, e)$ ein Monoid ist. Zwingend nötig ist es nicht, aber es reicht.],
   choice[Immer, wenn die Liste Zahlen enthält][Mit `(-)` auf `[1, 2, 3]` ist das nicht so. Probiere es oben aus.],
   choice[Wenn die Operation kommutativ ist][Kommutativ reicht nicht. Es kommt auf die Klammern an, nicht auf die
@@ -151,7 +151,7 @@ length xs = getSum (foldMap (const (Sum 1)) xs)
 
 #quiz(
   [Sei $(T, ast, e)$ ein Monoid. Was ist `foldr (*) e`, mit `(*)` für $ast$?],
-  choice(correct: true)[Eine Funktion `[T] -> T`, die alle Elemente mit $ast$ zusammenfasst][Genau. Für `(Int, +, 0)`
+  choice(correct: true)[Eine Funktion `[T] -> T`, die alle Elemente mit $ast$ zusammenfasst][Für `(Int, +, 0)`
     ist das `sum`, für `(Bool, &&, True)` ist es `and`.],
   choice[Die Identität auf `[T]`][Die Identität hat den Typ `[T] -> [T]`. Hier kommt ein einzelnes `T` heraus.],
   choice[Eine Funktion `T -> T`][Die Eingabe ist eine Liste, nicht ein einzelnes Element.],
@@ -160,7 +160,7 @@ length xs = getSum (foldMap (const (Sum 1)) xs)
 #quiz(
   [Was ergibt `foldr (-) 0 [1, 2, 3]`?],
   choice[`-6`][Das ist `foldl (-) 0 [1, 2, 3]`. Dort sitzen die Klammern links.],
-  choice(correct: true)[`2`][Genau: `1 - (2 - (3 - 0)) = 1 - (2 - 3) = 2`. Weil `(-)` nicht assoziativ ist, ist `foldl`
+  choice(correct: true)[`2`][`1 - (2 - (3 - 0)) = 1 - (2 - 3) = 2`. Weil `(-)` nicht assoziativ ist, ist `foldl`
     hier eine andere Funktion.],
   choice[`0`][Rechne von rechts: `1 - (2 - (3 - 0))`.],
 )
@@ -168,7 +168,7 @@ length xs = getSum (foldMap (const (Sum 1)) xs)
 #quiz(
   [Was ist `foldr max minBound []` für `Int`?],
   choice[Ein Fehler][Dieses Verhalten hat `maximum []`. Hier gibt es einen Startwert.],
-  choice(correct: true)[`minBound`][Genau: `minBound` ist neutral für `max` und kommt bei der leeren Liste heraus.],
+  choice(correct: true)[`minBound`][`minBound` ist neutral für `max` und kommt bei der leeren Liste heraus.],
   choice[`0`][`0` ist nicht das neutrale Element von `max`. Das wäre bei negativen Zahlen falsch.],
 )
 

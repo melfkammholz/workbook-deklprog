@@ -83,7 +83,7 @@ instance Functor List where
   [Ist das eine gültige `Functor`-Instanz?],
   choice[Ja, sie kompiliert und hat den richtigen Typ.][Typ und Kompilieren sagen nichts über die Gesetze. Probiere
     `fmap id (Cons 1 (Cons 2 Nil))` aus.],
-  choice(correct: true)[Nein, sie verletzt das Identitätsgesetz.][Genau. `fmap id (Cons 1 (Cons 2 Nil))` ist
+  choice(correct: true)[Nein, sie verletzt das Identitätsgesetz.][`fmap id (Cons 1 (Cons 2 Nil))` ist
     `Cons 1 Nil`, nicht `Cons 1 (Cons 2 Nil)`: `fmap` wirft den Rest der Liste weg.],
   choice[Nein, sie verletzt nur das Homomorphismusgesetz.][Das Homomorphismusgesetz gilt hier sogar: Beide Seiten liefern
     höchstens ein Element. Verletzt ist das andere Gesetz.],

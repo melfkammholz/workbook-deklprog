@@ -37,7 +37,7 @@ entscheidet der Typ des Arguments. Für einen Typ ohne Instanz, etwa `pretty 'x'
 #quiz(
   [Was steht hinter `where` in einer `class`-Deklaration?],
   choice[Die Definitionen, die für alle Typen gelten][Die stehen in den Instanzen, und dort für jeden Typ eigene.],
-  choice(correct: true)[Die Signaturen der Methoden][Genau. Die Klasse sagt nur, welche Funktionen mit welchem Typ es geben muss.],
+  choice(correct: true)[Die Signaturen der Methoden][Die Klasse sagt nur, welche Funktionen mit welchem Typ es geben muss.],
   choice[Die Liste der Typen, die zur Klasse gehören][Die Typen kommen durch ihre `instance`-Deklarationen dazu, nicht durch die Klasse.],
 )
 
@@ -77,7 +77,7 @@ einer Klasse die „minimale vollständige Definition“ (`MINIMAL`).
 #quiz(
   [In `Pretty` hat `prettyList` eine Standarddefinition, `pretty` nicht. Was muss `instance Pretty Color` mindestens
   enthalten?],
-  choice(correct: true)[Nur `pretty`][Genau. `prettyList` kommt aus dem Standard und ruft dein `pretty` auf.],
+  choice(correct: true)[Nur `pretty`][`prettyList` kommt aus dem Standard und ruft dein `pretty` auf.],
   choice[Nur `prettyList`][Der Standard von `prettyList` braucht `pretty`. Ohne `pretty` gibt es nichts, was er aufrufen
     könnte.],
   choice[Beide Methoden][Das ist erlaubt, aber nicht nötig. Der Standard genügt.],

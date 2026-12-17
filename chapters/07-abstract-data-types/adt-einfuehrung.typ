@@ -36,7 +36,7 @@ legt aber keine Datenstruktur fest.
     sind der Kern eines ADTs.],
   choice[`member x (insert x s) == True` für alle `x` und `s`][Doch: Gesetze wie
     dieses legen fest, was `insert` und `member` bedeuten.],
-  choice(correct: true)[`data Set a = Set [a]`][Genau: Das ist bereits eine
+  choice(correct: true)[`data Set a = Set [a]`][Das ist bereits eine
     Implementierung. Sie legt fest, dass eine Menge als Liste dargestellt wird,
     und genau das soll ein ADT offenlassen.],
 )
@@ -141,8 +141,7 @@ Implementierung du wählst, entscheidest du später und unabhängig davon.
   choice[Nein, eine Menge enthält jedes Element nur einmal][Das gilt für die
     Menge, wie man sie von außen sieht, also für das, was `member` und `size`
     liefern. Wie die Implementierung intern speichert, ist ihre Sache.],
-  choice(correct: true)[Ja, wenn alle Funktionen die Gesetze erfüllen][Genau:
-    Wenn `size` trotzdem die Anzahl der verschiedenen Elemente liefert und
+  choice(correct: true)[Ja, wenn alle Funktionen die Gesetze erfüllen][Wenn `size` trotzdem die Anzahl der verschiedenen Elemente liefert und
     `member` richtig antwortet, kann niemand den Unterschied bemerken.],
   choice[Das hängt davon ab, ob `insert` effizient ist][Effizienz ist eine
     wichtige Eigenschaft einer Implementierung, aber kein Teil des ADTs.],

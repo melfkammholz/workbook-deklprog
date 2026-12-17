@@ -87,7 +87,7 @@ Thunks.
 
 #quiz(
   [Was passiert, wenn man in `lcs` den Basisfall `i == n || j == m = 0` weglässt?],
-  choice(correct: true)[Die Rechnung läuft in `xs !! i` oder in einen Tabellenzugriff außerhalb der Liste und bricht mit einem Fehler ab][Genau: Ohne Basisfälle gibt es keinen Eintrag, der ohne weitere Tabellenzugriffe auskommt.],
+  choice(correct: true)[Die Rechnung läuft in `xs !! i` oder in einen Tabellenzugriff außerhalb der Liste und bricht mit einem Fehler ab][Ohne Basisfälle gibt es keinen Eintrag, der ohne weitere Tabellenzugriffe auskommt.],
   choice[Haskell findet den Basisfall selbst][Nein: Lazy Evaluation rechnet nur aus, was man hinschreibt.],
   choice[Die Tabelle wird unendlich groß][Nein: Ihre Form wird durch die beiden Listenkomprehensionen festgelegt.],
 )

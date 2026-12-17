@@ -67,7 +67,7 @@ wenn du $sigma$ auf beide Ausgangsterme anwendest und die Ergebnisse vergleichst
 #quiz(
   [Welche dieser Substitutionen kann *nicht* das Ergebnis des Algorithmus sein?],
   choice[${X |-> f(Z), Y |-> Z}$][$Z$ kommt zwar zweimal rechts vor, wird aber selbst nicht gebunden. Das ist erlaubt.],
-  choice(correct: true)[${X |-> f(Y), Y |-> a}$][Genau: $Y$ ist gebunden und kommt trotzdem noch rechts vor. Richtig wäre ${X |-> f(a), Y |-> a}$.],
+  choice(correct: true)[${X |-> f(Y), Y |-> a}$][$Y$ ist gebunden und kommt trotzdem noch rechts vor. Richtig wäre ${X |-> f(a), Y |-> a}$.],
   choice[${X |-> a, Y |-> a}$][Zwei Variablen dürfen an denselben Term gebunden sein.],
 )
 

@@ -28,7 +28,7 @@ Im Folgenden geht es vor allem um die ersten beiden Gesetze.
 #quiz(
   [Für Listen gilt `pure x = [x]`. Was ergibt `pure (+ 1) <*> pure 2` bei Listen?],
   choice[`[2, 3]`][`pure 2` ist `[2]`, das Ergebnis enthält also nur einen Wert.],
-  choice(correct: true)[`[3]`][Genau, und das ist `pure 3`. So verlangt es das Homomorphismusgesetz.],
+  choice(correct: true)[`[3]`][Das ist `pure 3`. So verlangt es das Homomorphismusgesetz.],
   choice[`[(+ 1), 2]`][Das ist kein gültiger Ausdruck: Listen in Haskell haben einen einzigen Elementtyp.],
 )
 
@@ -79,7 +79,7 @@ f >=> g = \x -> f x >>= g
 #quiz(
   [Welches Gesetz sagt, dass `Just 3 >>= return` dasselbe ist wie `Just 3`?],
   choice[Linksneutralität][Dort steht `return` links: `return x >>= f`.],
-  choice(correct: true)[Rechtsneutralität][Genau: `m >>= return = m` mit `m = Just 3`.],
+  choice(correct: true)[Rechtsneutralität][`m >>= return = m` mit `m = Just 3`.],
   choice[Assoziativität][Hier wird nichts umgeklammert, es gibt nur ein `(>>=)`.],
 )
 
@@ -106,7 +106,7 @@ Compiler nicht. In #xref("monad-from-bind") leitest du die Definitionen selbst h
 
 #quiz(
   [Bei der Monade für `Maybe`: Was ergibt nach den Definitionen oben `Nothing <*> undefined`?],
-  choice(correct: true)[`Nothing`][Genau. `Nothing >>= …` ist `Nothing`, ohne die Fortführung anzusehen. `mx` wird gar
+  choice(correct: true)[`Nothing`][`Nothing >>= …` ist `Nothing`, ohne die Fortführung anzusehen. `mx` wird gar
     nicht ausgewertet.],
   choice[Ein Fehler wegen `undefined`][`undefined` wird nur ausgewertet, wenn sein Wert gebraucht wird. Wird er das
     hier?],

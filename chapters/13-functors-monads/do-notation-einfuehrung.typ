@@ -83,7 +83,7 @@ pairs = do
 
 #quiz(
   [Wie lautet `do { s <- getLine; putStrLn s; return (length s) }` ohne `do`?],
-  choice(correct: true)[`getLine >>= \s -> putStrLn s >> return (length s)`][Genau. Das `s` ist im ganzen Rest
+  choice(correct: true)[`getLine >>= \s -> putStrLn s >> return (length s)`][Das `s` ist im ganzen Rest
     bekannt, weil der Rest im Lambda steht.],
   choice[`getLine >> putStrLn s >> return (length s)`][Mit `(>>)` wird das Ergebnis von `getLine` verworfen. Woher
     käme dann `s`?],
@@ -93,5 +93,5 @@ pairs = do
 #quiz(
   [In einem `do`-Block für `IO` steht `let x = getLine`. Welchen Typ hat `x`?],
   choice[`String`][`let` führt nichts aus. Es gibt nur dem Ausdruck `getLine` einen Namen.],
-  choice(correct: true)[`IO String`][Genau. `x` ist die Aktion selbst. Erst `s <- x` würde sie ausführen.],
+  choice(correct: true)[`IO String`][`x` ist die Aktion selbst. Erst `s <- x` würde sie ausführen.],
 )

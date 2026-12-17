@@ -39,18 +39,20 @@ beweisbar, wenn wir sie mit solchen Schritten auf die leere Anfrage zurückführ
 = Mit Variablen: die SLD-Resolution
 
 Das einfache Prinzip verlangt, dass das Literal *genau so* links in einer Regel steht. Regeln
-mit Variablen helfen uns dann nicht weiter:
+mit Variablen helfen uns dann nicht weiter. Das folgende Programm beschreibt, welches Modul eines
+Haskell-Projekts welches andere importiert. Ein Modul hängt von allen Modulen ab, die es direkt oder
+über andere Module importiert:
 
 ```prolog
-parent(eagle, bird).                             % (1)
-parent(bird, animal).                            % (2)
-ancestor(X, Y) :- parent(X, Y).                  % (1)
-ancestor(X, Z) :- parent(X, Y), ancestor(Y, Z).  % (2)
+imports(main, parser).                           % (1)
+imports(parser, lexer).                          % (2)
+depends(X, Y) :- imports(X, Y).                  % (1)
+depends(X, Z) :- imports(X, Y), depends(Y, Z).   % (2)
 ```
 
 Die Nummern zählen für jedes Prädikat von vorne.
 
-`ancestor(eagle, A)` steht nirgends in diesem Programm, aber die Köpfe der beiden Regeln von `ancestor`
+`depends(main, A)` steht nirgends in diesem Programm, aber die Köpfe der beiden Regeln von `depends`
 können wir durch Einsetzen passend machen. Das ist genau die Aufgabe der Unifikation. Das _allgemeine
 Resolutionsprinzip_, auch _SLD-Resolution_ genannt, verbindet beides.
 
@@ -70,34 +72,34 @@ Dafür schreiben wir kurz $G attach(tack.r, br: sigma) G'$, wenn $G$ die alte un
 
 = Zwei Schritte im Detail
 
-Wir starten mit `?- ancestor(eagle, A).` und nehmen Regel (2) von `ancestor`.
+Wir starten mit `?- depends(main, A).` und nehmen Regel (2) von `depends`.
 
 #steps(
   step(label: "Umbenennen")[
     Wir hängen an alle Variablen der Regel den Index 1 an:
     ```prolog
-    ancestor(X1, Z1) :- parent(X1, Y1), ancestor(Y1, Z1).
+    depends(X1, Z1) :- imports(X1, Y1), depends(Y1, Z1).
     ```
   ],
   step(label: "Unifizieren")[
-    Wir unifizieren das Literal `ancestor(eagle, A)` mit dem Kopf `ancestor(X1, Z1)`:
-    $ sigma = {X_1 |-> "eagle", A |-> Z_1}. $
+    Wir unifizieren das Literal `depends(main, A)` mit dem Kopf `depends(X1, Z1)`:
+    $ sigma = {X_1 |-> "main", A |-> Z_1}. $
     Auch $Z_1 |-> A$ wäre möglich. Wir binden, wenn wir die Wahl haben, die Variable aus der
     Anfrage.
   ],
   step(label: "Ersetzen und anwenden")[
     Der Rumpf der Regel tritt an die Stelle des Literals, und $sigma$ macht aus `X1`
-    überall `eagle`:
+    überall `main`:
     ```prolog
-    ?- parent(eagle, Y1), ancestor(Y1, Z1).
+    ?- imports(main, Y1), depends(Y1, Z1).
     ```
   ],
   step(label: "Der nächste Schritt")[
-    Jetzt ist `parent(eagle, Y1)` an der Reihe. Es passt zum Fakt (1) von `parent`, mit
-    $sigma = {Y_1 |-> "bird"}$. Der Rumpf ist leer, das Literal verschwindet also. Übrig
+    Jetzt ist `imports(main, Y1)` an der Reihe. Es passt zum Fakt (1) von `imports`, mit
+    $sigma = {Y_1 |-> "parser"}$. Der Rumpf ist leer, das Literal verschwindet also. Übrig
     bleibt der Rest der Anfrage, und auch dort wird $sigma$ angewendet:
     ```prolog
-    ?- ancestor(bird, Z1).
+    ?- depends(parser, Z1).
     ```
     So kommt das Ergebnis des einen Literals beim nächsten an.
   ],
@@ -130,7 +132,7 @@ verwendest. Am einfachsten zählst du den Index hoch.
   [Die Anfrage ist `?- q(X), r(X).`, und das Programm enthält den Fakt `q(a).`. Wie lautet die
    Anfrage nach dem Schritt mit diesem Fakt?],
   choice[`?- r(X).`][Der Unifikator ${X |-> a}$ muss auch auf den Rest der Anfrage angewendet werden.],
-  choice(correct: true)[`?- r(a).`][Genau: `q(X)` verschwindet, weil der Rumpf des Fakts leer ist, und ${X |-> a}$ macht aus `r(X)` das Literal `r(a)`.],
+  choice(correct: true)[`?- r(a).`][`q(X)` verschwindet, weil der Rumpf des Fakts leer ist, und ${X |-> a}$ macht aus `r(X)` das Literal `r(a)`.],
   choice[`?- q(a), r(a).`][Das gewählte Literal wird durch den Rumpf der Klausel ersetzt, und der ist bei einem Fakt leer.],
 )
 
@@ -139,7 +141,7 @@ verwendest. Am einfachsten zählst du den Index hoch.
    ist in Ordnung?],
   choice[`p(X) :- q(X, Y1).`][`X` kommt schon in der Anfrage vor und muss auch umbenannt werden.],
   choice[`p(X1) :- q(X2, Y1).`][Beide Vorkommen von `X` in der Regel meinen dieselbe Variable. Sie müssen denselben neuen Namen bekommen.],
-  choice(correct: true)[`p(X1) :- q(X1, Y1).`][Genau: lauter neue Namen, und innerhalb der Regel überall derselbe für `X`.],
+  choice(correct: true)[`p(X1) :- q(X1, Y1).`][Lauter neue Namen, und innerhalb der Regel überall derselbe für `X`.],
 )
 
 #practice(

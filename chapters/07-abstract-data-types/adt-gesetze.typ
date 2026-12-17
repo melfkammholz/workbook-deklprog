@@ -42,7 +42,7 @@ einmal.
   [Welches Gesetz sagt am meisten über `member` aus?],
   choice[`member 1 (insert 1 empty) == True`][Das stimmt, gilt aber nur für
     eine Zahl und eine Menge. Über `member 2 (insert 2 s)` sagt es nichts.],
-  choice(correct: true)[`member x (insert x s) == True`][Genau: Es gilt für
+  choice(correct: true)[`member x (insert x s) == True`][Es gilt für
     alle `x` und alle `s`, also auch für alle Mengen, die schon Elemente
     enthalten.],
   choice[`member x (insert x empty) == True`][Das ist schon allgemeiner, spricht
@@ -184,8 +184,7 @@ eben gesehen spezifizieren.*.
   choice[Alles in Ordnung, weil keine Duplikate vorkommen][Die Duplikate sind
     nicht das Problem, die Reihenfolge ist es: `[1, 2]` und `[2, 1]` sind
     verschiedene Listen, aber dieselbe Menge.],
-  choice(correct: true)[Das Gesetz für die Reihenfolge scheint verletzt][Genau:
-    `insert 1 (insert 2 empty)` und `insert 2 (insert 1 empty)` sind intern
+  choice(correct: true)[Das Gesetz für die Reihenfolge scheint verletzt][`insert 1 (insert 2 empty)` und `insert 2 (insert 1 empty)` sind intern
     verschiedene Listen. Beobachtbar sind sie gleich, nur der Vergleich der
     Darstellungen unterscheidet sie.],
   choice[`member` liefert falsche Ergebnisse][`member` arbeitet richtig. Falsch

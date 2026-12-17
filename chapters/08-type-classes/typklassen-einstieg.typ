@@ -31,8 +31,7 @@ Typ, der eine `show`-Funktion hat.“ Welche, entscheidet der Compiler anhand de
 #quiz(
   [Was bedeutet `Show a => a -> String`?],
   choice[`show` macht für alle Typen dasselbe][Das wäre parametrischer Polymorphismus, und der reicht für `show` nicht.],
-  choice(correct: true)[`show` gibt es für jeden Typ `a`, der zur Klasse `Show` gehört, jeweils mit eigener Definition][Genau.
-    Die Definition kommt aus der Instanz des Typs.],
+  choice(correct: true)[`show` gibt es für jeden Typ `a`, der zur Klasse `Show` gehört, jeweils mit eigener Definition][Die Definition kommt aus der Instanz des Typs.],
   choice[`a` muss ein Zeichenkette sein][Die Klasse sagt nichts über die Gestalt von `a`, nur welche Funktionen es dafür gibt.],
 )
 

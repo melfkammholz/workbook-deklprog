@@ -1,5 +1,5 @@
-Wann passt eine Klausel zu einer Anfrage? Die Anfrage `?- parent(eagle, P).` und
-der Fakt `parent(eagle, bird).` sind nicht gleich, aber mit ${P |-> "bird"}$
+Wann passt eine Klausel zu einer Anfrage? Die Anfrage `?- imports(main, M).` und
+der Fakt `imports(main, parser).` sind nicht gleich, aber mit ${M |-> "parser"}$
 werden sie es. Zwei Terme durch Einsetzen gleich zu machen, heißt _Unifikation_.
 
 = Unifikatoren
@@ -68,7 +68,7 @@ allgemeinster Unifikator und nicht "der".
 #quiz(
   [Welche Substitution ist ein allgemeinster Unifikator von $g(X, b)$ und $g(a, Y)$?],
   choice[${X |-> a}$][Damit entstehen $g(a, b)$ und $g(a, Y)$. Das ist noch nicht gleich, also ist es gar kein Unifikator.],
-  choice(correct: true)[${X |-> a, Y |-> b}$][Genau: Beide Terme werden zu $g(a, b)$, und beide Zuordnungen sind nötig.],
+  choice(correct: true)[${X |-> a, Y |-> b}$][Beide Terme werden zu $g(a, b)$, und beide Zuordnungen sind nötig.],
   choice[${X |-> a, Y |-> b, Z |-> c}$][Das ist ein Unifikator, aber er legt mit $Z |-> c$ mehr fest als nötig.],
 )
 
@@ -76,7 +76,7 @@ allgemeinster Unifikator und nicht "der".
   [Welche Substitution ist *kein* allgemeinster Unifikator von $f(X, Y)$ und $f(Y, X)$?],
   choice[${X |-> Y}$][Doch: Beide Terme werden zu $f(Y, Y)$, und mehr wird nicht festgelegt.],
   choice[${Y |-> X}$][Doch: Beide Terme werden zu $f(X, X)$, und mehr wird nicht festgelegt.],
-  choice(correct: true)[${X |-> a, Y |-> a}$][Genau: Die Terme werden zwar gleich, aber $X$ und $Y$ müssen nicht $a$ sein.],
+  choice(correct: true)[${X |-> a, Y |-> a}$][Die Terme werden zwar gleich, aber $X$ und $Y$ müssen nicht $a$ sein.],
 )
 
 Offen sind jetzt zwei Fragen: Gibt es für unifizierbare Terme immer einen

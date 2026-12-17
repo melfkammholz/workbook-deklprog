@@ -55,7 +55,7 @@ $2^64 dot 2^64 = 2^128$ mögliche Eingaben.
   ],
   choice[Eine Sekunde][In einer Sekunde schaffen wir $10^9 approx 2^30$ Tests. Wir bräuchten aber $2^128$.],
   choice[Etwa ein Jahr][Ein Jahr hat rund $3 dot 10^7$ Sekunden, das ergibt etwa $3 dot 10^16$ Tests. Wir bräuchten aber $2^128 approx 3 dot 10^38$.],
-  choice(correct: true)[Länger als das Alter des Universums][Genau: $2^128 approx 3 dot 10^38$ Eingaben, geteilt durch $10^9$ pro Sekunde sind etwa $3 dot 10^29$ Sekunden. Das Universum ist erst rund $4 dot 10^17$ Sekunden alt.],
+  choice(correct: true)[Länger als das Alter des Universums][$2^128 approx 3 dot 10^38$ Eingaben, geteilt durch $10^9$ pro Sekunde sind etwa $3 dot 10^29$ Sekunden. Das Universum ist erst rund $4 dot 10^17$ Sekunden alt.],
 )
 
 Alle Eingaben zu testen, ist also keine Option. Wir könnten uns also stattdessen

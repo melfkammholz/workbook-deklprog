@@ -139,14 +139,14 @@ Hilfsmittel, und mit etwas Übung folgst du den Pfeilen im Kopf.
   [Auf dem Weg zu `?- .` stehen $phi_1 = {X |-> [1|R_1]}$, $phi_2 = {R_1 |-> [2|R_2]}$ und
    $phi_3 = {R_2 |-> []}$. Die Anfrage enthält nur $X$. Was ist die Lösung?],
   choice[${X |-> [1|R_1]}$][$R_1$ wird später noch gebunden. Folge dem Weg von $R_1$ aus weiter.],
-  choice(correct: true)[${X |-> [1, 2]}$][Genau: $R_2$ ist $[]$, also ist $R_1$ die Liste $[2]$ und $X$ die Liste $[1, 2]$.],
+  choice(correct: true)[${X |-> [1, 2]}$][$R_2$ ist $[]$, also ist $R_1$ die Liste $[2]$ und $X$ die Liste $[1, 2]$.],
   choice[${X |-> [1, 2], R_1 |-> [2], R_2 |-> []}$][Das ist die Komposition. Es fehlt noch die Einschränkung auf die Variablen der Anfrage.],
 )
 
 #quiz(
   [Die Anfrage enthält keine Variablen, und wir finden einen Weg zu `?- .`. Was ist die Lösung?],
   choice[Es gibt keine, also antwortet Prolog mit `false`.][`false` bedeutet, dass es keinen Beweis gibt. Hier haben wir aber einen gefunden.],
-  choice(correct: true)[$emptyset$][Genau: Nach der Einschränkung bleibt keine Zuordnung übrig. Prolog antwortet mit `true`.],
+  choice(correct: true)[$emptyset$][Nach der Einschränkung bleibt keine Zuordnung übrig. Prolog antwortet mit `true`.],
   choice[Die Komposition aller Unifikatoren.][Die Variablen darin kommen alle aus umbenannten Klauseln und werden durch die Einschränkung gestrichen.],
 )
 

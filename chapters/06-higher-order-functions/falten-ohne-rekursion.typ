@@ -91,7 +91,7 @@ einfach `r`.
 #quiz(
   [Welchen Ergebnistyp hat `foldMaybe "-" show (Just 3)`?],
   choice[`Int`][`3` ist der Inhalt, also `a = Int`. Das Ergebnis ist das, was `show` und `"-"` liefern.],
-  choice(correct: true)[`String`][Genau. Beide Antworten sind Strings, also ist der Ergebnistyp `String`.],
+  choice(correct: true)[`String`][Beide Antworten sind Strings, also ist der Ergebnistyp `String`.],
   choice[`Maybe String`][Die Faltung packt aus. Es kommt kein `Maybe` mehr heraus.],
 )
 
@@ -137,7 +137,7 @@ foldMaybe fnothing fjust value =
 
 #quiz(
   [Was kommt in die Lücke?],
-  choice(correct: true)[`fjust x`][Genau. Das Ergebnis muss den Ergebnistyp haben, und nur die übergebenen Funktionen
+  choice(correct: true)[`fjust x`][Das Ergebnis muss den Ergebnistyp haben, und nur die übergebenen Funktionen
     können so einen Wert erzeugen. Darum führen die Typen dich fast von selbst zum Code.],
   choice[`x`][`x` hat den Typ `a`. Das Ergebnis muss aber den Ergebnistyp `r` haben.],
   choice[`fjust`][`fjust` hat den Typ `a -> r`. Es fehlt noch sein Argument.],
@@ -182,20 +182,20 @@ Jeder Konstruktor bleibt, wo er ist. Darum ist `foldMaybe Nothing Just` die Iden
   [Was ergibt `foldMaybe 0 (+ 1) (Just 41)`?],
   choice[`0`][`0` ist die Antwort für `Nothing`. Hier liegt aber ein `Just` vor.],
   choice[`41`][Die Funktion `(+ 1)` wird noch auf den Inhalt angewendet.],
-  choice(correct: true)[`42`][Genau: Der Inhalt `41` geht an `(+ 1)`.],
+  choice(correct: true)[`42`][Der Inhalt `41` geht an `(+ 1)`.],
   choice[`Just 42`][Das Ergebnis hat den Ergebnistyp, hier also eine Zahl ohne `Just`.],
 )
 
 #quiz(
   [Was ergibt `foldEither length negate (Left "abc")`?],
-  choice(correct: true)[`3`][Genau: `Left` antwortet mit `length`.],
+  choice(correct: true)[`3`][`Left` antwortet mit `length`.],
   choice[`-3`][`negate` ist die Antwort für `Right`.],
   choice[`"abc"`][Der Inhalt wird noch an `length` übergeben.],
 )
 
 #quiz(
   [Was ist `foldMaybe Nothing Just`?],
-  choice(correct: true)[Die Identität auf `Maybe a`][Genau. Ersetzt du jeden Konstruktor durch sich selbst, kommt der
+  choice(correct: true)[Die Identität auf `Maybe a`][Ersetzt du jeden Konstruktor durch sich selbst, kommt der
     Wert unverändert heraus.],
   choice[Eine Funktion, die immer `Nothing` liefert][Probiere es mit `Just 3` aus: Welche Zeile im `case` greift?],
   choice[Ein Typfehler][Mit `r = Maybe a` passen alle Typen.],

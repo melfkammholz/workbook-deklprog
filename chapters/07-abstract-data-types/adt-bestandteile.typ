@@ -75,7 +75,7 @@ in Ordnung.
   choice[Ja, jede Funktion, die eine Menge liefert, ist ein
     Konstruktor][Dann wäre auch `union` ein Konstruktor. Entscheidend ist, ob man die Funktion braucht,
     um alle Mengen bauen zu können.],
-  choice(correct: true)[Nein, sie ist eine Operation][Genau: Jede Menge lässt
+  choice(correct: true)[Nein, sie ist eine Operation][Jede Menge lässt
     sich schon mit `empty` und `insert` bauen. Mit `delete` kommt keine Menge
     hinzu, die man ohne `delete` nicht bauen könnte.],
   choice[Nein, sie ist ein Selektor][Ein Selektor liefert einen Wert eines
@@ -89,14 +89,14 @@ in Ordnung.
     etwas.],
   choice[Operation][Eine Operation liefert meist einen neuen Wert des ADTs.
     `isEmpty` liefert einen Wahrheitswert.],
-  choice(correct: true)[Testfunktion, also ein Selektor][Genau: `isEmpty`
+  choice(correct: true)[Testfunktion, also ein Selektor][`isEmpty`
     liefert einen Wahrheitswert über die Menge. Testfunktionen sind ein
     Sonderfall der Selektoren.],
 )
 
 #quiz(
   [Zu welcher Art gehört `size :: Set a -> Int`?],
-  choice(correct: true)[Selektor][Genau: `size` liefert eine Information über
+  choice(correct: true)[Selektor][`size` liefert eine Information über
     die Menge als Wert eines anderen Typs.],
   choice[Testfunktion][Testfunktionen liefern einen Wahrheitswert. `size`
     liefert eine Zahl.],

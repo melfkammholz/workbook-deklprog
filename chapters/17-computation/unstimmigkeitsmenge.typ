@@ -77,14 +77,14 @@ bei ${X, f(X)}$, dann hilft auch das Binden nicht. Darum kümmern wir uns in
 #quiz(
   [Was ist $"ds"(p(g(X), Y), p(g(a), b))$?],
   choice[${g(X), g(a)}$][Die Funktoren an dieser Stelle sind gleich, beide Male $g$ mit einem Argument. Wir steigen also weiter ab.],
-  choice(correct: true)[${X, a}$][Genau: Unter $p$ und $g$ ist das die erste Stelle, an der sich die Terme unterscheiden.],
+  choice(correct: true)[${X, a}$][Unter $p$ und $g$ ist das die erste Stelle, an der sich die Terme unterscheiden.],
   choice[${X, a, Y, b}$][Es zählt nur die erste Stelle. Die Menge hat nie mehr als zwei Elemente.],
 )
 
 #quiz(
   [Was ist die Unstimmigkeitsmenge von `[1, 2]` und `[1|Xs]`?],
   choice[`{2, Xs}`][`Xs` ist die Restliste, kein Element. Schreibe `[1, 2]` als `[1|[2]]` und vergleiche dann.],
-  choice(correct: true)[`{[2], Xs}`][Genau: `[1, 2]` ist `[1|[2]]`. Die ersten Elemente sind gleich, danach treffen die Restlisten aufeinander.],
+  choice(correct: true)[`{[2], Xs}`][`[1, 2]` ist `[1|[2]]`. Die ersten Elemente sind gleich, danach treffen die Restlisten aufeinander.],
   choice[`{[1, 2], [1|Xs]}`][Beide Listen haben an der Wurzel denselben Funktor mit zwei Argumenten. Wir steigen also ab.],
 )
 

@@ -67,8 +67,7 @@ ghci> quickCheck (\xs -> reverse xs == (xs :: [Int]))
   [Welcher Aufruf prüft `reverse (xs ++ ys) == reverse ys ++ reverse xs` sinnvoll?],
   choice[`quickCheck (\xs ys -> reverse (xs ++ ys) == reverse ys ++ reverse xs)`][Der Elementtyp ist unbestimmt. Der
     Interpreter wählt `()`, und der Test sagt kaum etwas aus.],
-  choice(correct: true)[`quickCheck (\xs ys -> reverse (xs ++ ys) == reverse ys ++ reverse (xs :: [Int]))`][Genau:
-    Der Typ von `xs` ist bekannt, und der von `ys` folgt daraus.],
+  choice(correct: true)[`quickCheck (\xs ys -> reverse (xs ++ ys) == reverse ys ++ reverse (xs :: [Int]))`][Der Typ von `xs` ist bekannt, und der von `ys` folgt daraus.],
 )
 
 

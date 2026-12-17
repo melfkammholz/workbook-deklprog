@@ -89,7 +89,7 @@ Daran sehen wir zwei Dinge:
 #quiz(
   [Was ist ${X |-> a} compose {Y |-> f(X)}$?],
   choice[${X |-> a, Y |-> f(X)}$][Das ist die Vereinigung. Auf die rechte Seite $f(X)$ muss noch ${X |-> a}$ angewendet werden.],
-  choice(correct: true)[${X |-> a, Y |-> f(a)}$][Genau: Aus $Y$ wird erst $f(X)$, dann $f(a)$. Und $X |-> a$ kommt dazu, weil $X$ noch frei ist.],
+  choice(correct: true)[${X |-> a, Y |-> f(a)}$][Aus $Y$ wird erst $f(X)$, dann $f(a)$. Und $X |-> a$ kommt dazu, weil $X$ noch frei ist.],
   choice[${Y |-> f(a)}$][Und was passiert mit $X$? ${Y |-> f(X)}$ verändert $X$ nicht, danach macht ${X |-> a}$ daraus $a$.],
 )
 

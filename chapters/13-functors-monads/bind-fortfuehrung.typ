@@ -45,7 +45,7 @@ Ergebnis des vorigen.
 
 #quiz(
   [Was ergibt `Just 4 >>= \x -> Just (x + 1) >>= \y -> Just (x * y)`?],
-  choice(correct: true)[`Just 20`][Genau. Erst `x = 4`, dann `y = 5`, dann `4 * 5`. Das Lambda reicht so weit nach
+  choice(correct: true)[`Just 20`][Erst `x = 4`, dann `y = 5`, dann `4 * 5`. Das Lambda reicht so weit nach
     rechts wie möglich, deshalb sieht der letzte Schritt noch `x`.],
   choice[`Just 25`][`x` bleibt `4`: `y` ist ein neuer Name für das Ergebnis `5`.],
   choice[`Just 5`][Das ist das Zwischenergebnis `y`. Danach kommt noch ein Schritt.],
@@ -71,6 +71,6 @@ weiter.
 #quiz(
   [Was gibt `putStr "a" >> return () >> putStr "b"` aus?],
   choice[`a`][`return ()` beendet nichts. Es ist eine Aktion, die nichts tut, und die Kette geht weiter.],
-  choice(correct: true)[`ab`][Genau. `return ()` ist ein Schritt ohne Wirkung.],
+  choice(correct: true)[`ab`][`return ()` ist ein Schritt ohne Wirkung.],
   choice[Nichts, es ist ein Typfehler][Alle drei Teile haben einen `IO`-Typ, `(>>)` verbindet sie.],
 )

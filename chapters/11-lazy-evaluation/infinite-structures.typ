@@ -40,7 +40,7 @@ jedes weitere Element aus zwei früheren. `take 10 fib` ergibt
 #quiz(
   [Was passiert bei `fib = 0 : zipWith (+) fib (tail fib)` (ein Startwert) und
   `fib !! 1`?],
-  choice(correct: true)[Die Rechnung hängt (oder GHC meldet `<<loop>>`)][Genau: Für das zweite Element braucht `zipWith` den Kopf von `tail fib`, also das zweite Element von `fib`. Das ist das Element, das gerade berechnet wird.],
+  choice(correct: true)[Die Rechnung hängt (oder GHC meldet `<<loop>>`)][Für das zweite Element braucht `zipWith` den Kopf von `tail fib`, also das zweite Element von `fib`. Das ist das Element, das gerade berechnet wird.],
   choice[`0`][Nein: `zipWith (+)` addiert zwei Listenelemente, das zweite gibt es noch nicht.],
   choice[`1`][Nein: Es gibt nichts, was zu `1` führen würde.],
 )

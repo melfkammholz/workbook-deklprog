@@ -61,7 +61,7 @@ genau passiert, legt jeweils die `Applicative`-Instanz fest.
 
 #quiz(
   [Was ergibt `max <$> Just 3 <*> Just 7`?],
-  choice(correct: true)[`Just 7`][Genau. `max <$> Just 3` ist `Just (max 3)`, und `<*>` wendet das auf die `7` an.],
+  choice(correct: true)[`Just 7`][`max <$> Just 3` ist `Just (max 3)`, und `<*>` wendet das auf die `7` an.],
   choice[`Just (max 3 7)`][Das ist derselbe Wert, nur noch nicht ausgerechnet. Welche Zahl kommt heraus?],
   choice[Ein Typfehler][Mit `(<$>)` hätten wir einen Typfehler bekommen. `(<*>)` erlaubt genau die Funktion in der
     Struktur.],
@@ -70,7 +70,7 @@ genau passiert, legt jeweils die `Applicative`-Instanz fest.
 #quiz(
   [Welchen Typ hat `(,) <$> getLine <*> getLine`?],
   choice[`(String, String)`][Das Ergebnis steckt in `IO`: Es ist eine Aktion, die erst beim Ausführen zwei Zeilen liest.],
-  choice(correct: true)[`IO (String, String)`][Genau. Die Aktion liest zwei Zeilen und liefert sie als Paar.],
+  choice(correct: true)[`IO (String, String)`][Die Aktion liest zwei Zeilen und liefert sie als Paar.],
   choice[`IO String -> IO String -> IO (String, String)`][Das wäre der Typ ohne die beiden Argumente. Hier sind sie
     schon übergeben.],
 )

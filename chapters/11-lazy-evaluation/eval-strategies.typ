@@ -167,7 +167,7 @@ verdoppelt:
 #quiz(
   [Welche Strategie wertet in `const 1 (length [1..])` das zweite Argument
   aus?],
-  choice(correct: true)[Innermost][Genau: Die Liste `[1..]` ist unendlich, `length`
+  choice(correct: true)[Innermost][Die Liste `[1..]` ist unendlich, `length`
     kommt nie zurück. Die Rechnung hängt, obwohl das Ergebnis `1` heißt.],
   choice[Outermost][Nein: Outermost setzt `const` zuerst ein und ignoriert das
     zweite Argument.],
@@ -198,7 +198,7 @@ Fast alle Sprachen, die du kennst, rechnen innermost:
 // #quiz(
 //   [In Python ruft `f(1, 1 / 0)` eine Funktion `f(x, y)` auf, die `y` nie benutzt.
 //   Was passiert?],
-//   choice(correct: true)[`ZeroDivisionError`][Genau: Python wertet beide Argumente
+//   choice(correct: true)[`ZeroDivisionError`][Python wertet beide Argumente
 //     aus, bevor `f` läuft (innermost).],
 //   choice[`f` gibt `1` zurück][Das wäre outermost, wie in Haskell. Python
 //     rechnet `1 / 0` aber schon vor dem Aufruf aus.],
@@ -232,7 +232,7 @@ Strategien und deinen eigenen.
 #quiz(
   [Ein Rechenweg für `double (inc 3)` beginnt mit `double (inc 3)` und
   `(inc 3) + (inc 3)`. Zu welcher Strategie gehört er?],
-  choice(correct: true)[Outermost ohne Sharing][Genau: `double` wird zuerst
+  choice(correct: true)[Outermost ohne Sharing][`double` wird zuerst
     eingesetzt, das Argument `inc 3` steht danach doppelt da und wird zweimal
     ausgewertet.],
   choice[Innermost][Nein: Innermost würde zuerst `inc 3` zu `4` auswerten.],
@@ -243,7 +243,7 @@ Strategien und deinen eigenen.
 #quiz(
   [Ein anderer Weg für `double (inc 3)`: erst `double 4`, dann `4 + 4`, dann `8`.
   Welche Strategie ist das?],
-  choice(correct: true)[Innermost][Genau: Das Argument `inc 3` ist der innerste
+  choice(correct: true)[Innermost][Das Argument `inc 3` ist der innerste
     Redex und wird vor dem Aufruf von `double` ausgewertet.],
   choice[Outermost][Nein: Outermost setzt zuerst `double` ein.],
   choice[Outermost mit Sharing][Nein: Der erste Schritt wäre das Einsetzen von

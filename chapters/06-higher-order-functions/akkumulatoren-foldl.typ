@@ -83,21 +83,21 @@ bleibt erhalten.
 #quiz(
   [Was ist `foldl (flip (:)) []`?],
   choice[`id`][Das wäre `foldr (:) []`. Probiere beide im Widget oben aus.],
-  choice(correct: true)[`reverse`][Genau: Jedes Element wird vorn an den Akkumulator gelegt.],
+  choice(correct: true)[`reverse`][Jedes Element wird vorn an den Akkumulator gelegt.],
   choice[`sort`][Die Elemente werden nicht verglichen, nur umgelegt.],
 )
 
 #quiz(
   [Was ergibt `head (foldl (flip (:)) [] [1..100])`?],
   choice[`1`][Das wäre `foldr (:) []`. Diese Faltung dreht die Liste um.],
-  choice(correct: true)[`100`][Genau: Nach dem Umdrehen steht `100` vorn.],
+  choice(correct: true)[`100`][Nach dem Umdrehen steht `100` vorn.],
   choice[`[100]`][`head` liefert ein Element, keine Liste.],
 )
 
 #quiz(
   [Welcher Ausdruck wird schneller ausgewertet: `head (foldl (flip (:)) [] [1..100])` oder
     `head (foldr (:) [] [1..100])`?],
-  choice(correct: true)[Der mit `foldr`][Genau: `foldr (:) []` liefert sofort `1 : …`, und `head` braucht den Rest nie
+  choice(correct: true)[Der mit `foldr`][`foldr (:) []` liefert sofort `1 : …`, und `head` braucht den Rest nie
     auszuwerten. `foldl` verarbeitet zuerst alle 100 Elemente. Die Ergebnisse unterscheiden sich auch: `1` gegen
     `100`.],
   choice[Der mit `foldl`][`foldl` muss die ganze Liste durchlaufen, bevor es den Akkumulator zurückgibt.],
@@ -106,7 +106,7 @@ bleibt erhalten.
 
 #quiz(
   [Warum kann `foldr` manchmal mit unendlichen Listen umgehen, `foldl` aber nicht?],
-  choice(correct: true)[`foldr` ruft `f` sofort auf, und `f` muss den Rest nicht auswerten][Genau. Wie Haskell dabei
+  choice(correct: true)[`foldr` ruft `f` sofort auf, und `f` muss den Rest nicht auswerten][Wie Haskell dabei
     nur auswertet, was gebraucht wird, ist Thema der Laziness, die später in der Vorlesung kommt. `foldl` muss dagegen
     erst die ganze Liste durchlaufen.],
   choice[`foldr` läuft die Liste von hinten ab][Eine unendliche Liste hat kein Ende, bei dem man anfangen könnte.],

@@ -138,14 +138,14 @@ allgemeinsten Unifikator.
   [Der Algorithmus hat $sigma_1 = {X |-> f(Y)}$ berechnet, und die nächste
    Unstimmigkeitsmenge ist ${Y, b}$. Was ist $sigma_2$?],
   choice[${X |-> f(Y), Y |-> b}$][Die neue Zuordnung muss auch in die alten rechten Seiten eingesetzt werden. Berechne ${Y |-> b} compose {X |-> f(Y)}$.],
-  choice(correct: true)[${X |-> f(b), Y |-> b}$][Genau: ${Y |-> b} compose {X |-> f(Y)}$ macht aus $f(Y)$ den Term $f(b)$.],
+  choice(correct: true)[${X |-> f(b), Y |-> b}$][${Y |-> b} compose {X |-> f(Y)}$ macht aus $f(Y)$ den Term $f(b)$.],
   choice[${Y |-> b}$][Die alte Zuordnung für $X$ geht nicht verloren.],
 )
 
 #quiz(
   [Die Unstimmigkeitsmenge ist ${g(X), X}$. Was gibt der Algorithmus aus?],
   choice[${X |-> g(X)}$][$X$ kommt in $g(X)$ vor. Danach wären die Terme immer noch verschieden.],
-  choice(correct: true)["fail"][Genau: Der Vorkommenstest schlägt an.],
+  choice(correct: true)["fail"][Der Vorkommenstest schlägt an.],
   choice[$emptyset$][$emptyset$ wäre nur richtig, wenn die Terme schon gleich wären.],
 )
 
