@@ -47,7 +47,9 @@ an. Je nachdem wie fortgeschritten das Modul ist, kannst du auch versuchen, die 
 Probleme des vergangenen oder diesjährigen
 #link("https://adventofcode.com/")[Advent of Code] zu lösen -- sieh diesen Verweis
 allerdings mehr als Herausforderung und nicht als Empfehlung zum Aufarbeiten von
-Grundkenntnissen.
+Grundkenntnissen. Ein vergleichbares Event ist 
+#link("https://everybody.codes/")[Everybody Codes].
+
 
 - #link("https://www.haskell.org/onlinereport/haskell2010/")[Haskell 2010 Language Report]: Spezifikation von Haskell
 - #link("https://learnyouahaskell.github.io/")[Learn You A Haskell]

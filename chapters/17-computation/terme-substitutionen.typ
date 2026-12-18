@@ -7,15 +7,18 @@ also das, womit Prolog rechnet, und Substitutionen, das Einsetzen.
 = Terme
 
 Sei $cal(X)$ eine Menge von Variablen. Die Menge der _Terme_ $T(cal(X))$ über
-$cal(X)$ ist die kleinste Menge, die Folgendes enthält:
+$cal(X)$ ist die Menge, die Folgendes enthält:
 
-+ *Variablen* $x in cal(X)$, in Prolog großgeschrieben: `X`, `Xs`, `Monat`,
-+ *Konstanten*, etwa `a`, `main`, `83` oder `[]`, und
++ *Variablen* $x in cal(X)$,
++ *Konstanten*, und
 + *Strukturen* $f(t_1, ..., t_n)$, wobei $f$ ein _Funktor_ ist und
   $t_1, ..., t_n$ wieder Terme sind.
 
+In Prolog sind Variablen z.B. `X`, `Y`, ..., Konstanten, `a`, `b`, ..., und
+Strukturen `=(X,Y)`.
+
 Die Definition ist induktiv. Aus Termen, die wir schon haben, bauen wir
-größere. Einen Term können wir weiter als Baum zeichnen: Ein Funktor ist ein
+größere. Einen Term können wir weiter als Baum darstellen: Ein Funktor ist ein
 innerer Knoten, seine Argumente sind die Kinder. Variablen und Konstanten haben
 keine Argumente und sind die Blätter.
 
@@ -25,14 +28,12 @@ keine Argumente und sind die Blätter.
   (tree: n(`[|]`, n($1$), n(`[|]`, n($2$), n($italic("Xs")$))), caption: `[1, 2|Xs]`),
 )))
 
-Das zweite Beispiel ist eigentlich eine Aussage, auch _Literal_ genannt. Sie ist
-genauso aufgebaut wie ein Term, und wir behandeln sie hier auch so.
-
-Das dritte Beispiel ist eine Liste. Die Schreibweise mit eckigen Klammern verdeckt,
-dass auch Listen gewöhnliche Terme sind: `[1|Xs]` ist eine Struktur mit zwei
-Argumenten, dem ersten Element `1` und der Restliste `Xs`. Der Funktor heißt in
-SWI-Prolog `'[|]'` und entspricht dem `(:)` in Haskell. `[1, 2|Xs]` ist nur eine
-Abkürzung für `[1|[2|Xs]]`.
+In Prolog treten Terme an verschiedenen Stellen auf. Je nach dem wie scharf
+man hinschaut, identifizieren wir sie in verschiedenen Ebenen. Ein Programm
+ist eine Liste von Regeln. Eine Regel ist ein Term, wobei der äußerste Funktor 
+`:-/2` ist. Per Definition eines Terms sind also auch die linke und die rechte
+Seite Terme. Ebenso ist eine Anfrage ein Term, genauso die Literale in einer
+Anfrage.
 
 #quiz(
   [Welche Kinder hat die Wurzel des Baums zu `[1, 2, 3]`?],
@@ -55,7 +56,9 @@ bedeutet $sigma(X) = g(Y)$, $sigma(Y) = 1$ und $sigma(v) = v$ für alle anderen
 Variablen $v$. Insbesondere steht $X |-> X$ nie in der Menge, und die leere Menge
 $emptyset$ ist die Substitution, die nichts verändert. Die Variablen, die
 $sigma$ verändert, bilden den _Definitionsbereich_ $D(sigma)$, hier
-$D(sigma) = {X, Y}$.
+$D(sigma) = {X, Y}$. (Wir fassen eine Substitution also als partielle Funktion
+auf. In der Anwendung ersetzen wir eine Variable mit ihr selbst, falls die
+Substitution für diese nicht definiert ist.)
 
 = Anwenden auf Terme
 
@@ -67,6 +70,9 @@ durchlaufen:
 - Eine *Konstante* $c$ bleibt gleich: $sigma(c) = c$.
 - Bei einer *Struktur* bleibt der Funktor gleich, und wir wenden $sigma$ auf
   alle Argumente an: $sigma(f(t_1, ..., t_n)) = f(sigma(t_1), ..., sigma(t_n))$.
+
+(Streng genommen erweitern wir $sigma$ hier zu einer Funktion $T(cal(X)) -> T(cal(X))$.
+Zuerst haben wir nur #box[$sigma|_cal(X) : cal(X) -> T(cal(X))$] definiert.)
 
 Verändert werden also nur Blätter, und zwar nur die Variablen unter ihnen. Wir
 wenden die Substitution $sigma = {X |-> g(Y), Y |-> 1}$ auf $f(X, h(a, Y), X)$
